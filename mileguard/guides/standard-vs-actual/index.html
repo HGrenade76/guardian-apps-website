@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standard mileage rate or actual car expenses? · MileGuard</title>
+<meta name="description" content="How the two ways to deduct car costs work, the first-year rule that locks some people in, what counts as an actual expense, and how to compare them.">
+<link rel="canonical" href="https://gap-apps.com/mileguard/guides/standard-vs-actual/">
+<meta name="theme-color" content="#0A111E">
+<link rel="icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --bg: #0A111E; --surface: #0F1B2D; --surface2: #15243A; --border: rgba(255,255,255,0.08); --text: #EAF0F8; --muted: #8B98AD; --accent: #34D399; --accent2: #D4A84A; }
+  html { scroll-behavior: smooth; }
+  body { background: radial-gradient(70% 55% at 80% -2%,rgba(212,168,74,0.09),transparent 55%),radial-gradient(60% 50% at -5% 10%,rgba(52,211,153,0.06),transparent 55%),linear-gradient(180deg,#0E1A2C 0%,#0A111E 38%,#0A111E 100%) fixed; color: var(--text); font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-weight: 400; line-height: 1.7; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); opacity: 0.4; pointer-events: none; z-index: 0; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1rem 5%; border-bottom: 1px solid var(--border); background: rgba(10,17,30,0.72); backdrop-filter: blur(20px); }
+  .nav-logo { font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size: 1.35rem; font-weight: 600; letter-spacing: 0.05em; color: var(--text); text-decoration: none; } .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent); border: 1px solid var(--accent); color: var(--bg); padding: 0.5rem 1.4rem; font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: background 0.25s, color 0.25s; text-decoration: none; }
+  .nav-cta:hover { background: var(--accent); color: var(--bg); }
+  .page-hero { position: relative; padding: 140px 5% 60px; border-bottom: 1px solid var(--border); background: var(--surface); }
+  .eyebrow { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.6rem; }
+  .eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--accent); }
+  .page-hero h1 { font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size: clamp(2.4rem, 4vw, 3.8rem); font-weight: 300; line-height: 1.1; margin-bottom: 1rem; }
+  .page-hero h1 strong { font-weight: 700; }
+  .meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1.2rem; }
+  .meta-item { font-size: 0.8rem; color: var(--muted); }
+  .meta-item span { color: var(--accent); font-weight: 500; }
+  .layout { position: relative; z-index: 1; display: grid; grid-template-columns: 220px 1fr; gap: 0; max-width: 1200px; margin: 0 auto; padding: 4rem 5%; align-items: start; }
+  .toc { position: sticky; top: 100px; background: var(--surface); border: 1px solid var(--border); padding: 1.5rem; }
+  .toc-title { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 1rem; }
+  .toc ul { list-style: none; }
+  .toc ul li a { display: block; font-size: 0.78rem; color: var(--muted); text-decoration: none; padding: 0.4rem 0; border-bottom: 1px solid var(--border); transition: color 0.2s, padding-left 0.2s; }
+  .toc ul li:last-child a { border-bottom: none; }
+  .toc ul li a:hover { color: var(--accent); padding-left: 0.4rem; }
+  .content { padding-left: 4rem; }
+  .legal-section { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+  .legal-section:last-child { border-bottom: none; }
+  .section-num { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin-bottom: 0.6rem; }
+  .legal-section h2 { font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size: 1.7rem; font-weight: 600; margin-bottom: 1.2rem; line-height: 1.2; }
+  .legal-section h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.4rem 0 0.6rem; }
+  .legal-section p { font-size: 0.92rem; color: var(--muted); line-height: 1.75; margin-bottom: 0.8rem; }
+  .legal-section ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin: 0.8rem 0; }
+  .legal-section ul li { font-size: 0.9rem; color: var(--muted); padding-left: 1.2rem; position: relative; line-height: 1.65; }
+  .legal-section ul li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 0.8rem; }
+  .legal-section strong { color: var(--text); font-weight: 500; }
+  .legal-section a { color: var(--accent); text-decoration: none; }
+  .legal-section a:hover { text-decoration: underline; }
+  .highlight-box { background: var(--surface2); border-left: 2px solid var(--accent); padding: 1.2rem 1.5rem; margin: 1.2rem 0; }
+  .highlight-box p { margin-bottom: 0; }
+  .commitments { background: linear-gradient(180deg,var(--surface2) 0%,var(--surface) 100%); border: 1px solid rgba(52,211,153,0.28); border-left: 2px solid var(--accent); padding: 2rem 2.2rem; margin-bottom: 3rem; padding-bottom: 2.2rem; }
+  .commitments .section-num { color: var(--accent2); }
+  .commitments h2 { font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem; line-height: 1.2; }
+  .commitments-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.3rem 2.2rem; }
+  .commitment { display: flex; gap: 0.85rem; align-items: flex-start; }
+  .commitment .check { color: var(--accent); font-size: 1rem; line-height: 1.5; flex-shrink: 0; font-weight: 700; }
+  .commitment p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+  .commitment p strong { color: var(--text); font-weight: 600; }
+  @media (max-width: 600px) { .commitments-grid { grid-template-columns: 1fr; } .commitments { padding: 1.5rem; } }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1.2rem 0; }
+  th { background: var(--surface2); color: var(--text); font-weight: 500; padding: 0.8rem 1rem; text-align: left; border: 1px solid var(--border); font-size: 0.8rem; }
+  td { padding: 0.75rem 1rem; border: 1px solid var(--border); color: var(--muted); vertical-align: top; }
+  .contact-box { background: var(--surface); border: 1px solid rgba(52,211,153,0.2); padding: 2rem; margin-top: 1.5rem; }
+  .contact-box h3 { font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.8rem; }
+  footer { border-top: 1px solid var(--border); background: var(--surface); padding: 2.5rem 5%; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; position: relative; z-index: 1; }
+  .footer-brand { font-family: -apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; font-size: 1.1rem; font-weight: 600; color: var(--text); text-decoration: none; } .footer-brand span { color: var(--accent); }
+  .footer-links { display: flex; gap: 2rem; list-style: none; }
+  .footer-links a { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+  .footer-social { display: flex; gap: 1.2rem; }
+  .footer-social a { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-social a:hover { color: var(--accent); }
+  .footer-copy { font-size: 0.75rem; color: var(--muted); }
+  @media (max-width: 900px) { .nav-links { display: none; } .layout { grid-template-columns: 1fr; } .toc { position: static; margin-bottom: 2rem; } .content { padding-left: 0; } footer { flex-direction: column; align-items: flex-start; } }
+
+  .cta-fine{display:inline-block;max-width:40rem;margin-top:.95rem;font-size:.8rem;line-height:1.5;color:var(--faint);font-weight:500;letter-spacing:.01em}
+  .cta-fine b{color:var(--muted);font-weight:600}
+
+  .article { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 3.5rem 5% 4rem; }
+  .article .legal-section { margin-bottom: 2.2rem; padding-bottom: 2.2rem; }
+  .article .legal-section h2 { font-size: 1.45rem; }
+  .article .legal-section p, .article .legal-section li { font-size: 1rem; }
+  .crumbs { font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem; }
+  .crumbs a { color: var(--accent); text-decoration: none; }
+  .app-cta { background: var(--surface2); border: 1px solid rgba(52,211,153,0.28); padding: 1.6rem 1.8rem; margin-top: 1rem; }
+  .app-cta h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .app-cta p { color: var(--muted); font-size: 0.95rem; margin-bottom: 1rem; }
+  .app-cta a.btn { display: inline-block; background: var(--accent); color: var(--bg); padding: 0.6rem 1.4rem; font-weight: 600; text-decoration: none; font-size: 0.9rem; }
+  .more { margin-top: 2.5rem; font-size: 0.9rem; color: var(--muted); }
+  .more a { color: var(--accent); text-decoration: none; display: block; margin-top: 0.4rem; }
+</style>
+<link rel="stylesheet" href="/assets/site-chrome.css">
+<script src="/assets/site-chrome.js" defer></script>
+</head>
+<body>
+<nav class="gn" aria-label="Main">
+  <a href="/index.html" class="gn-logo"><img src="/assets/brand/guardian-mark.svg" alt="" width="26" height="26">Guardian Apps</a>
+  <button class="gn-burger" type="button" aria-expanded="false" aria-controls="gn-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="gn-menu" id="gn-menu">
+    <ul class="gn-links">
+      <li class="gn-dd">
+        <button class="gn-dd-btn" type="button" aria-expanded="false" aria-controls="gn-apps">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="gn-panel" id="gn-apps">
+          <a href="/decisio.html" class="gn-app"><img src="/assets/brand/decisio-mark-128.webp" alt="" width="40" height="40"><span><b>DECISIO.ai</b><small>Meeting decisions and follow-through</small></span></a>
+          <a href="/twoplates.html" class="gn-app"><img src="/assets/twoplates/tp-icon-128.webp" alt="" width="40" height="40"><span><b>TwoPlates<span class="soon">Soon</span></b><small>Strength training for two</small></span></a>
+          <a href="/mileguard.html" class="gn-app"><img src="/assets/mileguard/mg-icon-128.webp" alt="" width="40" height="40"><span><b>MileGuard<span class="soon">Soon</span></b><small>Mileage log for work</small></span></a>
+          <a href="/index.html#apps" class="gn-all">All apps →</a>
+        </div>
+      </li>
+      <li><a href="/index.html#philosophy">Philosophy</a></li>
+      <li><a href="/contact.html">Contact</a></li>
+    </ul>
+    <a href="/index.html#apps" class="gn-cta">Our apps</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <div class="crumbs"><a href="/mileguard.html">MileGuard</a> · Guides</div>
+  <h1>Standard mileage rate or actual car expenses?</h1>
+  <div class="meta"><div class="meta-item">Guardian Apps · Updated <span>November 2026</span> · Not tax advice</div></div>
+</div>
+<main class="article">
+
+<div class="legal-section">
+<p>There are two ways to deduct the business use of a car you own or lease: the standard mileage rate, or your actual costs. Which one comes out ahead depends on the car, how much you drive and what it costs to run. This is general information, not tax advice; the IRS rules are in <a href="https://www.irs.gov/taxtopics/tc510" target="_blank" rel="noopener">Topic 510</a> and <a href="https://www.irs.gov/publications/p463" target="_blank" rel="noopener">Publication 463</a>.</p>
+</div>
+<div class="legal-section">
+<h2>The standard mileage rate</h2>
+<p>You multiply your business miles by a rate the IRS sets. It's meant to cover gas, oil, repairs, tires, insurance, registration and depreciation, so you don't deduct those separately. The rate usually changes each January and sometimes mid-year, as it did in 2026. The current figures are on the IRS <a href="https://www.irs.gov/tax-professionals/standard-mileage-rates" target="_blank" rel="noopener">standard mileage rates</a> page.</p>
+<p>All you need is a good mileage log. That simplicity is why most people use it.</p>
+</div>
+<div class="legal-section">
+<h2>Actual expenses</h2>
+<p>You add up what the car really cost you for the year and deduct the business share. If 60% of your miles were business, you deduct 60% of the costs. Actual expenses include:</p>
+<ul>
+<li>Gas and oil</li>
+<li>Repairs, maintenance and tires</li>
+<li>Insurance</li>
+<li>Registration and license fees</li>
+<li>Lease payments, or depreciation if you own the car</li>
+<li>Garage rent</li>
+</ul>
+<p>It takes more record keeping: every receipt, all year, plus the same mileage log to work out the business share.</p>
+</div>
+<div class="legal-section">
+<h2>The rules that lock you in</h2>
+<ul>
+<li><strong>A car you own:</strong> to use the standard rate at all, you have to choose it in the first year the car is used for business. After that you can switch between methods year to year, with limits on depreciation.</li>
+<li><strong>A leased car:</strong> if you pick the standard rate, you have to use it for the whole lease, renewals included.</li>
+<li><strong>Five or more cars at once</strong>, as in a fleet, can't use the standard rate.</li>
+</ul>
+<p>So the first year matters. If you start with actual expenses on a car you own, the standard rate is off the table for that car later.</p>
+</div>
+<div class="legal-section">
+<h2>Either way: tolls and parking</h2>
+<p>Business tolls and parking are deductible under both methods. Parking at your regular workplace isn't; that's part of commuting.</p>
+</div>
+<div class="legal-section">
+<h2>Which is better?</h2>
+<p>As a rough guide, the standard rate tends to win for cheaper, efficient cars driven a lot. Actual expenses tend to win for expensive cars, big trucks, high insurance or a year with large repairs. The only way to know is to work out both, with real numbers, before you file.</p>
+</div>
+
+
+<div class="app-cta">
+<h3>MileGuard keeps this record for you</h3>
+<p>It logs every drive on its own, asks Business or Personal when you park, and keeps the purpose, tolls and receipts with the drive. Free for 40 drives a month, on iPhone and CarPlay.</p>
+<a class="btn" href="/mileguard.html">See MileGuard</a>
+</div>
+<div class="more">More guides<a href="/mileguard/guides/irs-mileage-log/">What an IRS mileage log needs</a><a href="/mileguard/guides/commuting-vs-business/">Commuting or business miles?</a></div>
+</main>
+
+<footer class="gf">
+  <div class="gf-in">
+    <div class="gf-top">
+      <div class="gf-brand">
+        <a href="/index.html" class="gf-logo"><img src="/assets/brand/guardian-mark.svg" alt="" width="24" height="24">Guardian Apps</a>
+        <p>Apps built for real people. Private by default.</p>
+        <div class="gf-social">
+          <a href="https://bsky.app/profile/guardianapps.bsky.social" target="_blank" rel="me noopener">Bluesky ↗</a>
+          <a href="https://mastodon.social/@guardianAppsLLC" target="_blank" rel="me noopener">Mastodon ↗</a>
+        </div>
+      </div>
+      <div class="gf-col"><div class="gf-h">Apps</div><ul>
+        <li><a href="/decisio.html">DECISIO.ai</a></li>
+        <li><a href="/products.html">DECISIO.ai features</a></li>
+        <li><a href="/twoplates.html">TwoPlates<span class="soon">Soon</span></a></li>
+        <li><a href="/mileguard.html">MileGuard<span class="soon">Soon</span></a></li>
+      </ul></div>
+      <div class="gf-col"><div class="gf-h">Company</div><ul>
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/index.html#philosophy">Philosophy</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+      </ul></div>
+      <div class="gf-col"><div class="gf-h">Legal</div><ul>
+        <li><a href="https://gap-apps.com/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms</a></li>
+      </ul></div>
+    </div>
+    <div class="gf-bottom">© 2025–2026 Guardian Apps LLC</div>
+  </div>
+</footer>
+</body>
+</html>
