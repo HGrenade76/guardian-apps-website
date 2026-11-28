@@ -198,7 +198,7 @@ Find why ticks didn't count (per-week storage from 8d-fix, or the Eat step readi
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ A · Archive (after 8j)
+## ☑ A · Archive (after 8j) — 20261128.1 built
 ```
 Archive the next build from the latest commit (Review scheme, both containers): full Core and app unit suites and the full UI suite once on the simulator; fix real failures and report counts. Schema check must say OK to upload. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
