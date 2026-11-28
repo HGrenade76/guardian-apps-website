@@ -188,7 +188,7 @@ UI test from each entry point; unit test for last time.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 8j · Meals loop on the last day of the week (BUG, do first)
+## ☑ 8j · Meals loop on the last day of the week — done 65bbc0b4
 ```
 One item: Meals loop on the last day of the week (Hein, Sat Nov 28, week Sun 22–Sat 28): Plan ✓, Shop ✓ ("Done · 17 items not bought"), Prep "Friday · 1 dish · 2 h 18 min" not done, Eat greyed "Today · 0 of 4 meals"; the button stays "Start prep". Ticking meals (today's, and tomorrow's) leaves Eat at 0.
 1. Prep never blocks Eat. Eat is always available once Plan is done. If the prep day has passed without prep, the Prep row offers "Prep done" and "Skip prep this week"; the main button moves on to the next useful step (today's meals, or "Plan next week" from Saturday).
@@ -196,6 +196,11 @@ One item: Meals loop on the last day of the week (Hein, Sat Nov 28, week Sun 22�
 3. On the week's last day, "Plan next week" shows (item 8d); check it does on this data.
 Find why ticks didn't count (per-week storage from 8d-fix, or the Eat step reading another week). Unit tests for the Saturday case; UI test: tick today's 4 meals on the last day, Eat shows 4 of 4 and the ring moves.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ A · Archive (after 8j)
+```
+Archive the next build from the latest commit (Review scheme, both containers): full Core and app unit suites and the full UI suite once on the simulator; fix real failures and report counts. Schema check must say OK to upload. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
 
 ## ☐ 8i · Home header photos should be the gym, not a forest path
