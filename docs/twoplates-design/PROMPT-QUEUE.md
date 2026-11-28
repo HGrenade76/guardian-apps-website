@@ -203,7 +203,7 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 Archive the next build from the latest commit (Review scheme, both containers): full Core and app unit suites and the full UI suite once on the simulator; fix real failures and report counts. Schema check must say OK to upload. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
 
-## ☐ 8i · Home header photos should be the gym, not a forest path
+## ☑ 8i · Home header photos should be the gym, not a forest path — done f0ce5a96 (new photos approved 28 Nov, swap in 8i-fix)
 ```
 One item: Home's time-of-day header uses the "morning" Moments photo (a forest path), which has nothing to do with training. Home's header must show gym/training scenes, still people-free:
 1. Now, from the approved set: morning → run-indoor (treadmills by sunlit windows), midday → lift (barbell rack and dumbbells), evening → summary (power racks, black and white). Keep each distinct from the Train and Progress headers' crops where possible (different crop or the full photo).
@@ -211,6 +211,17 @@ One item: Home's time-of-day header uses the "morning" Moments photo (a forest p
 3. The forest, sunrise-trail and other outdoor photos stay only for runs and outdoor cardio.
 Snapshot test of Home at 08:00, 13:00 and 19:00.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report with the contact sheet.
+```
+
+## ☐ 8i-fix · Swap in the approved Home photos; outdoor photos only for outdoor activity
+```
+Approved by Hein (contact sheet 28 Nov): use the three proposed photos for Home's header:
+- Morning: lvMR5ebekPM (Hera Reyes), crop to keep the low sun and the treadmills.
+- Midday: 0Wdb7wzLMxo (Abdul Raheem Kannath).
+- Evening: 1RNQ11ZODJM (Ambitious Studio* | Rick Barrett).
+Add credits to docs/LICENCES/moments/CREDITS.md and Licences and credits; keep the 240 pt header and white text readable (darken as on other headers).
+Extend the rule "outdoor photos only for outdoor activity": Week done and Program done use gym or achievement photos (trophy, kettlebells, barbell rack), never the forest or trail; a cardio summary with an unknown machine uses an indoor cardio photo; any onboarding screen still using a photo uses the empty-gym photo. Runs and outdoor cardio keep the outdoor photos. Extend the photo rule test to these places.
+One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
 ## ☐ 8f · Visual-first data, app-wide (SPEC-UPDATE-36)
