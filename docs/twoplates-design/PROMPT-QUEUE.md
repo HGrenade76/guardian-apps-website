@@ -224,7 +224,7 @@ Extend the rule "outdoor photos only for outdoor activity": Week done and Progra
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☑ 8f · Visual-first data, app-wide (SPEC-UPDATE-36) — done (captures in Tools/agent-shots/visual-first/ still to review)
+## ☑ 8f · Visual-first data, app-wide (SPEC-UPDATE-36) — done, reviewed 29 Nov (fixes in 8f-fix)
 ```
 One item: apply SPEC-UPDATE-36 "Show, don't list". git pull in ~/TwoPlatesTools/design-drop first.
 1. Build shared chart components once (line with range picker, bars, ring/progress bar, heat map, muscle bars with green/amber/red, bars with target band, sparkline), each with a takeaway line, VoiceOver summary and a teaching empty state, using the fixed data colours.
@@ -284,7 +284,20 @@ Capture Plan settings and the onboarding weekday step, before and after, Light a
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 9 · Archive (after 8h-chips2)
+## ☐ 8f-fix · Visual-first review fixes
+```
+One item: fixes from the review of Tools/agent-shots/visual-first/.
+1. Front Squat shows 132.5 → 220.5 lb × 8 in one week (+66 %), and it is the month's PR on Progress. Find where 220.5 comes from (a logged set, unit conversion, load source, the repair merge, or the PR rule). Fix the cause if it's code; if it's a real logged set, tell me which session and date. Don't edit logged data.
+2. Muscle bars (component): the target band is heavier than the bars. Make it a light tint of strength green so the bars lead, in Light and Dark. The headline names what's missing when something is, e.g. "Upper body not trained yet this week"; otherwise "N of 11 muscles in the band".
+3. Program so far: each lift row gets its sparkline (spec 36).
+4. My stats › Strength: lead with the 4-week muscle bars (green/amber/red, same component) and a takeaway such as "Only legs and core in the last 4 weeks"; the group list moves below. The empty grey stubs on the left of each row go, or show that group's colour state.
+5. Meals › Plan: the four rings are cut in half by the sticky button and have no labels. Give them room above the button, label each (kcal, protein, carbs, fat), and say whose day it is ("Hein's day"; one row per adult if several). Never shown to a teen, and never in a household view a teen can see.
+6. Habits: the title "Habits · water" becomes "Today"; the water ring shows the target ("0 of 2.0 L") with a tap to add a glass; the dot row under it gets day letters (M T W …) or goes. Each switched-on habit shows its 7-day dot strip.
+Captures of each changed screen, Light and Dark, into Tools/agent-shots/visual-first/ with -after names.
+One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 9 · Archive (after 8f-fix)
 ```
 Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on the simulator; fix real failures and report counts. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
