@@ -252,3 +252,11 @@ Every session length the app shows (program day, Quick start, Surprise me, Make 
 - Lifting-only plans show an optional "Add a cardio day" link (Plan settings › Lifting + cardio); nothing changes unless the person saves.
 - Generated weeks are fitted with the single time estimate, within 5 minutes of the chosen session length, using the drop order above.
 - Teen limits unchanged.
+
+## Rules added 29 Nov 2026 (mirrors the twoplates-ios copy, §7): day names
+- Guided and generated day names say what is trained, from the day's primary muscle groups ("Legs & chest", "Upper & hamstrings"). Never a bare letter or number ("Easy A", "Day 1").
+- Two days with the same focus get a second word after " · " saying how they differ ("Upper · press" / "Upper · pull", "Lower · squat" / "Lower · deadlift"). No name repeats within a program; 22 characters or fewer; no invented jargon.
+- Screens drop only a trailing repeat number from a day name, never the second word.
+- Each day on a goal's sheet shows "N exercises · about M min" from the single time estimate; run and interval days show minutes.
+- "What you need" lists the real kit from the program's exercises, never "Whatever you train with".
+- Stored generated names stay as they were (plans and history hold them); weeks already built keep old names until rebuilt. A person's own day names are never changed.

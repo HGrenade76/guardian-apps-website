@@ -224,7 +224,7 @@ Extend the rule "outdoor photos only for outdoor activity": Week done and Progra
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 8f · Visual-first data, app-wide (SPEC-UPDATE-36)
+## ☑ 8f · Visual-first data, app-wide (SPEC-UPDATE-36) — done (captures in Tools/agent-shots/visual-first/ still to review)
 ```
 One item: apply SPEC-UPDATE-36 "Show, don't list". git pull in ~/TwoPlatesTools/design-drop first.
 1. Build shared chart components once (line with range picker, bars, ring/progress bar, heat map, muscle bars with green/amber/red, bars with target band, sparkline), each with a takeaway line, VoiceOver summary and a teaching empty state, using the fixed data colours.
@@ -235,7 +235,7 @@ This is a larger item: commit after the components, then after each group of scr
 Work in this chat, no helper agents. Run only these areas' tests. Don't install on my iPhone. STOP and report with the captures.
 ```
 
-## ☐ 8g · Guided program day names and kit
+## ☑ 8g · Guided program day names and kit — 69115bfb
 ```
 One item: guided program day names and kit, all 13 programs.
 1. Replace letter/number day names (Easy A/B/C, Day 1, Upper 1/2, Lower 1/2…) with names that say what is trained, from the day's primary muscle groups: e.g. Back to it: Easy A → "Legs & chest", Easy B → "Upper & hamstrings", Easy C → "Legs & back". Two days with the same focus get a second word saying how they differ ("Upper · heavy" / "Upper · volume", "Lower · squat" / "Lower · deadlift"). Max about 22 characters. No invented jargon.
@@ -253,6 +253,7 @@ One item: goals.
 2. Engine: Get fitter = full-body strength 2–3×/week at 8–15 reps plus 2–3 cardio/conditioning sessions (intervals and steady); Train for a sport = strength 3–6 reps, power moves (jumps, throws, carries) first, conditioning blocks, lower volume in-season. Add both to the periodisation spec §3 table and the website copy. Teen limits unchanged.
 3. Optional follow-ups on the goal screen: "Anything to bring up?" focus areas (arms, glutes, shoulders, back, core, legs; max 2; small extra volume using the existing focusGroups) and "Training for something?" with a target date (race, holiday, event); programs taper the last week before the date.
 4. Goal drives suggestions: "Recommended for you" on Programs, Quick start focus default, Surprise me weighting and builder suggestions (item 8c) all lean to the goal and focus areas.
+Core tests for each goal's week shape; teen goal list test. In the spec, mark the two new teen goals (Get fitter, Train for a sport) "pending review panel sign-off".
 Core tests for each goal's week shape; teen goal list test.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
