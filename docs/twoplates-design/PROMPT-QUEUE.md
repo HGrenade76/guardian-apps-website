@@ -246,7 +246,7 @@ Write the old → new day names per program in docs/PROGRAM-DAY-NAMES.md. Unit t
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 8h · Goals: two more, focus areas, target date, and goal drives suggestions
+## ☑ 8h · Goals: two more, focus areas, target date, and goal drives suggestions — f848da64, 3d4c7e16
 ```
 One item: goals.
 1. Goal list (onboarding screen 6, Plan settings, Profile): Build muscle · Get stronger · Lose fat, keep muscle · Get fitter (new: stamina and conditioning) · Train for a sport (new: power, speed, agility; uses the existing in-season switch) · Move better, stay healthy. Teens: Get stronger, Build muscle, Get fitter, Train for a sport, Move better (never Lose fat). Stored as goalRaw strings; confirm no schema change.
@@ -258,7 +258,16 @@ Core tests for each goal's week shape; teen goal list test.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 9 · Archive (after items 1–8)
+## ☐ 8h-fix · Hold the two new teen goals until the review panel signs off
+```
+One item: teen goals gate.
+Until the review panel signs off, teens see only Get stronger, Build muscle and Move better on every goal screen (first run, older onboarding, Plan settings, Profile). Keep Get fitter and Train for a sport for teens behind one switch, off by default, named for the pending sign-off, and not in the review-only idea switches. A teen already on one of them keeps their program and sees it as "Move better" in the picker; no data changes.
+Tests: the teen goal list test expects the three goals with the switch off and five with it on; a teen week for each of the two goals still passes the teen table with the switch on.
+Also capture Plan settings with the goal list and target date into Tools/agent-shots/onboarding/.
+One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 9 · Archive (after 8h-fix)
 ```
 Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on the simulator; fix real failures and report counts. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
@@ -274,6 +283,8 @@ Archive the next build from the latest commit (Review scheme, both containers). 
 - Dark-mode versions of the exercise pictures (no pale squares).
 
 ## Questions for the review panel
+- Teens: the goals Get fitter and Train for a sport (§4 teen row; sets and reps from the teen table; power moves only bodyweight jump or bound, carry or swing). Held off for teens until signed off.
+- Teens: box jumps as a power move (pending).
 - Teens: show "vs last time: +2 reps" (reps only, never load or 1RM) on the session overview? Currently off for teens.
 
 ## Hein's own tasks

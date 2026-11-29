@@ -11,7 +11,7 @@
 | Input | Values | Source |
 |---|---|---|
 | Role | adult (18+), teen (13–17) | Birth date, locked by household owner |
-| Goal | `recomp` (muscle + fat loss), `lean` (tone / lean out), `gain` (muscle), `strength`, `general` | Onboarding |
+| Goal | `recomp` (Lose fat, keep muscle), `lean` (older tone / lean out, shown as Lose fat, keep muscle), `gain` (Build muscle), `strength` (Get stronger), `fitter` (Get fitter), `sport` (Train for a sport), `general` (Move better, stay healthy). Teens: Get stronger, Build muscle, Get fitter, Train for a sport, Move better; never a fat-loss goal. Stored as the goalRaw string | Onboarding, Plan settings, Profile |
 | Training age | `novice` (< 6 months consistent), `intermediate` (6–36 months), `advanced` (> 36 months, plateaued on linear progress) | Onboarding + first 2 weeks of logs |
 | Equipment profile | `commercial` (machines + free weights + cables), `dumbbell` (dumbbells + bench), `barbell` (rack + bar), `bodyweight`, `home-mixed` | Onboarding, editable per session |
 | Days available | 2, 3, 4, 5 | Onboarding; joint-session days pinned |
@@ -55,6 +55,8 @@
 | `gain` | intermediate | 12–18 | 3–4×6–10 | 3×10–15 | 1–2 | 1–2× 20 min Z2 |
 | `strength` | intermediate+ | 8–12 (main lifts weighted) | 4–5×3–6 | 2×8–12 | 1–3 | 1–2× 20 min Z2 |
 | `general` | any | 8–12 | 3×8–12 | 2×12–15 | 2–3 | 150 min/week moderate |
+| `fitter` (Get fitter) | any | 8–12 | full body 3×8–15 on 1–3 days (2 days/week: 1, 3–4: 2, 5+: 3) | 2×10–15 | 2–3 | the other days: 1 interval session, the rest steady; the person's own cardio days win |
+| `sport` (Train for a sport) | any | 8–12, lower in season | 3–4×3–6, opened by a power move (jump, throw or carry, 3×3–5 fast) | 2–3×8–10 (never below 8) | 2–3 | 1 conditioning day from 4 days/week; in season: 2 lighter lifting days |
 
 Rules:
 - Start every new block at the **bottom** of the set range and add one set per lagging muscle per week until the top of the range or a fatigue flag (§6).
@@ -77,6 +79,7 @@ Rules:
 | Supervision | App states the parent/adult buddy supervises technique; cues shown on every exercise |
 | Blocks | 4-week blocks, week 4 reduced to 1–2 sets |
 | UI | No body-fat, BMI, calories, goal weight or deficit anywhere in the teen profile |
+| Goals | Get stronger, Build muscle, Move better; **Get fitter and Train for a sport pending review panel sign-off** (29 Nov 2026), held off for teens until then. Sets and reps still come from this table. A teen's power move is only a bodyweight jump or bound, a carry or a swing: never a box jump (pending) or a weighted throw. Never a fat-loss goal |
 
 Rationale: NSCA 2009 youth position statement; AAP 2020 clinical report (Stricker et al.); WHO/UK CMO strength on ≥ 3 days/week within 60 min/day activity.
 
@@ -260,3 +263,10 @@ Every session length the app shows (program day, Quick start, Surprise me, Make 
 - Each day on a goal's sheet shows "N exercises · about M min" from the single time estimate; run and interval days show minutes.
 - "What you need" lists the real kit from the program's exercises, never "Whatever you train with".
 - Stored generated names stay as they were (plans and history hold them); weeks already built keep old names until rebuilt. A person's own day names are never changed.
+
+## Rules added 29 Nov 2026 (mirrors the twoplates-ios copy, §3 and §4): goals, focus areas, target date
+- Two new goals, Get fitter and Train for a sport (table in §3; teen row in §4, pending review panel sign-off). An old "Build muscle, lose fat" shows as Lose fat, keep muscle.
+- The in-season switch also applies to adults training for a sport (still behind the review-only idea switch).
+- Focus areas ("Anything to bring up?"): arms, glutes, shoulders, back, core or legs, at most two, via the existing focus groups (small extra volume).
+- Target date ("Training for something?"): a race, holiday or event; the week before the date is a taper, run as the usual deload week. Stored in the existing training-times JSON, so no CloudKit change. Saving Plan settings keeps the date.
+- Suggestions lean to the goal: a focus area picks its program first (arms → Bigger arms); otherwise Get fitter → Short and sharp, Train for a sport → Service ready. Quick start opens on the focus area, or full body for Get fitter and Train for a sport. Surprise me treats a focus area as three days more rested. Builder: the person's own logged exercises first, then focus-area staples lead within each tier.
