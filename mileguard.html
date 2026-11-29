@@ -193,6 +193,12 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0}
 .wl-form input[type=email]::placeholder{color:var(--muted)}
 .wl-form input[type=email]:focus{outline:none;border-color:var(--gold)}
 .wl-form button{border:0;cursor:pointer;font-family:inherit}
+.tpl-card{background:var(--paper-2);border:1px solid rgba(212,168,74,.35);border-radius:20px;padding:2rem 2.2rem}
+.tpl-form button{background:var(--gold);color:#06231A;font-weight:700;font-size:.95rem;border-radius:12px;padding:1rem 1.6rem}
+.tpl-card .wl-form input[type=email]{background:#fff;border:1px solid var(--line-on-paper);color:var(--ink-strong)}
+.tpl-card .wl-form input[type=email]::placeholder{color:#7A8794}
+.tpl-card .fine{color:var(--ink-muted,#5B6B66)}
+.tpl-done{font-weight:700;color:var(--gold-text);padding:1rem 0}.tpl-done a{color:var(--gold-text);text-decoration:underline}
 .wl-done{font-weight:700;color:var(--gold-2);padding:1rem 0}
 
 .closing .cta-row{justify-content:center}
@@ -417,6 +423,18 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0}
   </div>
 </section>
 
+<section class="paper pad" style="padding-top:0" id="template">
+  <div class="wrap">
+    <div class="tpl-card">
+      <div class="eyebrow">Free download</div>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;margin:.4rem 0 .6rem">The IRS mileage log template</h2>
+      <p style="max-width:40rem">A ready-made Excel log with every column the IRS asks for: date, start and end, miles, business purpose and totals for the year. Use it on its own, or import it into MileGuard later.</p>
+      <form class="wl-form tpl-form" action="https://buttondown.com/api/emails/embed-subscribe/MyGuardianApps" method="post" target="bd-iframe" onsubmit="mgTemplate(this)"><input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required><input type="hidden" name="embed" value="1"><input type="hidden" name="tag" value="mileguard-waitlist"><input type="hidden" name="tag" value="mileguard-template"><button type="submit">Send me the template</button></form>
+      <p class="fine">You'll get the file straight away, plus one email on launch day. Nothing else.</p>
+    </div>
+  </div>
+</section>
+
 <section class="paper pad" style="padding-top:0">
   <div class="wrap">
     <div class="eyebrow">Questions</div>
@@ -432,6 +450,7 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0}
       <details><summary>Do I really need a mileage log?</summary><p>If you deduct miles or get reimbursed for them, yes. The IRS wants the date, where you went, the miles and the business purpose of each drive, recorded at or near the time. <a href="/mileguard/guides/irs-mileage-log/" style="color:var(--gold-text);font-weight:600">What a mileage log needs</a></p></details>
       <details><summary>Can I deduct driving to work?</summary><p>Home to your regular workplace is commuting, and that isn't deductible. Drives between work locations, to clients, or to a temporary work site usually are. <a href="/mileguard/guides/commuting-vs-business/" style="color:var(--gold-text);font-weight:600">Commuting or business miles?</a></p></details>
       <details><summary>Standard mileage rate or actual car costs?</summary><p>MileGuard works out both in the year-end summary, so you can see which gives you more. Watch the first-year rule: for a car you own, you have to use the standard rate in its first business year to use it later. <a href="/mileguard/guides/standard-vs-actual/" style="color:var(--gold-text);font-weight:600">How both methods work</a></p></details>
+      <details><summary>I drive for Uber, Lyft or DoorDash. Does it work for me?</summary><p>Yes. Turn on "I drive rideshare or delivery" in Settings, then tap Start on your shift, or tell Siri "Start my shift in MileGuard". Every drive counts as Business until you end it, across every app you drive for. <a href="/mileguard/guides/rideshare-delivery-miles/" style="color:var(--gold-text);font-weight:600">What the apps' mileage reports miss</a></p></details>
       <details><summary>Is this tax advice?</summary><p>No. MileGuard keeps the records the IRS asks for and does the arithmetic. Your tax preparer decides what you claim.</p></details>
       <details><summary>Android?</summary><p>MileGuard launches on iPhone with CarPlay. We'll announce other platforms when they're ready, not before.</p></details>
     </div>
@@ -478,6 +497,7 @@ footer{border-top:1px solid var(--line);padding:2.2rem 0}
 </footer>
 
 <iframe name="bd-iframe" title="Waitlist sign-up" style="display:none"></iframe>
+<script>function mgTemplate(f){setTimeout(function(){var d=document.createElement('p');d.className='tpl-done';d.innerHTML='Your template is downloading. <a href="/app/MileGuard-Drive-Log-Template.xlsx" download>Download again</a>. We\'ll also email you once, on December 21, when MileGuard launches.';f.replaceWith(d);var a=document.createElement('a');a.href='/app/MileGuard-Drive-Log-Template.xlsx';a.download='';document.body.appendChild(a);a.click();a.remove()},400)}</script>
 <script>function mgWaitlist(f){setTimeout(function(){var d=document.createElement('p');d.className='wl-done';d.textContent="You're on the list. We'll email you on December 21.";f.replaceWith(d)},400)}</script>
 </body>
 </html>
