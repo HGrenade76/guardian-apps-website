@@ -258,7 +258,7 @@ Core tests for each goal's week shape; teen goal list test.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 8h-fix · Hold the two new teen goals until the review panel signs off
+## ☑ 8h-fix · Hold the two new teen goals until the review panel signs off — done
 ```
 One item: teen goals gate.
 Until the review panel signs off, teens see only Get stronger, Build muscle and Move better on every goal screen (first run, older onboarding, Plan settings, Profile). Keep Get fitter and Train for a sport for teens behind one switch, off by default, named for the pending sign-off, and not in the review-only idea switches. A teen already on one of them keeps their program and sees it as "Move better" in the picker; no data changes.
@@ -267,7 +267,14 @@ Also capture Plan settings with the goal list and target date into Tools/agent-s
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 9 · Archive (after 8h-fix)
+## ☐ 8h-chips · "Training for something?" choices as chips
+```
+One item: in Plan settings (and the first-run goal screen if the same), "A race", "A holiday" and "An event" draw as plain words. Make them the standard chip: 8 pt radius, hairline outline, selected = ink fill with white text, same height and spacing as the focus-area chips above them, 44 pt tap target, VoiceOver "selected" trait. Check every other chip row in Plan settings and onboarding uses the same chip component; list any that didn't.
+Capture before and after into Tools/agent-shots/onboarding/, Light and Dark.
+One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 9 · Archive (after 8h-chips)
 ```
 Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on the simulator; fix real failures and report counts. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
