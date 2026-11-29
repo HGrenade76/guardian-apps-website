@@ -2118,7 +2118,7 @@
         ${icon('<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>')}
         <b>Drop a CSV or Excel file here</b><span class="muted">or click to choose one · .csv, .xlsx, .xls</span>
         <input type="file" accept=".csv,.txt,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" data-act="imp-file" hidden></label>
-        <p class="hint">The file is read in this browser. Only the ${TYPES[I.type].what} you approve are saved to your iCloud.${I.type === "drives" ? ` Keeping your log in a spreadsheet? Start from the <a href="MileGuard-Drive-Log-Template.xlsx" download>MileGuard drive log template</a>.` : ""}</p>`;
+        <p class="hint">The file is read in this browser. Only the ${TYPES[I.type].what} you approve are saved to your iCloud.${I.type === "drives" ? ` Keeping your log in a spreadsheet? Start from the <a href="MileGuard-Mileage-Log-Template.xlsx" download>MileGuard mileage log template</a>.` : ""}</p>`;
     } else if (I.step === "map") body = mapHTML();
     else if (I.step === "preview") body = previewHTML();
     else if (I.step === "done") body = `<div class="card empty"><b>${esc(I.result)}</b>${I.failed ? `<span class="warn">${I.failed} couldn't be saved. Import the file again to retry them.</span><br>` : ""}They'll be on your iPhone shortly.
