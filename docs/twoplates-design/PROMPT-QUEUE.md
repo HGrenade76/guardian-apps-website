@@ -267,14 +267,24 @@ Also capture Plan settings with the goal list and target date into Tools/agent-s
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 8h-chips · "Training for something?" choices as chips
+## ☑ 8h-chips · "Training for something?" choices as chips — dbdd6ba8
 ```
 One item: in Plan settings (and the first-run goal screen if the same), "A race", "A holiday" and "An event" draw as plain words. Make them the standard chip: 8 pt radius, hairline outline, selected = ink fill with white text, same height and spacing as the focus-area chips above them, 44 pt tap target, VoiceOver "selected" trait. Check every other chip row in Plan settings and onboarding uses the same chip component; list any that didn't.
 Capture before and after into Tools/agent-shots/onboarding/, Light and Dark.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 9 · Archive (after 8h-chips)
+## ☐ 8h-chips2 · Weekday chips on the shared chip, outline contrast
+```
+One item: chips.
+1. Move the weekday chips (Plan settings and onboarding) onto OptionChip so they get the 44 pt tap target and the selected trait.
+2. Unselected chip outline: raise it so it reaches 3:1 against the sheet and page in Light (WCAG non-text contrast), and check Dark too. Keep it thin (1 pt); it applies to every OptionChip.
+3. Leave the first-run chip() as it is (dark brand onboarding style, option A), and leave the choice rows and answer pills as rows.
+Capture Plan settings and the onboarding weekday step, before and after, Light and Dark, into Tools/agent-shots/onboarding/.
+One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 9 · Archive (after 8h-chips2)
 ```
 Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on the simulator; fix real failures and report counts. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
