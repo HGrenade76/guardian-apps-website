@@ -213,7 +213,7 @@ Snapshot test of Home at 08:00, 13:00 and 19:00.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report with the contact sheet.
 ```
 
-## ☐ 8i-fix · Swap in the approved Home photos; outdoor photos only for outdoor activity
+## ☑ 8i-fix · Swap in the approved Home photos; outdoor photos only for outdoor activity — done 763091a9
 ```
 Approved by Hein (contact sheet 28 Nov): use the three proposed photos for Home's header:
 - Morning: lvMR5ebekPM (Hera Reyes), crop to keep the low sun and the treadmills.
