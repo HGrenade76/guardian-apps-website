@@ -284,7 +284,7 @@ Capture Plan settings and the onboarding weekday step, before and after, Light a
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 8f-fix · Visual-first review fixes
+## ☑ 8f-fix · Visual-first review fixes — 26977f85 (220.5 lb was debug seed data, now 62.5 kg)
 ```
 One item: fixes from the review of Tools/agent-shots/visual-first/.
 1. Front Squat shows 132.5 → 220.5 lb × 8 in one week (+66 %), and it is the month's PR on Progress. Find where 220.5 comes from (a logged set, unit conversion, load source, the repair merge, or the PR rule). Fix the cause if it's code; if it's a real logged set, tell me which session and date. Don't edit logged data.
