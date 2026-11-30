@@ -274,7 +274,7 @@ Capture before and after into Tools/agent-shots/onboarding/, Light and Dark.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 8h-chips2 · Weekday chips on the shared chip, outline contrast
+## ☑ 8h-chips2 · Weekday chips on the shared chip, outline contrast — 033c5cbb (outline #7F838A Light, #6B6F77 Dark, ≥ 3:1)
 ```
 One item: chips.
 1. Move the weekday chips (Plan settings and onboarding) onto OptionChip so they get the 44 pt tap target and the selected trait.
@@ -297,9 +297,9 @@ Captures of each changed screen, Light and Dark, into Tools/agent-shots/visual-f
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 9 · Archive (after 8f-fix)
+## ☐ 9 · Archive (after 8h-chips2)
 ```
-Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on the simulator; fix real failures and report counts. Release check: no review tools and no Replay onboarding in the App Store build. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
+Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on the simulator; fix real failures and report counts. Schema check must say OK to upload. Release check: no review tools, no Replay onboarding, no debug seed data and no TP_ONBOARDING_STEP in the App Store build; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
 
 ---
