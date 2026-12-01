@@ -304,8 +304,29 @@ Archive the next build from the latest commit (Review scheme, both containers). 
 
 ---
 
+## ☐ 10 · Streak missing from the share container's Production schema
+```
+One item: build 20261130.1 from TestFlight shows "Household error 12 invalidArguments: Error saving record streak-… zoneID=BuddyFeed:__defaultOwner__ … Cannot create new type Streak in production schema". 2 household records wait to send. Your schema check said both containers were unchanged and OK to upload, so it missed this.
+1. Find which container and zone this write goes to, and list every record type and field the share code writes (household, circles, live, handover, streak, progress, nudge…). Compare with docs/cloudkit-schema-deployed.txt and the Production schema of iCloud.com.guardianapps.twoplates.share.
+2. Fix the schema check so it compares against that full list and fails on any type or field missing in Production. Show it failing now on Streak.
+3. If Streak (or anything else) is missing in Development too, seed it into the share container's Development with the existing schema seed (Debug, TP_DEV_SYNC=1, samples deleted), on the simulator, not my iPhone.
+4. Tell me exactly what to deploy in CloudKit Console (container, types, fields, indexes), and update docs/cloudkit-schema-deployed.txt after I confirm.
+No new archive needed if the app code doesn't change. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 11 · Merge the earlier profiles (SYNC-REPAIR-PLAN §9), approved 1 Dec
+```
+One item: the earlier-profile merge, approved from the 1 Dec Copy check (build 20261130.1, Production, backlog 0). Make a fresh backup copy first, as on 21 Nov.
+1. Earlier Hein (Household 2) → current Hein: move 2 weight readings, 2 habits, 6 meal logs, 4 water entries, 1 fitness day, 1 program draft and 1 own day. Skip anything that already exists for the same date (and same value) on current Hein. Don't move his 4 old planned weeks; they're stale.
+2. Earlier Lenaigh has only 3 planned weeks and a buddy pair. First tell me why "same name and role in the current household" reads "no" (spelling, role, or she isn't in the current household). Do not remove her until I've answered.
+3. Household 2 (3 meal plans, 68 shopping items, 1 buddy pair, gyms) is not used. After step 1, and only if step 2 shows Lenaigh is in the current household, remove Household 2 with its old planned weeks, meal plans, shopping items and buddy pair.
+4. Never touch logged sets or sessions. Leave the 76 nameless BuddyFeed rows as they are.
+5. Before/after counts in the Copy check, and a Release-safe path (it runs once, on my phone, from Me › Settings › iCloud sync, behind a confirm).
+Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## Waiting on something
-- **Merge the two earlier profiles (Hein, Lenaigh):** waiting on Copy check from a TestFlight build ("Earlier household" block). The designer writes the approval prompt from those counts.
+- Item 11 step 2: Hein answers why Lenaigh reads "not in the current household" before anything of hers is removed.
 
 ## Later (not queued yet)
 - Archive warning: TwoPlatesAssets.appex is embedded via the build-products path instead of the app's Extensions folder. Fix the embed phase if App Store validation ever complains; until then it's a warning only.
