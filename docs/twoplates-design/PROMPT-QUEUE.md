@@ -325,6 +325,15 @@ One item: the earlier-profile merge, approved from the 1 Dec Copy check (build 2
 Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ 12 · Meals day numbers and the muscle-group chart
+```
+One item: two screens from the 1 Dec review.
+1. Meals › Plan: the capture shows four tiles (Kcal 1914, Protein 150 g, Carbs 191 g, Fat 68 g) with no name and no target, not the "Hein's day" rings with "of target" from 8f-fix. Find which build or path shows the tiles and make every path use the 8f-fix version: a name heading per adult, each number "of" its target, and the same look in Light and Dark. Never for a teen, nor in a household view a teen can see.
+2. My stats › Strength › a group (Legs): the "Last 12 weeks" line is drawn in body blue; strength data is strength green #2F7A4C. It shows +220 % from the average of each lift's change against its first week, so one lift that started very light swings the whole group. Instead use the median lift's change, and label the axis "vs first week". With fewer than 4 weeks of data, show the teaching empty state instead of a line. Add week labels along the bottom (at least the first and the last). The caption reads "Typical lift change since its first week" (no "one-rep max" wording). Teens never see this chart.
+Captures, Light and Dark, into Tools/agent-shots/visual-first/ with -after2 names.
+One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## Waiting on something
 - Item 11 step 2: Hein answers why Lenaigh reads "not in the current household" before anything of hers is removed.
 
