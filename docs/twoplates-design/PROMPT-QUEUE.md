@@ -320,10 +320,12 @@ Hotfix, highest priority. On build 20261130.1 from TestFlight, during a real wor
 • All exercises start at the same time and rest at the same time.
 • Updating a set on one exercise changes it on every exercise.
 • After the screen locks, the app doesn't come back to the exercise I was on; it jumps to the first one in the list.
+• The app has become sluggish during the workout (taps and screen changes lag).
 1. Reproduce it on the simulator with a seeded session of 4+ exercises (program day, Quick start and own day). Find the cause: per-exercise state (start, rest timer, set edits, current exercise) keyed by something not unique to the entry, e.g. a shared id, day name, exercise name, index or a value-type copy. Check what changed since 20261128.1 (8f, 8g day names, 8h, OptionChip, visual-first session screens) and say which commit broke it.
 2. Fix it so each exercise entry keeps its own start, rest and set edits, and the current exercise is restored by the entry's own id after lock, background and relaunch (Live Activity and lock-screen timer included).
-3. Today's session on my phone: don't change logged data. Tell me how to see whether sets were written to the wrong exercises, and propose a one-time, confirm-first repair only if they were.
-4. UI tests: two exercises, log a set on the second, check the first is untouched; rest on one doesn't start rest on another; lock/background and relaunch returns to the same exercise. They must fail on the current build first.
+3. Sluggishness: profile the workout screen in Instruments (Time Profiler and SwiftUI) on a release-like build with my real data size (1,084 sets, 55 sessions). Look for views redrawing every exercise on each timer tick, charts or sparklines (8f) recomputed in body, queries fetching all sets, and work on the main thread. Fix the top causes and give before/after numbers (tap to response, frame drops).
+4. Today's session on my phone: don't change logged data. Tell me how to see whether sets were written to the wrong exercises, and propose a one-time, confirm-first repair only if they were.
+5. UI tests: two exercises, log a set on the second, check the first is untouched; rest on one doesn't start rest on another; lock/background and relaunch returns to the same exercise. They must fail on the current build first. Add a performance test for the set screen (log a set and move to the next exercise) with a baseline.
 Then archive the next build (Review scheme, both containers) with the full Core, app unit and UI suites, schema check and release check, and STOP in Organizer with the build number.
 Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
