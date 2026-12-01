@@ -170,7 +170,7 @@
     "mealAmount", "mealWith", "mealOvernight", "vehicle", "business", "classifiedAt", "autoRule", "lockedFree", "isManual",
     "viaCarPlay", "receiptData_ckAsset", "mealReceiptData_ckAsset", "tollDetail"];
   const OTHER_KEYS = ["trip", "date", "name", "isDefault", "createdAt", "year", "make", "model", "plate", "plateState",
-    "kindRaw", "amount", "note", "totalCost", "gallons", "station", "vin"];
+    "kindRaw", "amount", "note", "totalCost", "gallons", "station", "vin", "isCharge", "kwh", "atHome"];
   const DESIRED = [...new Set([...TRIP_KEYS, ...OTHER_KEYS])].map((k) => "CD_" + k);
 
   // Field name in the app's change history, and how the app writes the values.
@@ -251,7 +251,8 @@
             break;
           case "CD_FuelEntry":
             out.fuel.push({ id: r.recordName, date: date(r, "date") || new Date(0), cost: dbl(r, "totalCost"),
-              gallons: dbl(r, "gallons"), station: str(r, "station"), vehicleId: str(r, "vehicle"), receipt: !!F(r, "receiptData_ckAsset") });
+              gallons: dbl(r, "gallons"), station: str(r, "station"), vehicleId: str(r, "vehicle"), receipt: !!F(r, "receiptData_ckAsset"),
+              charge: !!dbl(r, "isCharge"), kwh: dbl(r, "kwh"), home: !!dbl(r, "atHome") });
             break;
         }
       }
@@ -1244,7 +1245,7 @@
     const src = { imported: "from statement", manual: "typed in", estimated: "estimated" };
     const rows = [
       ...tl.map((t) => ({ id: t.id, k: "toll", r: false, date: t.start, what: "Tolls", detail: [route(t), src[t.tollSource]].filter(Boolean).join(" · "), v: t.vehicleId, amt: t.tolls })),
-      ...fu.map((x) => ({ id: x.id, k: "fuel", r: x.receipt, date: x.date, what: "Fuel" + (x.station ? " · " + x.station : ""), detail: x.gallons ? `${num(x.gallons, 3)} ${RG.vol} · ${money(x.cost / x.gallons)}/${RG.vol}` : "", v: x.vehicleId, amt: x.cost })),
+      ...fu.map((x) => ({ id: x.id, k: "fuel", r: x.receipt, date: x.date, what: x.charge ? (x.home ? "Home charging" : "Charging") + (x.station ? " · " + x.station : "") : "Fuel" + (x.station ? " · " + x.station : ""), detail: x.charge ? (x.kwh ? `${num(x.kwh, 1)} kWh · ${money(x.cost / x.kwh)}/kWh` : "") : x.gallons ? `${num(x.gallons, 3)} ${RG.vol} · ${money(x.cost / x.gallons)}/${RG.vol}` : "", v: x.vehicleId, amt: x.cost })),
       ...ex.map((x) => ({ id: x.id, k: "expense", r: x.receipt, date: x.date, what: EXPENSE[x.kind] || "Other", detail: x.note, v: x.vehicleId, amt: x.amount })),
     ].sort((a, b) => b.date - a.date);
     const missingCard = missing.length ? `<div class="card" style="padding:0;overflow:hidden"><div class="topbar" style="padding:14px 16px"><b>Toll roads, no amount yet</b>
