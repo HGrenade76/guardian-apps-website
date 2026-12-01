@@ -304,7 +304,7 @@ Archive the next build from the latest commit (Review scheme, both containers). 
 
 ---
 
-## ☐ 10 · Streak missing from the share container's Production schema
+## ☑ 10 · Streak missing from the share container's Production schema — deployed 1 Dec (verify: Copy check shows no household error, 0 waiting)
 ```
 One item: build 20261130.1 from TestFlight shows "Household error 12 invalidArguments: Error saving record streak-… zoneID=BuddyFeed:__defaultOwner__ … Cannot create new type Streak in production schema". 2 household records wait to send. Your schema check said both containers were unchanged and OK to upload, so it missed this.
 1. Find which container and zone this write goes to, and list every record type and field the share code writes (household, circles, live, handover, streak, progress, nudge…). Compare with docs/cloudkit-schema-deployed.txt and the Production schema of iCloud.com.guardianapps.twoplates.share.
