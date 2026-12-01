@@ -297,7 +297,7 @@ Captures of each changed screen, Light and Dark, into Tools/agent-shots/visual-f
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 9 · Archive (after 8h-chips2)
+## ☑ 9 · Archive — 20261130.1 built (52ffd781); Core 1493, app unit 614, UI 384 pass
 ```
 Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on the simulator; fix real failures and report counts. Schema check must say OK to upload. Release check: no review tools, no Replay onboarding, no debug seed data and no TP_ONBOARDING_STEP in the App Store build; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
@@ -308,6 +308,10 @@ Archive the next build from the latest commit (Review scheme, both containers). 
 - **Merge the two earlier profiles (Hein, Lenaigh):** waiting on Copy check from a TestFlight build ("Earlier household" block). The designer writes the approval prompt from those counts.
 
 ## Later (not queued yet)
+- Archive warning: TwoPlatesAssets.appex is embedded via the build-products path instead of the app's Extensions folder. Fix the embed phase if App Store validation ever complains; until then it's a warning only.
+- Capture tests must never overwrite: with no phase set, save with a date suffix instead of the bare name (the full UI run on 30 Nov overwrote the visual-first "before" images).
+- Fix B simulator keypad stall (6 set-screen UI tests); passes on Fix A.
+- Decided 30 Nov: #4A7FB8 stays as the body data colour, allowed only in ChartKit; banned everywhere else.
 - Record the program id on each logged session (next time the store schema changes anyway), replacing the device-only program-stretch log used by the end-of-program review.
 - Garmin double-counting in Health (when Garmin is built).
 - Dark-mode versions of the exercise pictures (no pale squares).
