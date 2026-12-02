@@ -314,7 +314,7 @@ One item: build 20261130.1 from TestFlight shows "Household error 12 invalidArgu
 No new archive needed if the app code doesn't change. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H1 · HOTFIX: one exercise's state is applied to every exercise (before 11 and 12)
+## ☑ H1 · HOTFIX: one exercise's state is applied to every exercise — fixed fd2a6f9c (current exercise by entry id, rest per exercise, redraws 41 → 3); archive in H1b
 ```
 Hotfix, highest priority. On build 20261130.1 from TestFlight, during a real workout on my iPhone today:
 • All exercises start at the same time and rest at the same time.
@@ -329,6 +329,16 @@ Hotfix, highest priority. On build 20261130.1 from TestFlight, during a real wor
 5. UI tests: two exercises, log a set on the second, check the first is untouched; rest on one doesn't start rest on another; lock/background and relaunch returns to the same exercise. They must fail on the current build first. Add a performance test for the set screen (log a set and move to the next exercise) with a baseline.
 Then archive the next build (Review scheme, both containers) with the full Core, app unit and UI suites, schema check and release check, and STOP in Organizer with the build number.
 Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ H1b · Finish the hotfix build (correct the index note first)
+```
+One item: finish the hotfix build.
+1. Correction first: I did NOT confirm recordName Queryable on BuddyMember, SessionSummary, Nudge, LiveSession or Progress. The Console's Add Index dialog doesn't offer recordName, so nothing was added or checked. Only Streak (memberID String, current Int64, best Int64, no indexes) is confirmed in Production. Fix docs/cloudkit-share-production.txt and docs/cloudkit-schema-deployed.txt to say exactly that, mark the five indexes "unconfirmed (item 10b checks with cktool)", and make the schema check report them as unconfirmed rather than OK.
+2. Find the Core test that looped at 100 % CPU (last logged in LongDayAndPushTests). Say whether it predates fd2a6f9c, fix the cause (not the test's timeout), and give every Core test a time limit so a loop fails instead of hanging.
+3. Full Core, app unit and UI suites (UI once, on Fix A), release check, bump to 20261201.1, archive (Review scheme, both containers), open in Organizer, back up.
+4. My report said editing a set on one exercise changed it on every exercise, and your set-isolation test passed on the old code. Tell me what on screen could have looked like that (the shared rest/Go chip, the lock-screen Log set, a shared planned value), so I know what to retest.
+Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP in Organizer with the build number.
 ```
 
 ## ☐ 10b · Confirm the share schema with cktool (after H1)
