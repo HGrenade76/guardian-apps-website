@@ -331,7 +331,7 @@ Then archive the next build (Review scheme, both containers) with the full Core,
 Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ H1b · Finish the hotfix build — index note corrected 24dd3203, Core time limit cf4df73f, suites pass; release check and archive 20261201.1 still to run
+## ☑ H1b · Finish the hotfix build — archive 20261201.1 (26be1ee1); release check passes, schema check 2 (five indexes unconfirmed)
 ```
 One item: finish the hotfix build.
 1. Correction first: I did NOT confirm recordName Queryable on BuddyMember, SessionSummary, Nudge, LiveSession or Progress. The Console's Add Index dialog doesn't offer recordName, so nothing was added or checked. Only Streak (memberID String, current Int64, best Int64, no indexes) is confirmed in Production. Fix docs/cloudkit-share-production.txt and docs/cloudkit-schema-deployed.txt to say exactly that, mark the five indexes "unconfirmed (item 10b checks with cktool)", and make the schema check report them as unconfirmed rather than OK.
