@@ -22,9 +22,17 @@
   const DAY = 86400000;
   const startOfDay = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
   const today0 = () => startOfDay(new Date());
-  const fmtDate = (d) => d ? d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric" }) : "";
-  const fmtDay = (d) => d ? d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) : "";
-  const fmtTime = (d) => d ? d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "";
+  const FMT = {
+    md: new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" }),
+    mdy: new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric", year: "numeric" }),
+    day: new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" }),
+    time: new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }),
+    wk: new Intl.DateTimeFormat(undefined, { weekday: "long" }),
+  };
+  const THIS_YEAR = new Date().getFullYear();
+  const fmtDate = (d) => d ? (d.getFullYear() === THIS_YEAR ? FMT.md : FMT.mdy).format(d) : "";
+  const fmtDay = (d) => d ? FMT.day.format(d) : "";
+  const fmtTime = (d) => d ? FMT.time.format(d) : "";
   const fmtDur = (s) => { s = Math.round(s || 0); if (s < 60) return s ? `${s}s` : ""; const m = Math.round(s / 60); return m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${m % 60}m`; };
   const isoDay = (d) => d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` : "";
   const relDue = (d) => {
@@ -34,7 +42,7 @@
     if (n === 1) return "Due tomorrow";
     if (n === -1) return "1 day overdue";
     if (n < 0) return `${-n} days overdue`;
-    if (n < 7) return `Due ${d.toLocaleDateString(undefined, { weekday: "long" })}`;
+    if (n < 7) return `Due ${FMT.wk.format(d)}`;
     return `Due ${fmtDate(d)}`;
   };
 
@@ -193,7 +201,13 @@
       const out = { sessions: [], actions: [], decisions: [], risks: [] };
       for (const r of Object.values(this._recs)) {
         switch (r.recordType) {
-          case "CD_SessionModel": out.sessions.push(sessionFrom(r)); break;
+          case "CD_SessionModel": {
+            // Decoding the list fields is the slow part of a refresh; reuse it until the record changes.
+            const key = r.recordName + "|" + r.recordChangeTag;
+            this._sc = this._sc || {};
+            if (!this._sc[key]) this._sc[key] = sessionFrom(r);
+            out.sessions.push(this._sc[key]); break;
+          }
           case "CD_ActionModel": out.actions.push(actionFrom(r)); break;
           case "CD_DecisionModel": out.decisions.push(decisionFrom(r)); break;
           case "CD_RiskModel": out.risks.push(riskFrom(r)); break;
@@ -524,6 +538,7 @@
     if (S.view === "sessions") S.selected = arg ? decodeURIComponent(arg) : (S.selectedSession || null);
     if (S.view === "actions") S.filterA = S.filter;
     if (prev !== S.view) S.q = "";
+    S.limit = PAGE;
     document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.view === S.view));
     render();
     $("#main").focus({ preventScroll: true });
@@ -703,6 +718,7 @@
   }
 
   // ---------- Actions ----------
+  const PAGE = 100;
   function actionsFiltered() {
     const q = S.q.toLowerCase();
     const base = {
@@ -727,8 +743,9 @@
           <button class="btn" id="csv">${icon(I.dl)}Export CSV</button></div></div>
       <div class="tabs">${Object.keys(names).filter((k) => k !== "confirm" || counts.confirm || S.filter === "confirm").map((k) => `<a href="#/actions/${k}" class="${S.filter === k ? "on" : ""}">${names[k]}<i>${counts[k]}</i></a>`).join("")}</div>
       <div class="split">
-        <div class="card"><div class="list">${rows.length ? rows.map((a) => actionRow(a)).join("") : '<div class="empty">No actions here.</div>'}</div></div>
-        <div class="card">${sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
+        <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map((a) => actionRow(a)).join("") : '<div class="empty">No actions here.</div>'}</div>
+          ${rows.length > S.limit ? `<button class="btn block" data-more>Show ${Math.min(PAGE, rows.length - S.limit)} more of ${rows.length - S.limit}</button>` : ""}</div>
+        <div class="card" id="detail">${sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
       </div>`;
   }
 
@@ -801,6 +818,7 @@
         if (!after.some((x) => x.rec === a.rec)) {
           const next = after[Math.min(pos, after.length - 1)];
           S.selectedAction = next ? next.rec : null;
+          if (next) S.limit = Math.max(S.limit || PAGE, after.indexOf(next) + 1);
           S.scrollToSel = true;
         }
       }
@@ -944,14 +962,15 @@
     if (v && v.fallback) { note = '<p class="muted" style="margin:0 0 8px">No focused transcript for this meeting, so here is the full one.</p>'; v = v.fallback; }
     if (v && v.url) { box.innerHTML = `This transcript is large. <a href="${esc(v.url)}" target="_blank" rel="noopener">Open it in a new tab</a>.`; return; }
     if (!v) { box.innerHTML = '<span class="muted">No transcript for this meeting.</span>'; return; }
-    let h = esc(v);
+    if (S.txEscSrc !== v) { S.txEscSrc = v; S.txEsc = esc(v); }
+    let h = S.txEsc;
     const q = S.txQ.trim();
     if (q.length > 1) {
       const re = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
       h = h.replace(re, (m) => `<mark>${m}</mark>`);
     }
     box.innerHTML = note + h;
-    const m = box.querySelector("mark"); if (m) m.scrollIntoView({ block: "center" });
+    const m = box.querySelector("mark"); if (m) box.scrollTop = Math.max(0, m.offsetTop - box.offsetTop - box.clientHeight / 2);
   }
 
   // ---------- Decisions ----------
@@ -995,12 +1014,20 @@
         location.hash = "#/actions/" + (a && !isOpen(a) ? "all" : "open");
         return;
       }
-      S.selectedAction = rec; render(); return;
+      S.selectedAction = rec;
+      const a = S.actions.find((x) => x.rec === rec), box = $("#detail");
+      if (a && box) {
+        document.querySelectorAll(".row.sel").forEach((r) => r.classList.remove("sel"));
+        row.classList.add("sel");
+        box.innerHTML = actionDetail(a);
+      } else render();
+      return;
     }
     if (t.closest("[data-setname]")) { S.editName = true; render(); const i = $("#name-in"); if (i) i.focus(); return; }
     if (t.closest("[data-name-cancel]")) { S.editName = false; render(); return; }
     const of = t.closest("[data-owner-filter]");
     if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
+    if (t.closest("[data-more]")) { S.limit += PAGE; render(); return; }
     const dl = t.closest("[data-delete]");
     if (dl) { S.confirmDelete = dl.dataset.delete; render(); const d = document.querySelector(".danger"); if (d) d.scrollIntoView({ block: "center" }); return; }
     if (t.closest("[data-delete-no]")) { S.confirmDelete = null; render(); return; }
@@ -1051,11 +1078,14 @@
 
   document.addEventListener("input", (e) => {
     if (e.target.id === "f-owner") showOwners(e.target);
-    if (e.target.id === "q") { S.q = e.target.value; clearTimeout(S.qh); S.qh = setTimeout(render, 180); }
-    if (e.target.id === "txq") { S.txQ = e.target.value; const s = sess(S.selected); if (s) paintTranscript(S.tx[s.rec + "|" + S.txMode]); }
+    if (e.target.id === "q") { S.q = e.target.value; S.limit = PAGE; clearTimeout(S.qh); S.qh = setTimeout(render, 180); }
+    if (e.target.id === "txq") {
+      S.txQ = e.target.value; clearTimeout(S.txh);
+      S.txh = setTimeout(() => { const s = sess(S.selected); if (s) paintTranscript(S.tx[s.rec + "|" + S.txMode]); }, 200);
+    }
   });
   document.addEventListener("change", (e) => {
-    if (e.target.id === "owner") { S.owner = e.target.value; render(); }
+    if (e.target.id === "owner") { S.owner = e.target.value; S.limit = PAGE; render(); }
     if (e.target.id === "f-status") {
       const f = $("#f-done"), done = e.target.value === "Done";
       f.disabled = !done;

@@ -181,3 +181,6 @@ select.sel{height:38px;border:1px solid #D5DAE3;border-radius:10px;background:#f
 .gate-home{position:absolute;top:22px;left:5%;display:inline-flex;align-items:center;gap:.55rem;color:#EAF0F8;text-decoration:none;font-weight:600;font-size:1.05rem;letter-spacing:-.01em;opacity:.9;transition:opacity .2s}
 .gate-home:hover{opacity:1}
 .gate-home img{width:26px;height:26px}
+/* Let the browser skip layout and paint for rows that are off screen. */
+.list > .row{content-visibility:auto;contain-intrinsic-size:auto 64px}
+.transcript{position:relative}
