@@ -341,7 +341,7 @@ One item: finish the hotfix build.
 Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP in Organizer with the build number.
 ```
 
-## ☐ 10b · Confirm the share schema with cktool (after H1)
+## ◐ 10b · Confirm the share schema with cktool — b7181e27: five recordName indexes were missing in Dev and Prod, added to Development; Hein to deploy
 ```
 Share container follow-up. Streak (memberID String, current Int64, best Int64) is in Production. The Console's Add Index dialog doesn't offer recordName as a field, so I couldn't add or confirm the recordName QUERYABLE indexes. I've saved a management token with xcrun cktool save-token (it's in the keychain, not in the repo).
 1. Export the Development and Production schemas of iCloud.com.guardianapps.twoplates.share with cktool. Report whether BuddyMember, SessionSummary, Nudge, LiveSession and Progress already have ___recordID QUERYABLE in each, and whether all 22 types and their fields are in Production.
