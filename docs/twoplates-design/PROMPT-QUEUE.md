@@ -331,7 +331,7 @@ Then archive the next build (Review scheme, both containers) with the full Core,
 Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H1b · Finish the hotfix build (correct the index note first)
+## ◐ H1b · Finish the hotfix build — index note corrected 24dd3203, Core time limit cf4df73f, suites pass; release check and archive 20261201.1 still to run
 ```
 One item: finish the hotfix build.
 1. Correction first: I did NOT confirm recordName Queryable on BuddyMember, SessionSummary, Nudge, LiveSession or Progress. The Console's Add Index dialog doesn't offer recordName, so nothing was added or checked. Only Streak (memberID String, current Int64, best Int64, no indexes) is confirmed in Production. Fix docs/cloudkit-share-production.txt and docs/cloudkit-schema-deployed.txt to say exactly that, mark the five indexes "unconfirmed (item 10b checks with cktool)", and make the schema check report them as unconfirmed rather than OK.
@@ -374,6 +374,9 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 - Item 11 step 2: Hein answers why Lenaigh reads "not in the current household" before anything of hers is removed.
 
 ## Later (not queued yet)
+- Show / Hide logged sets: make it per exercise (remembered per entry) instead of one switch for the whole workout.
+- Core tests that fail in UTC+14 (3) and at 22:13 local (1): fix the date handling, not the tests.
+- UI on Fix A: 5 Train/Progress classes fail from leftover seed state; erase Fix A and reseed before the next full run.
 - Archive warning: TwoPlatesAssets.appex is embedded via the build-products path instead of the app's Extensions folder. Fix the embed phase if App Store validation ever complains; until then it's a warning only.
 - Capture tests must never overwrite: with no phase set, save with a date suffix instead of the bare name (the full UI run on 30 Nov overwrote the visual-first "before" images).
 - Fix B simulator keypad stall (6 set-screen UI tests); passes on Fix A.
