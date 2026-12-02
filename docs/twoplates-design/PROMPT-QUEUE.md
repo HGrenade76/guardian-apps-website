@@ -331,6 +331,15 @@ Then archive the next build (Review scheme, both containers) with the full Core,
 Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ 10b · Confirm the share schema with cktool (after H1)
+```
+Share container follow-up. Streak (memberID String, current Int64, best Int64) is in Production. The Console's Add Index dialog doesn't offer recordName as a field, so I couldn't add or confirm the recordName QUERYABLE indexes. I've saved a management token with xcrun cktool save-token (it's in the keychain, not in the repo).
+1. Export the Development and Production schemas of iCloud.com.guardianapps.twoplates.share with cktool. Report whether BuddyMember, SessionSummary, Nudge, LiveSession and Progress already have ___recordID QUERYABLE in each, and whether all 22 types and their fields are in Production.
+2. If any are missing in Development, add them with cktool import-schema to Development only (never Production), and tell me exactly what Deploy Schema Changes should then list.
+3. Update docs/cloudkit-share-production.txt from the real export (drop "unconfirmed"), update docs/cloudkit-schema-deployed.txt, and make the schema check read Production through the token. It must say OK once I've deployed.
+One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ 11 · Merge the earlier profiles (SYNC-REPAIR-PLAN §9), approved 1 Dec
 ```
 One item: the earlier-profile merge, approved from the 1 Dec Copy check (build 20261130.1, Production, backlog 0). Make a fresh backup copy first, as on 21 Nov.
