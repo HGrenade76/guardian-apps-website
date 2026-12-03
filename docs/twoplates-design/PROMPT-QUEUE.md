@@ -377,7 +377,7 @@ So Lenaigh is no longer on the household share.
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ 12 · Meals day numbers and the muscle-group chart — written (shared AdultMacroDays for Plan and Eat; median line, green); final test run and commit pending after the connection drop
+## ☑ 12 · Meals day numbers and the muscle-group chart — done (shared AdultMacroDays for Plan and Eat; median line in strength green)
 ```
 One item: two screens from the 1 Dec review.
 1. Meals › Plan: the capture shows four tiles (Kcal 1914, Protein 150 g, Carbs 191 g, Fat 68 g) with no name and no target, not the "Hein's day" rings with "of target" from 8f-fix. Find which build or path shows the tiles and make every path use the 8f-fix version: a name heading per adult, each number "of" its target, and the same look in Light and Dark. Never for a teen, nor in a household view a teen can see.
@@ -391,6 +391,7 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- Stats seed: make its loads rise realistically (a few % a week) so captures don't show +390 %.
 - Show / Hide logged sets: make it per exercise (remembered per entry) instead of one switch for the whole workout.
 - Core tests that fail in UTC+14 (3) and at 22:13 local (1): fix the date handling, not the tests.
 - UI on Fix A: 5 Train/Progress classes fail from leftover seed state; erase Fix A and reseed before the next full run.
