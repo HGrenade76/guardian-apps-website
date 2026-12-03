@@ -368,6 +368,7 @@ One item, read-only first. My Copy check on 20261201.1 (2 Dec): no sync errors, 
 • Dec 1 at 16:47:24 "Invite: household share ready, 1 people on it", then 16:47:49 "household share: 0 joined, 0 pending".
 • "Waiting to send: 1 household".
 So Lenaigh is no longer on the household share.
+• At 16:47 on 1 Dec I tapped Invite for Lenaigh, because she didn't look connected (probably the missing recordName indexes, deployed 2 Dec). So Invite for someone already joined made a new or emptied share. Invite must check the existing share first: if she's on it, say so and offer "Send the link again"; never start a new share.
 1. Find what at Dec 1 16:47 (build 20261130.1 or 20261201.1, around the Streak error and its retry) made the app create or reset the household share instead of reusing the existing one with Lenaigh on it. Say which code path and commit.
 2. Fix it so the app never replaces or empties an existing share: it fetches the existing share by its record id, and if that fails it reports why and stops. Tests for: existing share kept on retry, after a save error, after relaunch.
 3. Tell me whether Lenaigh's earlier share still exists on the server, and the simplest way to get her back: her opening the app, re-accepting the old link, or a new invite. Don't delete any share or zone.
