@@ -350,7 +350,7 @@ Share container follow-up. Streak (memberID String, current Int64, best Int64) i
 One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 11 · Merge the earlier profiles (SYNC-REPAIR-PLAN §9), approved 1 Dec
+## ◐ 11 · Merge the earlier profiles (SYNC-REPAIR-PLAN §9), approved 1 Dec — Hein merge built 65a65769 (runs on the phone from the next build); Lenaigh reason line added; Household 2 removal waits on Hein's answer
 ```
 One item: the earlier-profile merge, approved from the 1 Dec Copy check (build 20261130.1, Production, backlog 0). Make a fresh backup copy first, as on 21 Nov.
 1. Earlier Hein (Household 2) → current Hein: move 2 weight readings, 2 habits, 6 meal logs, 4 water entries, 1 fitness day, 1 program draft and 1 own day. Skip anything that already exists for the same date (and same value) on current Hein. Don't move his 4 old planned weeks; they're stale.
@@ -371,7 +371,8 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 ```
 
 ## Waiting on something
-- Item 11 step 2: Hein answers why Lenaigh reads "not in the current household" before anything of hers is removed.
+- Item 11 step 2: after the next build, Hein sends Copy check's Lenaigh "no (…)" line; then a separate step removes Household 2.
+- Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
 - Show / Hide logged sets: make it per exercise (remembered per entry) instead of one switch for the whole workout.
