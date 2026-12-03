@@ -361,7 +361,7 @@ One item: the earlier-profile merge, approved from the 1 Dec Copy check (build 2
 Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H2 · Household share lost Lenaigh on 1 Dec (before 12)
+## ☑ H2 · Household share lost Lenaigh on 1 Dec — 5710ac93: makeShare read the share with try? and replaced it on any read failure (since eafa0b52); now never replaces, stops with a reason
 ```
 One item, read-only first. My Copy check on 20261201.1 (2 Dec): no sync errors, server counts match (SetLog 1116/1116, sessions 56/56), but:
 • Nov 19 to Nov 21: "household share: 1 joined, 0 pending", "2 people on it".
@@ -386,8 +386,14 @@ Captures, Light and Dark, into Tools/agent-shots/visual-first/ with -after2 name
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ 13 · Archive (merge, item 12, share fix)
+```
+Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on a freshly erased simulator; fix real failures and report counts. Schema check must say OK to upload (read live). Release check: no review tools, no Replay onboarding, no debug seed data, no TP_ launch settings; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
+```
+
 ## Waiting on something
 - Item 11 step 2: after the next build, Hein sends Copy check's Lenaigh "no (…)" line; then a separate step removes Household 2.
+- After build 13: Hein opens Invite for Lenaigh, sends the new link, she joins on her phone (latest build); Copy check shows "Household share: Hein (owner), Lenaigh (joined)".
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
