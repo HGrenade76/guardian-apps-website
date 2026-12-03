@@ -361,6 +361,21 @@ One item: the earlier-profile merge, approved from the 1 Dec Copy check (build 2
 Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ H2 · Household share lost Lenaigh on 1 Dec (before 12)
+```
+One item, read-only first. My Copy check on 20261201.1 (2 Dec): no sync errors, server counts match (SetLog 1116/1116, sessions 56/56), but:
+• Nov 19 to Nov 21: "household share: 1 joined, 0 pending", "2 people on it".
+• Dec 1 at 16:47:24 "Invite: household share ready, 1 people on it", then 16:47:49 "household share: 0 joined, 0 pending".
+• "Waiting to send: 1 household".
+So Lenaigh is no longer on the household share.
+1. Find what at Dec 1 16:47 (build 20261130.1 or 20261201.1, around the Streak error and its retry) made the app create or reset the household share instead of reusing the existing one with Lenaigh on it. Say which code path and commit.
+2. Fix it so the app never replaces or empties an existing share: it fetches the existing share by its record id, and if that fails it reports why and stops. Tests for: existing share kept on retry, after a save error, after relaunch.
+3. Tell me whether Lenaigh's earlier share still exists on the server, and the simplest way to get her back: her opening the app, re-accepting the old link, or a new invite. Don't delete any share or zone.
+4. Say what the 1 waiting household record is.
+5. Copy check: show the share's participants by name with their status (owner, joined, pending, removed), and log any share create or reset with its reason.
+One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ 12 · Meals day numbers and the muscle-group chart
 ```
 One item: two screens from the 1 Dec review.
