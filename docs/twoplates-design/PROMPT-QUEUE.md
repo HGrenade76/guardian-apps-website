@@ -388,7 +388,7 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 
 ## ☐ 13 · Archive (merge, item 12, share fix)
 ```
-Archive the next build from the latest commit (Review scheme, both containers). Before archiving: full Core and app unit suites, and the full UI suite once on a freshly erased simulator; fix real failures and report counts. Schema check must say OK to upload (read live). Release check: no review tools, no Replay onboarding, no debug seed data, no TP_ launch settings; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
+Archive the next build from the latest commit (Review scheme, both containers), with a new build number (20261203.1 or later; 20261201.1 is already in TestFlight). A Debug build showing 20261201.1 is on my iPhone: say whether you installed it (you must not), and don't install anything on it. Before archiving: full Core and app unit suites, and the full UI suite once on a freshly erased simulator; fix real failures and report counts. Schema check must say OK to upload (read live). Release check: no review tools, no Replay onboarding, no debug seed data, no TP_ launch settings; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
 
 ## Waiting on something
