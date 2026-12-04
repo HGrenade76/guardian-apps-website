@@ -386,7 +386,7 @@ Captures, Light and Dark, into Tools/agent-shots/visual-first/ with -after2 name
 One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 13 · Archive (merge, item 12, share fix)
+## ☑ 13 · Archive (merge, item 12, share fix) — 20261204.1 (821e6b96); schema OK live; release check fails on any TP_ name
 ```
 Archive the next build from the latest commit (Review scheme, both containers), with a new build number (20261203.1 or later; 20261201.1 is already in TestFlight). A Debug build showing 20261201.1 is on my iPhone: say whether you installed it (you must not), and don't install anything on it. Before archiving: full Core and app unit suites, and the full UI suite once on a freshly erased simulator; fix real failures and report counts. Schema check must say OK to upload (read live). Release check: no review tools, no Replay onboarding, no debug seed data, no TP_ launch settings; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
@@ -397,6 +397,8 @@ Archive the next build from the latest commit (Review scheme, both containers), 
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- UI run setup: grant Reminders access (simctl privacy grant) after erasing the simulator, so the 2 Reminders classes don't fail.
+- The agent didn't say whether it installed the Debug build seen on Hein's phone on 3 Dec; ask once.
 - Stats seed: make its loads rise realistically (a few % a week) so captures don't show +390 %.
 - Show / Hide logged sets: make it per exercise (remembered per entry) instead of one switch for the whole workout.
 - Core tests that fail in UTC+14 (3) and at 22:13 local (1): fix the date handling, not the tests.
