@@ -404,6 +404,20 @@ One item, two blockers on 20261204.1 from TestFlight. Correction first: the pers
 Tests for each. Then archive the next build (new number, Review scheme, both containers), full suites, schema check (live) and release check; STOP in Organizer with the build number. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone.
 ```
 
+## ☐ M · Move TwoPlates out of iCloud Drive to ~/Developer/TwoPlates (asked 5 Dec), before H4
+```
+One item: move all TwoPlates folders out of iCloud Drive so the repo can be backed up to GitHub properly and codesign stops breaking.
+1. Before anything: commit or stash nothing new; report git status, the current folder paths of twoplates-ios, Tools and Backups, and their sizes. Quit Xcode and the Simulator.
+2. Make sure every file is really on the Mac, not an iCloud placeholder: brctl download on the three folders, then find them for any "*.icloud" files; if any remain, STOP and list them.
+3. Copy (don't move) to ~/Developer/TwoPlates/ keeping them side by side so ../Tools paths still work: ~/Developer/TwoPlates/twoplates-ios, ~/Developer/TwoPlates/Tools, ~/Developer/TwoPlates/Backups. Use ditto (keeps permissions, extended attributes and the .git folder). Skip .build, DerivedData and other build output.
+4. Verify the copy: git status clean and the same HEAD as the old folder, git fsck passes, file counts match (excluding build output), xcodegen generate, Core tests with the normal .build path, and one Debug simulator build with -derivedDataPath ~/Library/Developer/Xcode/DerivedData/TwoPlates. Archive builds come later; no archive now.
+5. Update paths: Tools/backup.sh, any script with an iCloud path, ../Tools/design-drop (still read-only), and CLAUDE.md (remove the iCloud notes and scratch-path workaround, say where the folders live now). Commit.
+6. Rename the old iCloud folders to "<name> (moved to Developer 5 Dec)". Don't delete them; I'll delete them myself after a week of working from the new place.
+7. GitHub backup: check whether this clone can push to redesign-2026 without force (Screenshots/ is 800 MB in history; the earlier pushes came from a filtered copy). Report which it is. If it can't fast-forward, keep the filtered-copy method and make it one script, scripts/push-backup.sh, that builds the filtered copy from the new folder, checks for secrets (*.p8, *.p12, tokens, the Strava secret, .env) and pushes only to redesign-2026, never main, never force. Don't push yet; I'll say "push".
+8. Tell me the exact command to restart you in the new folder.
+One item only. Work in this chat, no helper agents. Run only the checks above, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ H4 · Let Landi join with her own household on her phone (decided 5 Dec)
 ```
 One item. Ruling: Landi belongs in my household; change the rule safely, reusing the item 11 merge code.
