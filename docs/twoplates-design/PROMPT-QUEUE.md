@@ -415,6 +415,16 @@ One item: the last step of the earlier-profile merge. The 5 Dec Copy check (2026
 Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ 14 · Dead-code scan (after 11b, before the next archive)
+```
+One item: find and remove dead code, report first.
+1. Scan the app and TwoPlatesCore with Periphery (brew install periphery; periphery scan with the app and test targets, retain public in Core only if the app uses it) plus a check for unused assets, strings, files not in any target, and unused launch settings and feature switches.
+2. Write docs/DEAD-CODE-REPORT.md grouped as: safe to remove; Debug/review-only (keep, but confirm they're compiled out of Release); one-time repairs whose job is done (list each with the Copy check line that shows it's done); unsure. Give file, symbol and why for each.
+3. Never remove, even if unused: SwiftData model types or stored properties, CloudKit record types or fields, schema seeds, anything in the share manifest, teen safety rules and their tests, migrations, the merge and repair code until 11b is done, licence and credit files.
+4. STOP after the report and wait for my go before deleting. Then delete in small groups (one commit per group), building and running Core, app unit and the affected UI tests after each.
+Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## Waiting on something
 - After H3's build: Hein invites Landi (his wife; she was the joined participant, not Lenaigh), she joins; Copy check shows "Household share: Hein (owner), Landi (joined)".
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
