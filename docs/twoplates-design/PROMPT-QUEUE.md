@@ -429,7 +429,33 @@ One item. Ruling: Landi belongs in my household; change the rule safely, reusing
 Unit tests on copies of both stores, plus a join test with an existing household. If it needs a new stored field, STOP and say so first (CloudKit deploy). Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 11b · Remove Household 2 and the earlier Lenaigh (approved 5 Dec)
+## ☐ H5 · STOP-SHIP: 20261205.1 shows the empty household and calls the real one "earlier" (5 Dec)
+```
+HOTFIX, one item. Change and delete nothing in my data while you investigate.
+Copy check on my phone, 20261205.1, Production, backlog 0:
+- "Household 1 (shown) owned here: 2 people, 0 sessions"
+- "Household 2 owned here: 3 people, 62 sessions" with Hein, Lenaigh and Landi, sessions from 6 Oct to 5 Dec (1 Dec Push, 3 Dec Legs with Landi and Lenaigh, 5 Dec Long run), meal plans 8, shopping 173.
+- "Earlier profile merge: can't run: counts differ (3 weight readings, 2 approved)". That check saved us.
+On 20261204.1 it was the other way round: the shown household had the 61 sessions and 1274 sets, and Household 2 had 0 sessions. So Household 2 is now my REAL household, and 11b as written would delete it.
+1. Find the commit that changed which household is shown or called "earlier" (H3 or H4 most likely: household picking, join or share code). Report the cause before fixing.
+2. Rule: the shown household is the one that holds the owner's logged sessions; store the chosen household id and never switch by creation order, record order or id. If two households both have sessions, ask me; never switch silently. "Earlier" means the other one, worked out the same way.
+3. Say which household the 5 Dec Long run was saved to and on which build, and where a session logged on 20261205.1 would be saved now.
+4. Guards on every one-time repair (earlier profile merge, Remove earlier household / 11b, Landi's Leave-out removal): refuse if the household or profile to be removed or emptied holds any session or set, or anything newer than 30 days; re-count right before acting, not from a saved count.
+5. Copy check: "Shown household: <id short> because <reason>", session and set counts per household on one line each.
+Unit tests on a copy of my store with both households exactly as above: the household with 62 sessions is shown; every repair refuses to touch it. Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 17 · Gym lookup is back (after H5)
+```
+One item: people could look up their gym by name and it's gone. Find in git history where gym lookup lived (search, the commit that removed or hid it, and why), then bring it back:
+1. Me › My gym and the set-up screen "Where you train" (Gym) get "Find your gym": a search by name or address with Apple Maps search (MapKit local search, no API key, no partner approval), nearest first when location is allowed (When In Use only, asked at that moment, works without it by typing a town).
+2. Picking a gym saves its name and place to the person's gym (existing fields; if it needs a new stored field, STOP and say so first, CloudKit deploy) and keeps the full-gym kit preset with "Change kit".
+3. Buddies who pick the same gym see "Also trains here: Landi" only inside the household or circle, never public.
+4. No gym names in exercise names. Teens: location never shown to anyone outside their household.
+Tests: search with no location, pick and save, same-gym line. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ⛔ 11b · Remove Household 2 and the earlier Lenaigh — ON HOLD: on 20261205.1 "Household 2" is the real household (62 sessions). Rewrite after H5 by household id, not number
 ```
 One item: the last step of the earlier-profile merge. The 5 Dec Copy check (20261204.1, Production, backlog 0) says the earlier Lenaigh is "no (same first name, different full name (Lenaigh now, role adult))", so she is in the current household under her full name. Approved: run this only after "Earlier profile merge: done" shows in Copy check.
 1. Behind a confirm in Me › Settings › iCloud sync › Earlier profile, after a fresh backup copy and only with nothing waiting to upload: remove Household 2 with the earlier Hein and earlier Lenaigh profiles, their 7 old planned weeks, 3 meal plans, 68 shopping items, the buddy pair and its gyms.
