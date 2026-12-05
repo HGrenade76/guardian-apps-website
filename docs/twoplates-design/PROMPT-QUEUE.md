@@ -430,6 +430,7 @@ Unit tests on copies of both stores, plus a join test with an existing household
 ```
 
 ## ☐ H5 · STOP-SHIP: 20261205.1 shows the empty household and calls the real one "earlier" (5 Dec)
+Agent found (5 Dec): no household-picking code changed; the stored "this phone's person" id now points at the earlier Hein (0 sessions). Writers: Use on this phone, end of first-run setup (first household in record order), join from first run, the re-point repair. "Earlier household" repair runs at launch (Copy check: not run yet). Ruling: show the household of the profile the phone was on until 20261205.1 (real Hein, latest session 5 Dec), not "most sessions"; never auto-switch, ask; launch-time Earlier household repair off, only behind a confirm; first-run setup never picks by order; add the read-only "Copy session audit" export. Go given.
 ```
 HOTFIX, one item. Change and delete nothing in my data while you investigate.
 Copy check on my phone, 20261205.1, Production, backlog 0:
