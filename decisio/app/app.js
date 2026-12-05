@@ -261,6 +261,69 @@
       return this.build();
     },
 
+    // New records are written the way the app's own sync writes them: same record type, the CD_ field names,
+    // CD_entityName copied from an existing record, and every non-optional attribute filled in, so the
+    // iPhone imports them like any other change.
+    async template(type) {
+      const sample = Object.values(this._recs).find((r) => r.recordType === "CD_" + type);
+      if (!sample) return null;
+      const res = await this.db.fetchRecords([{ recordName: sample.recordName }], { zoneID: ZONE });
+      return res.records && res.records[0];
+    },
+    // [String] attributes are stored as encoded bytes. Reuse the exact bytes the app wrote for an empty list.
+    emptyList() {
+      if (this._empty !== undefined) return this._empty;
+      const keys = ["CD_tags", "CD_openQuestions", "CD_beforeNextMeeting", "CD_strategicThemes", "CD_participants", "CD_summary"];
+      for (const r of Object.values(this._recs)) {
+        for (const k of keys) {
+          const f = r.fields && r.fields[k];
+          if (f && f.value != null && typeof f.value === "string" && list(f.value).length === 0) {
+            try { const b = b64bytes(f.value); if (new TextDecoder().decode(b.slice(0, 8)) === "bplist00" || /^\s*\[\s*\]\s*$/.test(new TextDecoder().decode(b))) return (this._empty = f); } catch (e) {}
+          }
+        }
+      }
+      return (this._empty = null);
+    },
+    async create(type, fields) {
+      const t = await this.template(type);
+      if (!t) throw new Error("NO_TEMPLATE");
+      if (t.fields && t.fields.CD_entityName) fields.CD_entityName = { value: t.fields.CD_entityName.value, type: "STRING" };
+      const res = await this.db.saveRecords([{ recordName: crypto.randomUUID().toUpperCase(), recordType: "CD_" + type, fields }], { zoneID: ZONE });
+      if (res.hasErrors) throw res.errors[0];
+      const r = res.records[0];
+      this._recs[r.recordName] = r;
+      return r;
+    },
+    async createAction(v) {
+      const ts = (d) => ({ value: d ? d.getTime() : null, type: "TIMESTAMP" });
+      const r = await this.create("ActionModel", {
+        CD_id: { value: crypto.randomUUID().toUpperCase(), type: "STRING" },
+        CD_actionDescription: { value: v.text, type: "STRING" }, CD_owner: { value: v.owner, type: "STRING" },
+        CD_ownerEmail: { value: v.ownerEmail || null, type: "STRING" }, CD_dueDate: ts(v.due),
+        CD_statusRaw: { value: "Open", type: "STRING" }, CD_priorityRaw: { value: v.priority || "Medium", type: "STRING" },
+        CD_notes: { value: v.notes || null, type: "STRING" }, CD_rescheduleCount: { value: 0, type: "INT64" },
+        CD_isArchived: { value: 0, type: "INT64" }, CD_isDueDateConfirmed: { value: v.due ? 1 : 0, type: "INT64" },
+        CD_session: { value: v.session, type: "STRING" },
+      });
+      return actionFrom(r);
+    },
+    async createDecision(v) {
+      const empty = this.emptyList();
+      if (!empty) throw new Error("NO_LIST_TEMPLATE");
+      const r = await this.create("DecisionModel", {
+        CD_id: { value: crypto.randomUUID().toUpperCase(), type: "STRING" },
+        CD_statement: { value: v.text, type: "STRING" }, CD_timestamp: { value: "", type: "STRING" },
+        CD_statusRaw: { value: "Active", type: "STRING" }, CD_tags: { value: empty.value, type: empty.type || "BYTES" },
+        CD_notes: { value: v.notes || null, type: "STRING" }, CD_session: { value: v.session, type: "STRING" },
+      });
+      return decisionFrom(r);
+    },
+    async deleteAction(a) {
+      const res = await this.db.deleteRecords([{ recordName: a.rec }], { zoneID: ZONE });
+      if (res.hasErrors && !/NOT_FOUND/.test(res.errors[0].ckErrorCode || res.errors[0].serverErrorCode || "")) throw res.errors[0];
+      delete this._recs[a.rec];
+    },
+
     async saveDecision(d, changes) {
       const fields = {};
       if ("status" in changes) fields.CD_statusRaw = { value: changes.status, type: "STRING" };
@@ -295,6 +358,10 @@
       if ("originalDue" in changes) fields.CD_originalDueDate = ts(changes.originalDue);
       if ("reschedules" in changes) fields.CD_rescheduleCount = { value: changes.reschedules, type: "INT64" };
       if ("confirmed" in changes) fields.CD_isDueDateConfirmed = { value: changes.confirmed ? 1 : 0, type: "INT64" };
+      if ("archived" in changes) {
+        fields.CD_isArchived = { value: changes.archived ? 1 : 0, type: "INT64" };
+        fields.CD_archivedDate = { value: changes.archived ? Date.now() : null, type: "TIMESTAMP" };
+      }
       const attempt = async (tag) => this.db.saveRecords([{ recordName: a.rec, recordType: "CD_ActionModel", recordChangeTag: tag, fields }], { zoneID: ZONE });
       let res = await attempt(a.tag);
       if (res.hasErrors && /CONFLICT/.test(res.errors[0].ckErrorCode || res.errors[0].serverErrorCode || "")) {
@@ -356,6 +423,9 @@
       },
       async saveAction(a, changes) { const t = S.actions.find((x) => x.rec === a.rec); return Object.assign({}, t, changes); },
       async saveDecision(d, changes) { return Object.assign({}, d, changes); },
+      async createAction(v) { return Object.assign({ rec: "a" + Date.now(), status: "Open", reschedules: 0, confirmed: !!v.due, archived: false, completed: null }, v); },
+      async createDecision(v) { return Object.assign({ rec: "d" + Date.now(), status: "Active", tags: [], timestamp: "" }, v); },
+      async deleteAction() {},
       async deleteSession(rec) {
         const keep = (x) => x.session !== rec;
         return { sessions: S.sessions.filter((s) => s.rec !== rec), actions: S.actions.filter(keep), decisions: S.decisions.filter(keep), risks: S.risks.filter(keep) };
@@ -390,7 +460,9 @@
     S.bySession = {}; data.sessions.forEach((s) => (S.bySession[s.rec] = s));
     const live = (rec) => { const s = S.bySession[rec]; return !!s && !s.archived; };
     S.sessions = data.sessions.filter((s) => !s.archived).sort((a, b) => b.date - a.date);
-    S.actions = newestById(data.actions.filter((a) => a.text && live(a.session))).filter((a) => !a.archived).sort(actionSort);
+    const liveActs = newestById(data.actions.filter((a) => a.text && live(a.session)));
+    S.actions = liveActs.filter((a) => !a.archived).sort(actionSort);
+    S.archived = liveActs.filter((a) => a.archived).sort((a, b) => (b.mod || 0) - (a.mod || 0));
     S.decisions = newestById(data.decisions.filter((d) => d.text && live(d.session)))
       .sort((a, b) => ((sess(b.session) || {}).date || 0) - ((sess(a.session) || {}).date || 0));
     S.risks = data.risks.filter((r) => live(r.session));
@@ -538,12 +610,13 @@
     const [, view, arg] = (location.hash || "#/today").split("/");
     const prev = S.view;
     S.view =["today", "actions", "sessions", "decisions", "prep"].includes(view) ? view : "today";
-    if (S.view === "actions") S.filter = ["open", "progress", "blocked", "overdue", "week", "done", "confirm", "all"].includes(arg) ? arg : (S.filterA || "open");
+    if (S.view === "actions") S.filter = ["open", "progress", "blocked", "overdue", "week", "done", "confirm", "all", "archived"].includes(arg) ? arg : (S.filterA || "open");
     if (S.view === "decisions") S.filter = ["Active", "Resolved", "Reversed", "Superseded", "all"].includes(arg) ? arg : "Active";
     if (S.view === "sessions") S.selected = arg ? decodeURIComponent(arg) : (S.selectedSession || null);
     if (S.report && (S.view !== "sessions" || S.report.rec !== S.selected)) S.report = null;
     if (S.view === "actions") S.filterA = S.filter;
     if (prev !== S.view) S.q = "";
+    if ((S.creating === "action" && S.view !== "actions") || (S.creating === "decision" && S.view !== "decisions")) S.creating = null;
     S.limit = PAGE;
     document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.view === S.view));
     render();
@@ -746,27 +819,28 @@
       open: S.actions.filter(isOpenOnly), progress: S.actions.filter((a) => a.status === "In Progress"), blocked: S.actions.filter((a) => a.status === "Blocked"),
       overdue: S.actions.filter(isOverdue), week: S.actions.filter(dueThisWeek), confirm: needsConfirm(),
       done: S.actions.filter((a) => a.status === "Done").sort((a, b) => (b.completed || 0) - (a.completed || 0)), all: S.actions,
+      archived: S.archived || [],
     }[S.filter] || [];
     return base.filter((a) => (!S.owner || a.owner === S.owner) && has(q, a.text, a.owner, a.notes, (sess(a.session) || {}).title));
   }
 
   function renderActions() {
     const counts = { open: S.actions.filter(isOpenOnly).length, progress: S.actions.filter((a) => a.status === "In Progress").length, blocked: S.actions.filter((a) => a.status === "Blocked").length,
-      overdue: S.actions.filter(isOverdue).length, week: S.actions.filter(dueThisWeek).length, done: S.actions.filter((a) => a.status === "Done").length, confirm: needsConfirm().length, all: S.actions.length };
-    const names = { open: "Open", progress: "In progress", blocked: "Blocked", overdue: "Overdue", week: "Next 7 days", done: "Done", confirm: "Needs date", all: "All" };
+      overdue: S.actions.filter(isOverdue).length, week: S.actions.filter(dueThisWeek).length, done: S.actions.filter((a) => a.status === "Done").length, confirm: needsConfirm().length, all: S.actions.length, archived: (S.archived || []).length };
+    const names = { open: "Open", progress: "In progress", blocked: "Blocked", overdue: "Overdue", week: "Next 7 days", done: "Done", confirm: "Needs date", all: "All", archived: "Archived" };
     const owners = [...new Set(S.actions.map((a) => a.owner).filter(Boolean))].sort();
     const rows = actionsFiltered();
-    const sel = S.actions.find((a) => a.rec === S.selectedAction);
+    const sel = S.actions.find((a) => a.rec === S.selectedAction) || (S.archived || []).find((a) => a.rec === S.selectedAction);
     return `
       <div class="topbar"><h1>Actions</h1>
         <div class="right">${searchBox("Search actions")}
           <select class="sel" id="owner"><option value="">Everyone</option>${owners.map((o) => `<option ${o === S.owner ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>
-          <button class="btn" id="csv">${icon(I.dl)}Export CSV</button></div></div>
-      <div class="tabs">${Object.keys(names).filter((k) => k !== "confirm" || counts.confirm || S.filter === "confirm").map((k) => `<a href="#/actions/${k}" class="${S.filter === k ? "on" : ""}">${names[k]}<i>${counts[k]}</i></a>`).join("")}</div>
+          <button class="btn" id="csv">${icon(I.dl)}Export CSV</button><button class="btn primary" data-new-action>New action</button></div></div>
+      <div class="tabs">${Object.keys(names).filter((k) => (k !== "confirm" || counts.confirm || S.filter === "confirm") && (k !== "archived" || counts.archived || S.filter === "archived")).map((k) => `<a href="#/actions/${k}" class="${S.filter === k ? "on" : ""}">${names[k]}<i>${counts[k]}</i></a>`).join("")}</div>
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map((a) => actionRow(a)).join("") : '<div class="empty">No actions here.</div>'}</div>
           ${rows.length > S.limit ? `<button class="btn block" data-more>Show ${Math.min(PAGE, rows.length - S.limit)} more of ${rows.length - S.limit}</button>` : ""}</div>
-        <div class="card" id="detail">${sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
+        <div class="card" id="detail">${S.creating === "action" ? newActionForm() : sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
       </div>`;
   }
 
@@ -797,6 +871,10 @@
         ${a.reschedules ? `<label>Rescheduled</label><div>${a.reschedules} time${a.reschedules > 1 ? "s" : ""}${a.originalDue ? ` · first due ${esc(fmtDate(a.originalDue))}` : ""}</div>` : ""}
         ${a.completed && a.status === "Done" ? `<label>Completed</label><div>${esc(fmtDate(a.completed))}${(a.originalDue || a.due) ? (startOfDay(a.completed) > startOfDay(a.originalDue || a.due) ? ' <span class="chip red">Late</span>' : ' <span class="chip green">On time</span>') : ""}</div>` : ""}
       </div>
+      <div class="danger">${S.confirmDelAction === a.rec
+        ? `<p><b>Delete this action?</b> It's removed from all your devices and can't be undone. Archive keeps it out of the way without losing it.</p>
+           <div class="row-btns"><button class="btn danger-btn" data-delact-yes>Delete action</button><button class="btn" data-delact-no>Cancel</button></div>`
+        : `<div class="row-btns"><button class="btn" data-archive="${a.archived ? "0" : "1"}">${a.archived ? "Unarchive" : "Archive"}</button><button class="btn" style="color:var(--red)" data-delact>Delete</button></div>`}</div>
     </div>`;
   }
 
@@ -942,8 +1020,10 @@
       ${s.status !== "Complete" ? `<div class="banner" style="align-items:center;justify-content:space-between"><span>This meeting is still processing on your iPhone or iPad. Refresh to check for the results.</span>${refreshBtn("sm")}</div>` : ""}
       ${bl("Summary", s.summary)}
       ${s.implication ? `<div><h3>Leadership implication</h3><div class="note">${esc(s.implication)}</div></div>` : ""}
-      ${decs.length ? `<div><h3>Decisions</h3><div class="list">${decs.map(decisionRow).join("")}</div></div>` : ""}
-      ${acts.length ? `<div><h3>Actions</h3><div class="list">${acts.sort(actionSort).map((a) => actionRow(a, { noMeeting: true })).join("")}</div></div>` : ""}
+      <div><div class="topbar"><h3 style="margin:0">Decisions</h3><div class="right"><button class="btn sm" data-new-decision="${esc(s.rec)}">Add decision</button></div></div>
+        ${decs.length ? `<div class="list">${decs.map(decisionRow).join("")}</div>` : '<div class="hint">No decisions recorded.</div>'}</div>
+      <div><div class="topbar"><h3 style="margin:0">Actions</h3><div class="right"><button class="btn sm" data-new-action="${esc(s.rec)}">Add action</button></div></div>
+        ${acts.length ? `<div class="list">${acts.sort(actionSort).map((a) => actionRow(a, { noMeeting: true })).join("")}</div>` : '<div class="hint">No actions.</div>'}</div>
       ${risks.length ? `<div><h3>Risks</h3><ul class="bul">${risks.map((r) => `<li>${esc(r.text)}${r.type === "Inferred" ? ' <span class="chip">Inferred</span>' : ""}</li>`).join("")}</ul></div>` : ""}
       ${bl("Open questions", s.openQuestions)}
       ${bl("Before the next meeting", s.beforeNext)}
@@ -1098,12 +1178,12 @@
     const rows = S.decisions.filter((d) => (S.filter === "all" || d.status === S.filter) && has(q, d.text, d.tags, d.notes, (sess(d.session) || {}).title));
     const sel = S.decisions.find((d) => d.rec === S.selectedDecision);
     return `
-      <div class="topbar"><h1>Decisions</h1><div class="right">${searchBox("Search decisions")}</div></div>
+      <div class="topbar"><h1>Decisions</h1><div class="right">${searchBox("Search decisions")}<button class="btn primary" data-new-decision>New decision</button></div></div>
       <div class="tabs">${tabs.map((k) => `<a href="#/decisions/${k}" class="${S.filter === k ? "on" : ""}">${k === "all" ? "All" : k}<i>${count(k)}</i></a>`).join("")}</div>
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map(decisionRow).join("") : '<div class="empty">No decisions here.</div>'}</div>
           ${rows.length > S.limit ? `<button class="btn block" data-more>Show ${Math.min(PAGE, rows.length - S.limit)} more of ${rows.length - S.limit}</button>` : ""}</div>
-        <div class="card" id="ddetail">${sel ? decisionDetail(sel) : '<div class="empty">Pick a decision to see where it came from and update it.</div>'}</div>
+        <div class="card" id="ddetail">${S.creating === "decision" ? newDecisionForm() : sel ? decisionDetail(sel) : '<div class="empty">Pick a decision to see where it came from and update it.</div>'}</div>
       </div>`;
   }
 
@@ -1164,6 +1244,76 @@
     if (!(await saveDecision(d, { status: "Superseded" }, "Decision marked as superseded"))) return;
     const by = byRec && S.decisions.find((x) => x.rec === byRec);
     if (by) await saveDecision(by, { supersedesId: decKey(d) });
+  }
+
+  // ---------- New actions and decisions, archive, delete ----------
+  // Like the app's Add Action sheet: an action needs a description, an owner and the meeting it belongs to
+  // (the app has no actions without a meeting). A date you pick yourself counts as confirmed.
+  const meetingOptions = (selRec) => S.sessions.map((x) => `<option value="${esc(x.rec)}" ${x.rec === selRec ? "selected" : ""}>${esc(x.title)} · ${esc(fmtDate(x.date))}</option>`).join("");
+  function newActionForm() {
+    const pre = S.createFor || (S.sessions[0] || {}).rec;
+    return `<div class="detail"><div class="head"><h2>New action</h2></div>
+      <form id="new-action" class="kv">
+        <label for="n-text">Action</label><textarea id="n-text" rows="2" required placeholder="What needs to be done?"></textarea>
+        <label for="f-owner">Owner</label><div class="combo"><input id="f-owner" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="owner-list" required placeholder="Who is responsible?"><ul id="owner-list" class="combo-list" role="listbox" hidden></ul></div>
+        <label for="n-session">Meeting</label><select id="n-session" class="sel" required>${meetingOptions(pre)}</select>
+        <label for="n-prio">Priority</label><select id="n-prio" class="sel">${["Low", "Medium", "High", "Urgent"].map((x) => `<option ${x === "Medium" ? "selected" : ""}>${x}</option>`).join("")}</select>
+        <label for="f-due">Due date</label><div><input id="f-due" type="date">
+          <div class="quick">${[["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "Next week"], ["month", "Next month"], ["clear", "No date"]].map(([k, v]) => `<button type="button" class="btn sm" data-quickdue="${k}">${v}</button>`).join("")}</div></div>
+        <label for="n-notes">Notes</label><textarea id="n-notes" rows="2" placeholder="Optional"></textarea>
+        <span></span><div class="row-btns"><button class="btn primary" type="submit" ${S.busy ? "disabled" : ""}>Add action</button><button class="btn" type="button" data-cancel-new>Cancel</button></div>
+      </form></div>`;
+  }
+  function newDecisionForm() {
+    const pre = S.createFor || (S.sessions[0] || {}).rec;
+    return `<div class="detail"><div class="head"><h2>New decision</h2></div>
+      <form id="new-decision" class="kv">
+        <label for="n-dtext">Decision</label><textarea id="n-dtext" rows="3" required placeholder="What was decided?"></textarea>
+        <label for="n-dsession">Meeting</label><select id="n-dsession" class="sel" required>${meetingOptions(pre)}</select>
+        <label for="n-dnotes">Notes</label><textarea id="n-dnotes" rows="2" placeholder="Optional"></textarea>
+        <span></span><div class="row-btns"><button class="btn primary" type="submit" ${S.busy ? "disabled" : ""}>Add decision</button><button class="btn" type="button" data-cancel-new>Cancel</button></div>
+      </form></div>`;
+  }
+  const saveErr = (e) => toast(authErr(e) ? "Your sign-in expired. Reload and sign in again." :
+    /NO_LIST_TEMPLATE|NO_TEMPLATE/.test(e && e.message) ? "Add your first one in the app. The web needs one from your iPhone to copy the format." : "Couldn't save. Check your connection and try again.");
+  async function createAction(v) {
+    S.busy = true; S.dirty = true; render();
+    try {
+      const a = await S.source.createAction(v);
+      S.actions.push(a); S.actions.sort(actionSort);
+      S.creating = null; S.selectedAction = a.rec; S.filterA = "all";
+      toast("Action added. It'll sync to your iPhone.");
+      if (S.view === "actions") location.hash = "#/actions/all";
+    } catch (e) { console.error(e); saveErr(e); } finally { S.busy = false; S.dirty = false; render(); }
+  }
+  async function createDecision(v) {
+    S.busy = true; S.dirty = true; render();
+    try {
+      const d = await S.source.createDecision(v);
+      S.decisions.unshift(d);
+      S.creating = null; S.selectedDecision = d.rec;
+      toast("Decision added. It'll sync to your iPhone.");
+      if (S.view === "decisions") location.hash = "#/decisions/Active";
+    } catch (e) { console.error(e); saveErr(e); } finally { S.busy = false; S.dirty = false; render(); }
+  }
+  async function archiveAction(a, on) {
+    S.dirty = true;
+    try {
+      Object.assign(a, await S.source.saveAction(a, { archived: on }), { archived: on });
+      S.archived = S.archived || [];
+      if (on) { S.actions = S.actions.filter((x) => x.rec !== a.rec); S.archived.unshift(a); }
+      else { S.archived = S.archived.filter((x) => x.rec !== a.rec); S.actions.push(a); S.actions.sort(actionSort); }
+      toast(on ? "Archived. Find it under Archived." : "Back in your actions.");
+    } catch (e) { console.error(e); saveErr(e); } finally { S.dirty = false; render(); }
+  }
+  async function deleteAction(a) {
+    S.dirty = true;
+    try {
+      await S.source.deleteAction(a);
+      S.actions = S.actions.filter((x) => x.rec !== a.rec); S.archived = (S.archived || []).filter((x) => x.rec !== a.rec);
+      S.confirmDelAction = null; S.selectedAction = null;
+      toast("Action deleted.");
+    } catch (e) { console.error(e); saveErr(e); } finally { S.dirty = false; render(); }
   }
 
   // ---------- Meeting prep ----------
@@ -1341,8 +1491,8 @@
         location.hash = "#/actions/" + (a && !isOpen(a) ? "all" : "open");
         return;
       }
-      S.selectedAction = rec;
-      const a = S.actions.find((x) => x.rec === rec), box = $("#detail");
+      S.selectedAction = rec; S.creating = null; S.confirmDelAction = null;
+      const a = S.actions.find((x) => x.rec === rec) || (S.archived || []).find((x) => x.rec === rec), box = $("#detail");
       if (a && box) {
         document.querySelectorAll(".row.sel").forEach((r) => r.classList.remove("sel"));
         row.classList.add("sel");
@@ -1355,6 +1505,16 @@
     const of = t.closest("[data-owner-filter]");
     if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
     if (t.closest("[data-refresh]")) { refresh(); return; }
+    const na = t.closest("[data-new-action]");
+    if (na) { S.creating = "action"; S.createFor = na.dataset.newAction || null; S.selectedAction = null; if (S.view !== "actions") location.hash = "#/actions/" + (S.filterA || "open"); else render(); const i = $("#n-text"); if (i) i.focus(); return; }
+    const nd = t.closest("[data-new-decision]");
+    if (nd) { S.creating = "decision"; S.createFor = nd.dataset.newDecision || null; S.selectedDecision = null; if (S.view !== "decisions") location.hash = "#/decisions/Active"; else render(); const i = $("#n-dtext"); if (i) i.focus(); return; }
+    if (t.closest("[data-cancel-new]")) { S.creating = null; render(); return; }
+    const ar = t.closest("[data-archive]");
+    if (ar) { const a = [...S.actions, ...(S.archived || [])].find((x) => x.rec === S.selectedAction); if (a) archiveAction(a, ar.dataset.archive === "1"); return; }
+    if (t.closest("[data-delact]")) { S.confirmDelAction = S.selectedAction; render(); return; }
+    if (t.closest("[data-delact-no]")) { S.confirmDelAction = null; render(); return; }
+    if (t.closest("[data-delact-yes]")) { const a = [...S.actions, ...(S.archived || [])].find((x) => x.rec === S.selectedAction); if (a) deleteAction(a); return; }
     const pf = t.closest("[data-prep-from]");
     if (pf) {
       const x = sess(pf.dataset.prepFrom); S.prep = newPrep();
@@ -1377,7 +1537,7 @@
       e.preventDefault();
       const d = S.decisions.find((x) => x.rec === dr.dataset.decision);
       if (!d) return;
-      S.selectedDecision = d.rec; S.supersede = null;
+      S.selectedDecision = d.rec; S.supersede = null; S.creating = null;
       if (S.view !== "decisions" || (S.filter !== "all" && S.filter !== d.status)) location.hash = "#/decisions/" + (S.view === "decisions" && S.filter === "all" ? "all" : d.status);
       else render();
       return;
@@ -1486,6 +1646,20 @@
     }
   });
   document.addEventListener("submit", (e) => {
+    if (e.target.id === "new-action") {
+      e.preventDefault();
+      const text = $("#n-text").value.trim(), owner = $("#f-owner").value.trim(), v = $("#f-due").value;
+      if (!text || !owner) return toast("Add what needs doing and who owns it");
+      createAction({ text, owner, session: $("#n-session").value, priority: $("#n-prio").value, due: v ? new Date(v + "T12:00:00") : null, notes: $("#n-notes").value.trim() });
+      return;
+    }
+    if (e.target.id === "new-decision") {
+      e.preventDefault();
+      const text = $("#n-dtext").value.trim();
+      if (!text) return;
+      createDecision({ text, session: $("#n-dsession").value, notes: $("#n-dnotes").value.trim() });
+      return;
+    }
     if (e.target.id === "prep-person") { e.preventDefault(); addPrepPerson($("#prep-person-in").value); render(); const i = $("#prep-person-in"); if (i) i.focus(); return; }
     if (e.target.id === "prep-custom") {
       e.preventDefault(); const v = $("#prep-custom-in").value.trim();
