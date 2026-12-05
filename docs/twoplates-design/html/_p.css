@@ -1,0 +1,17 @@
+.ph{position:relative;height:200px;margin-top:-54px;background-size:cover;background-position:center}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 35%,rgba(0,0,0,.62))}
+.ph .tx{position:absolute;left:20px;right:20px;bottom:30px;color:#fff;z-index:2}.ph small{font-size:12px;font-weight:700;letter-spacing:.6px;opacity:.85}.ph b{display:block;font-size:30px;letter-spacing:-.7px;line-height:1.08}
+.sbw{color:#fff;position:relative;z-index:3}
+.wrap{position:relative;z-index:2;margin-top:-18px}
+.tab{position:absolute;left:14px;right:14px;bottom:22px;height:62px;border-radius:31px;display:flex;justify-content:space-around;padding-top:9px;font-size:10px;color:#8A8F99;text-align:center;z-index:6}
+.tab i{font-style:normal;font-size:22px;display:block;line-height:1.1}.tab .on{color:#15181D;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 16px 12px}
+.g2 .pn{margin:0;height:122px;display:flex;flex-direction:column;padding:12px 14px}
+.k{font-size:13px;font-weight:600;color:#6B707A}.v{font-size:26px;font-weight:700;letter-spacing:-.6px;line-height:1.1;margin-top:4px}.v small{font-size:14px;font-weight:600;color:#6B707A;letter-spacing:0}
+.s{font-size:13px;font-weight:600;margin-top:1px}.s.g{color:#2F7A4C}.s.o{color:#B8641A}.s.n{color:#6B707A}
+.tr{margin-top:auto;height:26px;display:flex;align-items:flex-end;gap:4px}.tr i{flex:1;border-radius:2px;background:#2F7A4C}.tr i.e{background:#E3E5DF}
+.ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-size:19px;flex:none}
+.ic.l{background:rgba(47,122,76,.12)}.ic.r{background:rgba(242,140,40,.15)}.ic.w{background:rgba(159,211,168,.35)}
+.rt{font-size:15px;font-weight:700;text-align:right}.rt span{display:block;font-size:12px;font-weight:600;color:#6B707A}
+.gold{color:#8F6100}.pr{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#C9A24A;border-radius:5px;padding:1px 5px;margin-left:6px;vertical-align:2px}
+.lk{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(21,24,29,.08);font-size:16px;font-weight:600}.lk:last-child{border:0}.lk em{font-style:normal;color:#B4B8C0}
