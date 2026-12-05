@@ -523,7 +523,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Show / Hide logged sets: make it per exercise (remembered per entry) instead of one switch for the whole workout.
 - Core tests that fail in UTC+14 (3) and at 22:13 local (1): fix the date handling, not the tests.
 - UI on Fix A: 5 Train/Progress classes fail from leftover seed state; erase Fix A and reseed before the next full run.
-- Archive warning: TwoPlatesAssets.appex is embedded via the build-products path instead of the app's Extensions folder. Fix the embed phase if App Store validation ever complains; until then it's a warning only.
+- ☑ Archive warning: TwoPlatesAssets.appex embed fixed 5 Dec in project.yml (dependency copy: destination wrapper, subpath Extensions; correct for an ExtensionKit Background Assets extension). Confirm on the next TestFlight archive: appex only in TwoPlates.app/Extensions (not also in PlugIns), codesign --verify --deep --strict passes, Organizer Validate passes.
 - Capture tests must never overwrite: with no phase set, save with a date suffix instead of the bare name (the full UI run on 30 Nov overwrote the visual-first "before" images).
 - Fix B simulator keypad stall (6 set-screen UI tests); passes on Fix A.
 - Decided 30 Nov: #4A7FB8 stays as the body data colour, allowed only in ChartKit; banned everywhere else.
