@@ -426,6 +426,8 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 ```
 
 ## Waiting on something
+- **15 · Design: too flat now (5 Dec, Hein).** Find the middle between "hundreds of cards" and fully flat: designer makes mockups first from Hein's screenshots, then a spec update and prompt.
+- **Workout issues from Hein's latest workout:** waiting on his images; each becomes a queued item.
 - After H3's build: Hein invites Landi (his wife; she was the joined participant, not Lenaigh), she joins; Copy check shows "Household share: Hein (owner), Landi (joined)".
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
