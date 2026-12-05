@@ -1397,6 +1397,29 @@
     const titles = P.sessions.slice(0, 2).map((r) => (sess(r) || {}).title).filter(Boolean).join(" & ");
     return (P.goal = `${P.type} with ${P.people.slice(0, 2).join(" & ") || "the team"} to ${parts.join(" and ")} from ${titles}.`);
   }
+  // Everyone who has been in a meeting or owns an action, with how much there is to talk about.
+  function prepPeople() {
+    const by = new Map();
+    const key = (n) => n.toLowerCase();
+    const add = (n) => { n = String(n || "").trim(); if (!n || key(n) === "unassigned") return null; if (!by.has(key(n))) by.set(key(n), { name: n, meetings: 0, open: 0, last: 0 }); return by.get(key(n)); };
+    S.sessions.forEach((x) => x.participants.forEach((n) => { const p = add(n); if (p) { p.meetings++; p.last = Math.max(p.last, +x.date); } }));
+    S.actions.filter(isOpen).forEach((a) => { const p = add(a.owner); if (p) p.open++; });
+    return [...by.values()];
+  }
+  function paintPeople(input) {
+    const ul = $("#prep-people-list"); if (!ul) return;
+    const q = input.value.trim().toLowerCase();
+    const have = new Set(S.prep.people.map((n) => n.toLowerCase()));
+    let list = prepPeople().filter((p) => !have.has(p.name.toLowerCase()));
+    if (q) list = list.filter((p) => p.name.toLowerCase().split(/\s+/).some((w) => w.startsWith(q)) || p.name.toLowerCase().includes(q));
+    list.sort((a, b) => (q && a.name.toLowerCase().startsWith(q) ? 0 : 1) - (q && b.name.toLowerCase().startsWith(q) ? 0 : 1) || b.last - a.last || a.name.localeCompare(b.name));
+    list = list.slice(0, 10);
+    S.peopleIdx = list.length && q ? 0 : -1;
+    ul.innerHTML = list.map((p, i) => `<li role="option" data-prep-pick="${esc(p.name)}" class="${i === S.peopleIdx ? "on" : ""}"><b>${esc(p.name)}</b>
+      <small style="display:block;color:var(--sub)">${p.meetings ? `${p.meetings} meeting${p.meetings > 1 ? "s" : ""}` : "No meetings"}${p.open ? ` · ${p.open} open action${p.open > 1 ? "s" : ""}` : ""}${p.last ? ` · last ${esc(fmtDate(new Date(p.last)))}` : ""}</small></li>`).join("")
+      || (q ? `<li class="muted" style="cursor:default">No one called "${esc(input.value.trim())}" yet. Press Add to use the name anyway.</li>` : "");
+    ul.hidden = !ul.innerHTML; input.setAttribute("aria-expanded", String(!ul.hidden));
+  }
   function addPrepPerson(name) {
     name = String(name || "").trim();
     const P = S.prep;
@@ -1470,7 +1493,6 @@
   }
   function renderPrep() {
     const P = S.prep, items = prepItems(), goal = prepGoal(items), sel = items.filter((x) => x.sel);
-    const known = [...new Set([...S.sessions.flatMap((x) => x.participants), ...S.actions.map((a) => a.owner)].map((x) => String(x || "").trim()).filter((x) => x && x.toLowerCase() !== "unassigned"))].sort();
     const suggest = [...new Set(P.sessions.flatMap((r) => (sess(r) || {}).participants || []))].filter((x) => !P.people.includes(x)).sort();
     const typeLabel = { action: "Open actions", risk: "Risks", question: "Open questions", custom: "Your topics" };
     const group = (type) => {
@@ -1488,8 +1510,7 @@
         <div class="card"><div class="detail">
           <div><h3>Who are you meeting?</h3>
             <div class="chips">${P.people.map((n, i) => `<span class="pchip">${esc(n)}<button type="button" data-prep-unperson="${i}" aria-label="Remove ${esc(n)}">×</button></span>`).join("")}</div>
-            <form id="prep-person" class="row-btns" style="margin-top:8px"><input id="prep-person-in" list="prep-people" placeholder="Add a person" autocomplete="off" class="inp"><button class="btn" type="submit">Add</button></form>
-            <datalist id="prep-people">${known.map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
+            <form id="prep-person" class="row-btns" style="margin-top:8px"><div class="combo" style="flex:1"><input id="prep-person-in" placeholder="Search people by name" autocomplete="off" class="inp" style="width:100%" role="combobox" aria-expanded="false" aria-controls="prep-people-list"><ul id="prep-people-list" class="combo-list" role="listbox" hidden></ul></div><button class="btn" type="submit">Add</button></form>
             ${suggest.length ? `<div class="hint" style="margin-top:8px">Also in these meetings: ${suggest.map((n) => `<button type="button" class="linkish" data-prep-person="${esc(n)}">+ ${esc(n)}</button>`).join(" ")}</div>` : ""}</div>
           <div><h3>What is it about?</h3>
             <label class="search">${icon(I.search)}<input id="prep-q" type="search" placeholder="Search past meetings" value="${esc(P.q)}"></label>
@@ -1610,6 +1631,8 @@
       location.hash = "#/prep"; return;
     }
     if (t.closest("[data-prep-reset]")) { S.prep = newPrep(); render(); return; }
+    const pk = t.closest("[data-prep-pick]");
+    if (pk) { addPrepPerson(pk.dataset.prepPick); render(); const i = $("#prep-person-in"); if (i) i.focus(); return; }
     const pp = t.closest("[data-prep-person]");
     if (pp) { addPrepPerson(pp.dataset.prepPerson); render(); return; }
     const pu = t.closest("[data-prep-unperson]");
@@ -1676,7 +1699,8 @@
     }
   });
 
-  document.addEventListener("focusin", (e) => { if (e.target.id === "f-owner") showOwners(e.target); });
+  document.addEventListener("focusin", (e) => { if (e.target.id === "f-owner") showOwners(e.target); if (e.target.id === "prep-person-in") paintPeople(e.target); });
+  document.addEventListener("focusout", (e) => { if (e.target.id === "prep-person-in") setTimeout(() => { const ul = $("#prep-people-list"); if (ul && !ul.matches(":hover")) ul.hidden = true; }, 150); });
   document.addEventListener("focusout", (e) => { if (e.target.id === "f-owner") setTimeout(hideOwners, 120); });
   // mousedown, not click, so the pick lands before the input loses focus
   document.addEventListener("mousedown", (e) => {
@@ -1687,6 +1711,17 @@
     hideOwners();
   });
   document.addEventListener("keydown", (e) => {
+    if (e.target.id === "prep-person-in") {
+      const ul = $("#prep-people-list"), items = ul && !ul.hidden ? [...ul.querySelectorAll("li[data-prep-pick]")] : [];
+      if ((e.key === "ArrowDown" || e.key === "ArrowUp") && items.length) {
+        e.preventDefault();
+        S.peopleIdx = (S.peopleIdx + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+        items.forEach((li, i) => li.classList.toggle("on", i === S.peopleIdx));
+      } else if (e.key === "Enter" && S.peopleIdx >= 0 && items[S.peopleIdx]) {
+        e.preventDefault(); addPrepPerson(items[S.peopleIdx].dataset.prepPick); render(); const i = $("#prep-person-in"); if (i) i.focus();
+      } else if (e.key === "Escape" && ul) ul.hidden = true;
+      return;
+    }
     if (e.target.id !== "f-owner") return;
     const ul = $("#owner-list"); if (!ul || ul.hidden) return;
     const items = [...ul.querySelectorAll("li")];
@@ -1702,6 +1737,7 @@
 
   document.addEventListener("input", (e) => {
     if (e.target.id === "f-owner") showOwners(e.target);
+    if (e.target.id === "prep-person-in") paintPeople(e.target);
     if (e.target.id === "prep-q") { S.prep.q = e.target.value; const box = $("#prep-sessions"); if (box) box.innerHTML = prepSessionPicker(); }
     if (e.target.id === "prep-goal") { S.prep.goal = e.target.value; S.prep.goalEdited = !!e.target.value.trim(); }
     if (e.target.id === "q") { S.q = e.target.value; S.limit = PAGE; clearTimeout(S.qh); S.qh = setTimeout(render, 180); }
