@@ -537,7 +537,7 @@
   function route() {
     const [, view, arg] = (location.hash || "#/today").split("/");
     const prev = S.view;
-    S.view =["today", "actions", "sessions", "decisions"].includes(view) ? view : "today";
+    S.view =["today", "actions", "sessions", "decisions", "prep"].includes(view) ? view : "today";
     if (S.view === "actions") S.filter = ["open", "progress", "blocked", "overdue", "week", "done", "confirm", "all"].includes(arg) ? arg : (S.filterA || "open");
     if (S.view === "decisions") S.filter = ["Active", "Resolved", "Reversed", "Superseded", "all"].includes(arg) ? arg : "Active";
     if (S.view === "sessions") S.selected = arg ? decodeURIComponent(arg) : (S.selectedSession || null);
@@ -555,7 +555,7 @@
     const n = S.actions.filter(isOverdue).length;
     const b = $("#badge");
     b.hidden = !n; b.textContent = n;
-    const views = { today: renderToday, actions: renderActions, sessions: renderSessions, decisions: renderDecisions };
+    const views = { today: renderToday, actions: renderActions, sessions: renderSessions, decisions: renderDecisions, prep: renderPrep };
     const typing = document.activeElement && document.activeElement.id === "q";
     $("#main").innerHTML = (S.demo ? '<div class="demo-bar">You\'re looking at sample data. Sign in to see your own meetings.</div>' : "") + views[S.view]();
     if (S.view === "sessions" && S.selected) loadTranscript();
@@ -935,7 +935,7 @@
     const bl = (title, arr) => arr.length ? `<div><h3>${title}</h3><ul class="bul">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
     return `<div class="detail">
       <div class="head"><div class="topbar"><h2 style="margin:0">${esc(s.title)}</h2>
-        <div class="right"><button class="btn primary sm" data-report-open="${esc(s.rec)}">${icon(I.send)}Send report</button></div></div>
+        <div class="right"><button class="btn sm" data-prep-from="${esc(s.rec)}">Prep follow-up</button><button class="btn primary sm" data-report-open="${esc(s.rec)}">${icon(I.send)}Send report</button></div></div>
         <div class="m"><span>${esc(fmtDay(s.date))} · ${esc(fmtTime(s.date))}</span>${s.duration ? `<span>${esc(fmtDur(s.duration))}</span>` : ""}${s.conf ? `<span class="chip">${esc(s.conf)}</span>` : ""}</div>
         ${s.participants.length ? `<div class="m">${esc(s.participants.join(", "))}</div>` : ""}</div>
       ${S.report && S.report.rec === s.rec ? reportPanel(s) : ""}
@@ -1166,6 +1166,160 @@
     if (by) await saveDecision(by, { supersedesId: decKey(d) });
   }
 
+  // ---------- Meeting prep ----------
+  // A port of the app's MeetingAgendaBuilder: pick who you're meeting and which past meetings it's about;
+  // the agenda fills with their open actions plus the risks and open questions from those meetings.
+  // Nothing is saved to iCloud, the same as the app; the agenda goes out by email, copy or calendar file.
+  const PREP_TYPES = ["Follow-up", "Decision", "Review", "Escalation"];
+  const PURPOSES = ["Decide", "Update", "Review", "Close"];
+  const PURPOSE_COLOR = { Decide: "#7C3AED", Update: "#2563EB", Review: "#D97706", Close: "#059669" };
+  const newPrep = () => ({ people: [], sessions: [], type: "Follow-up", over: {}, custom: [], goal: "", goalEdited: false, q: "" });
+  S.prep = newPrep();
+
+  function ownerMatcher(person) {
+    const n = person.toLowerCase().trim(), parts = n.split(/\s+/), first = parts[0] || n, last = parts.length > 1 ? parts[parts.length - 1] : "";
+    return (raw) => {
+      const o = String(raw || "").toLowerCase().trim();
+      if (!o || o === "unassigned") return false;
+      return o === n || o.includes(n) || n.includes(o) || (first.length > 1 && o.includes(first)) || (last.length > 1 && o.includes(last));
+    };
+  }
+  function prepItems() {
+    const P = S.prep, out = [], seenA = new Set(), seenT = new Set();
+    const add = (key, text, type, purpose, srcRec) => {
+      const o = P.over[key] || {};
+      out.push({ key, text, type, purpose: o.purpose || purpose, sel: o.sel !== false, src: srcRec && sess(srcRec) });
+    };
+    for (const person of P.people) {
+      const m = ownerMatcher(person);
+      S.actions.filter((a) => a.status !== "Done" && a.status !== "Cancelled" && m(a.owner))
+        .sort((a, b) => (a.due ? a.due.getTime() : Infinity) - (b.due ? b.due.getTime() : Infinity))
+        .forEach((a) => { if (!seenA.has(a.rec)) { seenA.add(a.rec); add("a:" + a.rec, a.text, "action", "Update", a.session); } });
+    }
+    for (const rec of P.sessions) {
+      S.actions.filter((a) => a.session === rec && (a.status === "Open" || a.status === "In Progress"))
+        .forEach((a) => { if (!seenA.has(a.rec)) { seenA.add(a.rec); add("a:" + a.rec, a.text, "action", "Update", rec); } });
+      S.risks.filter((r) => r.session === rec).forEach((r) => { const k = r.text.toLowerCase(); if (!seenT.has(k)) { seenT.add(k); add("r:" + k, r.text, "risk", "Review", rec); } });
+      ((sess(rec) || {}).openQuestions || []).forEach((q) => { const k = q.toLowerCase(); if (!seenT.has(k)) { seenT.add(k); add("q:" + k, q, "question", "Decide", rec); } });
+    }
+    P.custom.forEach((c, i) => out.push({ key: "c:" + i, text: c.text, type: "custom", purpose: c.purpose, sel: c.sel, custom: i }));
+    return out;
+  }
+  function prepGoal(items) {
+    const P = S.prep;
+    if (P.goalEdited || !P.sessions.length) return P.goal;
+    const sel = items.filter((x) => x.sel), decide = sel.filter((x) => x.purpose === "Decide").length, close = sel.filter((x) => x.purpose === "Close").length;
+    const parts = [];
+    if (decide) parts.push(`decide on ${decide} item${decide === 1 ? "" : "s"}`);
+    if (close) parts.push(`close ${close} action${close === 1 ? "" : "s"}`);
+    if (!parts.length && sel.length) parts.push(`review ${sel.length} open item${sel.length === 1 ? "" : "s"}`);
+    if (!parts.length) return P.goal;
+    const titles = P.sessions.slice(0, 2).map((r) => (sess(r) || {}).title).filter(Boolean).join(" & ");
+    return (P.goal = `${P.type} with ${P.people.slice(0, 2).join(" & ") || "the team"} to ${parts.join(" and ")} from ${titles}.`);
+  }
+  function addPrepPerson(name) {
+    name = String(name || "").trim();
+    const P = S.prep;
+    if (!name || P.people.some((x) => x.toLowerCase() === name.toLowerCase())) return;
+    P.people.push(name);
+    // Like the app: pull in their five most recent meetings.
+    S.sessions.filter((x) => x.participants.some((p) => p.toLowerCase() === name.toLowerCase())).slice(0, 5)
+      .forEach((x) => { if (!P.sessions.includes(x.rec)) P.sessions.push(x.rec); });
+  }
+  function prepText(items, goal) {
+    const P = S.prep, L = [], dateStr = new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(new Date());
+    L.push("MEETING AGENDA", `Type: ${P.type}`, `Date: ${dateStr}`, `Participants: ${P.people.join(", ")}`);
+    if (P.sessions.length) L.push(`Focus: ${P.sessions.map((r) => (sess(r) || {}).title).filter(Boolean).join(", ")}`);
+    L.push("");
+    if (goal) L.push("OBJECTIVE", goal, "");
+    for (const pu of PURPOSES) {
+      const its = items.filter((x) => x.sel && x.purpose === pu);
+      if (!its.length) continue;
+      L.push(`── ${pu.toUpperCase()} ──`);
+      its.forEach((x) => L.push(`• ${x.text}${x.src ? `  [${x.src.title}]` : ""}`));
+      L.push("");
+    }
+    return L.join("\n");
+  }
+  function prepSessionPicker() {
+    const P = S.prep, q = P.q.trim().toLowerCase();
+    const list = q ? S.sessions.filter((x) => has(q, x.title, x.participants, x.summary, fmtDay(x.date),
+      S.decisions.filter((d) => d.session === x.rec).map((d) => d.text), S.actions.filter((a) => a.session === x.rec).map((a) => a.text))) : S.sessions;
+    const rows = list.slice(0, q ? 12 : 10);
+    return rows.length ? rows.map((x) => {
+      const on = P.sessions.includes(x.rec), open = S.actions.filter((a) => a.session === x.rec && isOpen(a)).length;
+      return `<label class="pick ${on ? "on" : ""}"><input type="checkbox" data-prep-session="${esc(x.rec)}" ${on ? "checked" : ""}>
+        <span><b>${esc(x.title)}</b><small>${esc(fmtDate(x.date))}${open ? ` · ${open} open` : ""}${x.participants.length ? " · " + esc(x.participants.slice(0, 3).join(", ")) : ""}</small></span></label>`;
+    }).join("") + (list.length > rows.length ? `<div class="hint">${list.length - rows.length} more. Keep typing to narrow it down.</div>` : "")
+      : `<div class="hint">No meetings match.</div>`;
+  }
+  function renderPrep() {
+    const P = S.prep, items = prepItems(), goal = prepGoal(items), sel = items.filter((x) => x.sel);
+    const known = [...new Set([...S.sessions.flatMap((x) => x.participants), ...S.actions.map((a) => a.owner)].map((x) => String(x || "").trim()).filter((x) => x && x.toLowerCase() !== "unassigned"))].sort();
+    const suggest = [...new Set(P.sessions.flatMap((r) => (sess(r) || {}).participants || []))].filter((x) => !P.people.includes(x)).sort();
+    const typeLabel = { action: "Open actions", risk: "Risks", question: "Open questions", custom: "Your topics" };
+    const group = (type) => {
+      const its = items.filter((x) => x.type === type);
+      if (!its.length) return "";
+      return `<h3>${typeLabel[type]}</h3><div class="agenda">${its.map((x) => `<div class="ai ${x.sel ? "" : "off"}">
+        <input type="checkbox" data-prep-item="${esc(x.key)}" ${x.sel ? "checked" : ""} aria-label="Include">
+        <div class="body"><div>${esc(x.text)}</div>${x.src ? `<small>${esc(x.src.title)}</small>` : ""}</div>
+        <select class="sel sm" data-prep-purpose="${esc(x.key)}" ${x.sel ? "" : "disabled"}>${PURPOSES.map((pu) => `<option ${pu === x.purpose ? "selected" : ""}>${pu}</option>`).join("")}</select>
+        ${x.custom != null ? `<button type="button" class="btn sm" data-prep-remove="${x.custom}" aria-label="Remove">×</button>` : ""}</div>`).join("")}</div>`;
+    };
+    return `
+      <div class="topbar"><h1>Meeting prep</h1><div class="right"><button class="btn" data-prep-reset>Start over</button></div></div>
+      <div class="split">
+        <div class="card"><div class="detail">
+          <div><h3>Who are you meeting?</h3>
+            <div class="chips">${P.people.map((n, i) => `<span class="pchip">${esc(n)}<button type="button" data-prep-unperson="${i}" aria-label="Remove ${esc(n)}">×</button></span>`).join("")}</div>
+            <form id="prep-person" class="row-btns" style="margin-top:8px"><input id="prep-person-in" list="prep-people" placeholder="Add a person" autocomplete="off" class="inp"><button class="btn" type="submit">Add</button></form>
+            <datalist id="prep-people">${known.map((n) => `<option value="${esc(n)}">`).join("")}</datalist>
+            ${suggest.length ? `<div class="hint" style="margin-top:8px">Also in these meetings: ${suggest.map((n) => `<button type="button" class="linkish" data-prep-person="${esc(n)}">+ ${esc(n)}</button>`).join(" ")}</div>` : ""}</div>
+          <div><h3>What is it about?</h3>
+            <label class="search">${icon(I.search)}<input id="prep-q" type="search" placeholder="Search past meetings" value="${esc(P.q)}"></label>
+            <div id="prep-sessions" class="picks">${prepSessionPicker()}</div></div>
+          <div><h3>Meeting type</h3><div class="tabs">${PREP_TYPES.map((t) => `<a href="#" data-prep-type="${t}" class="${P.type === t ? "on" : ""}">${t}</a>`).join("")}</div></div>
+          <div>${items.length ? ["action", "risk", "question", "custom"].map(group).join("") : `<h3>Agenda</h3><div class="hint">Add a person or pick a meeting and their open actions, risks and open questions show up here.</div>`}
+            <form id="prep-custom" class="row-btns" style="margin-top:10px"><input id="prep-custom-in" placeholder="Add your own topic" class="inp"><button class="btn" type="submit">Add</button></form></div>
+          <div><h3>Objective</h3><textarea id="prep-goal" rows="2" placeholder="What should this meeting achieve?">${esc(goal)}</textarea></div>
+        </div></div>
+        <div class="card"><div class="detail">${sel.length ? prepPreview(sel, goal) : '<div class="empty">Your agenda preview shows up here.</div>'}</div></div>
+      </div>`;
+  }
+  function prepPreview(sel, goal) {
+    const P = S.prep;
+    return `<div class="agenda-prev">
+        <div class="ap-head"><small>DECISIO.ai · MEETING PREP</small><b>${esc(P.type)}${P.people.length ? " — " + esc(P.people[0]) : ""}</b>
+          <span>${esc(new Intl.DateTimeFormat(undefined, { dateStyle: "long" }).format(new Date()))}${P.people.length ? " · " + esc(P.people.join(", ")) : ""}</span></div>
+        ${goal ? `<div class="ap-goal"><small>OBJECTIVE</small><i>${esc(goal)}</i></div>` : ""}
+        ${PURPOSES.map((pu) => { const its = sel.filter((x) => x.purpose === pu); return its.length ? `<div class="ap-sec"><div class="ap-p" style="--c:${PURPOSE_COLOR[pu]}">${pu.toUpperCase()}</div>
+          ${its.map((x) => `<div class="ap-i">${esc(x.text)}${x.src ? `<small>${esc(x.src.title)}</small>` : ""}</div>`).join("")}</div>` : ""; }).join("")}
+      </div>
+      <div class="row-btns" style="flex-wrap:wrap"><button class="btn primary" data-prep-do="email">Email agenda</button><button class="btn" data-prep-do="copy">Copy</button><button class="btn" data-prep-do="ics">${icon(I.dl)}Add to calendar</button></div>
+      <p class="fine" style="margin:0">Add to calendar downloads an event file for the next full hour with the agenda in its notes. Open it to add it to Outlook, Google or Apple Calendar.</p>`;
+  }
+  function prepDo(kind) {
+    const P = S.prep, items = prepItems(), goal = prepGoal(items), text = prepText(items, goal);
+    if (kind === "copy") { navigator.clipboard.writeText(text).then(() => toast("Agenda copied"), () => toast("Couldn't copy. Your browser blocked clipboard access.")); return; }
+    if (kind === "email") {
+      const subj = `Meeting Agenda — ${new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date())}`;
+      location.href = `mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(text)}`; return;
+    }
+    if (kind === "ics") {
+      const start = new Date(); start.setMinutes(0, 0, 0); start.setHours(start.getHours() + 1);
+      const end = new Date(start.getTime() + 3600000);
+      const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const e = (v) => String(v).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Guardian Apps//DECISIO//EN", "BEGIN:VEVENT",
+        `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@gap-apps.com`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(start)}`, `DTEND:${z(end)}`,
+        `SUMMARY:${e(`${P.type} — ${P.people[0] || "Meeting"}`)}`, `DESCRIPTION:${e(text)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar" }), url = URL.createObjectURL(blob), a = document.createElement("a");
+      a.href = url; a.download = "DECISIO-agenda.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+      toast("Calendar file downloaded. Open it to add the meeting.");
+    }
+  }
+
   // ---------- events ----------
   document.addEventListener("click", (e) => {
     const t = e.target;
@@ -1201,6 +1355,23 @@
     const of = t.closest("[data-owner-filter]");
     if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
     if (t.closest("[data-refresh]")) { refresh(); return; }
+    const pf = t.closest("[data-prep-from]");
+    if (pf) {
+      const x = sess(pf.dataset.prepFrom); S.prep = newPrep();
+      if (x) { S.prep.sessions = [x.rec]; x.participants.filter((n) => !isMine(n, myName())).forEach((n) => { if (!S.prep.people.includes(n)) S.prep.people.push(n); }); }
+      location.hash = "#/prep"; return;
+    }
+    if (t.closest("[data-prep-reset]")) { S.prep = newPrep(); render(); return; }
+    const pp = t.closest("[data-prep-person]");
+    if (pp) { addPrepPerson(pp.dataset.prepPerson); render(); return; }
+    const pu = t.closest("[data-prep-unperson]");
+    if (pu) { S.prep.people.splice(Number(pu.dataset.prepUnperson), 1); render(); return; }
+    const pt = t.closest("[data-prep-type]");
+    if (pt) { e.preventDefault(); S.prep.type = pt.dataset.prepType; render(); return; }
+    const prm = t.closest("[data-prep-remove]");
+    if (prm) { S.prep.custom.splice(Number(prm.dataset.prepRemove), 1); render(); return; }
+    const pd = t.closest("[data-prep-do]");
+    if (pd) { prepDo(pd.dataset.prepDo); return; }
     const dr = t.closest("[data-decision]");
     if (dr) {
       e.preventDefault();
@@ -1283,6 +1454,8 @@
 
   document.addEventListener("input", (e) => {
     if (e.target.id === "f-owner") showOwners(e.target);
+    if (e.target.id === "prep-q") { S.prep.q = e.target.value; const box = $("#prep-sessions"); if (box) box.innerHTML = prepSessionPicker(); }
+    if (e.target.id === "prep-goal") { S.prep.goal = e.target.value; S.prep.goalEdited = !!e.target.value.trim(); }
     if (e.target.id === "q") { S.q = e.target.value; S.limit = PAGE; clearTimeout(S.qh); S.qh = setTimeout(render, 180); }
     if (e.target.id === "txq") {
       S.txQ = e.target.value; clearTimeout(S.txh);
@@ -1291,6 +1464,20 @@
   });
   document.addEventListener("change", (e) => {
     if (e.target.id === "owner") { S.owner = e.target.value; S.limit = PAGE; render(); }
+    const ps = e.target.dataset && e.target.dataset.prepSession;
+    if (ps) { const L = S.prep.sessions; e.target.checked ? (L.includes(ps) || L.push(ps)) : L.splice(L.indexOf(ps), 1); render(); }
+    const pi = e.target.dataset && e.target.dataset.prepItem;
+    if (pi) {
+      if (pi.startsWith("c:")) S.prep.custom[Number(pi.slice(2))].sel = e.target.checked;
+      else S.prep.over[pi] = Object.assign({}, S.prep.over[pi], { sel: e.target.checked });
+      render();
+    }
+    const pv = e.target.dataset && e.target.dataset.prepPurpose;
+    if (pv) {
+      if (pv.startsWith("c:")) S.prep.custom[Number(pv.slice(2))].purpose = e.target.value;
+      else S.prep.over[pv] = Object.assign({}, S.prep.over[pv], { purpose: e.target.value });
+      render();
+    }
     if (e.target.id === "f-status") {
       const f = $("#f-done"), done = e.target.value === "Done";
       f.disabled = !done;
@@ -1299,6 +1486,12 @@
     }
   });
   document.addEventListener("submit", (e) => {
+    if (e.target.id === "prep-person") { e.preventDefault(); addPrepPerson($("#prep-person-in").value); render(); const i = $("#prep-person-in"); if (i) i.focus(); return; }
+    if (e.target.id === "prep-custom") {
+      e.preventDefault(); const v = $("#prep-custom-in").value.trim();
+      if (v) S.prep.custom.push({ text: v, purpose: "Review", sel: true });
+      render(); const i = $("#prep-custom-in"); if (i) i.focus(); return;
+    }
     if (e.target.id === "decision-form") {
       e.preventDefault();
       const d = S.decisions.find((x) => x.rec === S.selectedDecision);
