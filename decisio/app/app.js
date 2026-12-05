@@ -1421,6 +1421,41 @@
     }
     return L.join("\n");
   }
+  // Same layout as the app's emailed agenda (MeetingAgendaBuilder.formattedAgendaHTML): inline styles and
+  // tables, so it survives Outlook, Gmail and calendar invites.
+  function prepHTML(items, goal) {
+    const P = S.prep, F = "font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;";
+    const dateStr = new Intl.DateTimeFormat("en-US", { dateStyle: "long" }).format(new Date());
+    const icon = { action: "&rarr;", risk: "&#9888;", question: "?", custom: "&middot;" };
+    const focus = P.sessions.map((r) => (sess(r) || {}).title).filter(Boolean).join(", ");
+    let sections = "";
+    for (const pu of PURPOSES) {
+      const its = items.filter((x) => x.sel && x.purpose === pu);
+      if (!its.length) continue;
+      const c = PURPOSE_COLOR[pu];
+      sections += `<tr><td style="padding:20px 32px 8px 32px;"><div style="display:inline-block;background:${c}18;border-left:3px solid ${c};padding:4px 12px;">
+        <span style="${F}font-size:11px;font-weight:700;letter-spacing:1px;color:${c};text-transform:uppercase;">${pu}</span></div></td></tr>`;
+      sections += its.map((x) => `<tr><td style="padding:4px 32px 4px 40px;"><table cellpadding="0" cellspacing="0" width="100%"><tr>
+        <td width="20" style="vertical-align:top;padding-top:2px;${F}font-size:13px;color:${c};font-weight:600;">${icon[x.type] || "&middot;"}</td>
+        <td style="${F}font-size:14px;color:#1F2937;line-height:1.5;">${esc(x.text)}${x.src ? ` <span style="color:#9CA3AF;font-size:12px;">&middot; ${esc(x.src.title)}</span>` : ""}</td>
+        </tr></table></td></tr>`).join("");
+    }
+    return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#F0F4F8;padding:24px 0;"><tr><td align="center">
+      <table width="600" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:12px;overflow:hidden;">
+        <tr><td style="background:#1E3A5F;padding:28px 32px;"><table cellpadding="0" cellspacing="0" width="100%"><tr>
+          <td><div style="${F}font-size:22px;font-weight:700;color:#FFFFFF;padding-bottom:4px;">Meeting Agenda</div>
+            <div style="${F}font-size:13px;color:#C7D2E0;letter-spacing:.5px;">${esc(P.type.toUpperCase())}</div></td>
+          <td align="right" style="vertical-align:top;${F}font-size:13px;color:#C7D2E0;">${esc(dateStr)}</td></tr></table></td></tr>
+        <tr><td style="padding:18px 32px;border-bottom:1px solid #F3F4F6;${F}">
+          <div style="padding:3px 0;"><span style="color:#6B7280;font-size:12px;font-weight:600;letter-spacing:.5px;">PARTICIPANTS</span><span style="color:#374151;font-size:14px;padding-left:8px;">${esc(P.people.join(", ")) || "&mdash;"}</span></div>
+          ${focus ? `<div style="padding:3px 0;"><span style="color:#6B7280;font-size:12px;font-weight:600;letter-spacing:.5px;">FOCUS</span><span style="color:#374151;font-size:14px;padding-left:8px;">${esc(focus)}</span></div>` : ""}</td></tr>
+        ${goal ? `<tr><td style="padding:20px 32px 6px 32px;${F}font-size:11px;font-weight:700;letter-spacing:1px;color:#6B7280;">OBJECTIVE</td></tr>
+          <tr><td style="padding:2px 32px 16px 32px;${F}font-size:14px;color:#374151;line-height:1.6;border-bottom:1px solid #F3F4F6;">${esc(goal)}</td></tr>` : ""}
+        ${sections}
+        <tr><td style="padding:22px 32px;border-top:1px solid #F3F4F6;background:#F0F4F8;text-align:center;${F}font-size:11px;">
+          <a href="https://apps.apple.com/us/app/decisio-ai/id6759219287" style="color:#94A3B8;text-decoration:none;">DECISIO.ai &middot; Meeting Intelligence</a></td></tr>
+      </table></td></tr></table>`;
+  }
   function prepSessionPicker() {
     const P = S.prep, q = P.q.trim().toLowerCase();
     const list = q ? S.sessions.filter((x) => has(q, x.title, x.participants, x.summary, fmtDay(x.date),
@@ -1476,11 +1511,31 @@
         ${PURPOSES.map((pu) => { const its = sel.filter((x) => x.purpose === pu); return its.length ? `<div class="ap-sec"><div class="ap-p" style="--c:${PURPOSE_COLOR[pu]}">${pu.toUpperCase()}</div>
           ${its.map((x) => `<div class="ap-i">${esc(x.text)}${x.src ? `<small>${esc(x.src.title)}</small>` : ""}</div>`).join("")}</div>` : ""; }).join("")}
       </div>
-      <div class="row-btns" style="flex-wrap:wrap"><button class="btn primary" data-prep-do="email">Email agenda</button><button class="btn" data-prep-do="copy">Copy</button><button class="btn" data-prep-do="ics">${icon(I.dl)}Add to calendar</button></div>
-      <p class="fine" style="margin:0">Add to calendar downloads an event file for the next full hour with the agenda in its notes. Open it to add it to Outlook, Google or Apple Calendar.</p>`;
+      <div class="row-btns" style="flex-wrap:wrap"><button class="btn primary" data-prep-do="email">Email agenda</button><button class="btn" data-prep-do="copy">Copy</button><button class="btn" data-prep-do="copyhtml">Copy formatted</button><button class="btn" data-prep-do="ics">${icon(I.dl)}Add to calendar</button></div>
+      <p class="fine" style="margin:0">Copy formatted puts the designed agenda on your clipboard. Paste it into an Outlook or Gmail message or meeting invite. Add to calendar downloads an event for the next full hour with the agenda in its notes. Outlook shows the formatted version; Google and Apple Calendar show plain text.</p>`;
+  }
+  // iCalendar lines over 75 octets must be folded (CRLF + space).
+  function fold(line) {
+    const enc = new TextEncoder(), out = [];
+    let cur = "", n = 0;
+    for (const ch of line) {
+      const b = enc.encode(ch).length;
+      if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ""; n = 0; }
+      cur += ch; n += b;
+    }
+    out.push(cur);
+    return out.join("\r\n ");
   }
   function prepDo(kind) {
     const P = S.prep, items = prepItems(), goal = prepGoal(items), text = prepText(items, goal);
+    if (kind === "copyhtml") {
+      const html = prepHTML(items, goal);
+      if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html], { type: "text/html" }), "text/plain": new Blob([text], { type: "text/plain" }) })])
+          .then(() => toast("Formatted agenda copied. Paste it into your email or invite."), () => toast("Couldn't copy. Your browser blocked clipboard access."));
+      } else toast("This browser can't copy formatted text. Use Copy instead.");
+      return;
+    }
     if (kind === "copy") { navigator.clipboard.writeText(text).then(() => toast("Agenda copied"), () => toast("Couldn't copy. Your browser blocked clipboard access.")); return; }
     if (kind === "email") {
       const subj = `Meeting Agenda — ${new Intl.DateTimeFormat("en-US", { dateStyle: "medium" }).format(new Date())}`;
@@ -1493,7 +1548,10 @@
       const e = (v) => String(v).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
       const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Guardian Apps//DECISIO//EN", "BEGIN:VEVENT",
         `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@gap-apps.com`, `DTSTAMP:${z(new Date())}`, `DTSTART:${z(start)}`, `DTEND:${z(end)}`,
-        `SUMMARY:${e(`${P.type} — ${P.people[0] || "Meeting"}`)}`, `DESCRIPTION:${e(text)}`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+        `SUMMARY:${e(`${P.type} — ${P.people[0] || "Meeting"}`)}`, `DESCRIPTION:${e(text)}`,
+        // Outlook renders this HTML copy of the agenda in the invite body; other calendars use DESCRIPTION.
+        `X-ALT-DESC;FMTTYPE=text/html:${e(`<html><body>${prepHTML(items, goal)}</body></html>`.replace(/\s*\n\s*/g, " "))}`,
+        "END:VEVENT", "END:VCALENDAR"].map(fold).join("\r\n");
       const blob = new Blob([ics], { type: "text/calendar" }), url = URL.createObjectURL(blob), a = document.createElement("a");
       a.href = url; a.download = "DECISIO-agenda.ics"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
       toast("Calendar file downloaded. Open it to add the meeting.");
