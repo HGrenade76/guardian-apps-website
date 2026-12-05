@@ -6,4 +6,7 @@ window.DX_CONFIG = {
   apiToken: "ea1a25153af192cf5e0ff03c0f3c5386045b2ed37e790aeb05869eb2ce28a997",
   // TestFlight and App Store builds use "production". Builds run from Xcode use "development".
   environment: "production",
+  // Development environment token, used only with ?dev to test builds run from Xcode. Create it in the
+  // CloudKit Console with the environment switched to Development (Tokens & Keys > API Tokens).
+  devApiToken: "",
 };

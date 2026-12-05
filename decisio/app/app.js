@@ -594,7 +594,8 @@
     CloudKit.configure({
       containers: [{
         containerIdentifier: CFG.container,
-        apiTokenAuth: { apiToken: CFG.apiToken, persist: true,
+        // API tokens belong to one environment: ?dev needs the Development token.
+        apiTokenAuth: { apiToken: (new URLSearchParams(location.search).has("dev") && CFG.devApiToken) || CFG.apiToken, persist: true,
           signInButton: { id: "apple-sign-in-button", theme: "black" },
           signOutButton: { id: "apple-sign-out-button", theme: "white-with-outline" } },
         // ?dev reads the Development database, where builds run from Xcode save. TestFlight and App Store use Production.
