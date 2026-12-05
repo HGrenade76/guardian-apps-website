@@ -391,7 +391,7 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 Archive the next build from the latest commit (Review scheme, both containers), with a new build number (20261203.1 or later; 20261201.1 is already in TestFlight). A Debug build showing 20261201.1 is on my iPhone: say whether you installed it (you must not), and don't install anything on it. Before archiving: full Core and app unit suites, and the full UI suite once on a freshly erased simulator; fix real failures and report counts. Schema check must say OK to upload (read live). Release check: no review tools, no Replay onboarding, no debug seed data, no TP_ launch settings; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
 
-## ☐ H3 · Invite link "share not found", and no Earlier profile row (before 11b)
+## ☑ H3 · Invite link "share not found", and no Earlier profile row — ef4bef1c; build 20261204.2 (903e10c6): Core 1512, app unit 631, UI 380 + 16 passed on rerun; schema OK live, release OK. Open: Landi's phone has its own 2-person household and the app refuses the join (H4)
 ```
 One item, two blockers on 20261204.1 from TestFlight. Correction first: the person who was on my household share is Landi (my wife, l••@me.com), not Lenaigh. Lenaigh is a profile in my household. Read H2's notes with that in mind.
 1. Invite link: I sent Landi a new invite on 20261204.1. On her phone (20261204.1, Production, her own household with 2 people) every tap of the link fails: "Join error 11 unknownItem … share not found … fetching short token metadata for https://www.icloud.com/share/0feXlaN2…" (Dec 4 at 19:37, three times; the log says "link opened (with a share, with a session)"). My phone's last share log says "Household share: someone (owner); nobody else on it", and on Dec 2 at 21:53 it logged another "household share ready, 1 people on it".
@@ -402,6 +402,17 @@ One item, two blockers on 20261204.1 from TestFlight. Correction first: the pers
 2. Landi's phone has "Waiting to send (household): 1 · Streak streak-838D57B… · save · 0 attempts · queued Dec 4 at 19:38". Say why it has 0 attempts and make sure it sends.
 3. No "Earlier profile" row: Copy check says "Earlier profile merge: not run yet (Me › Settings › iCloud sync, after a confirm)", but Me › Settings › iCloud sync shows only Try again now, Copy details and Copy check. Find what hides the row on a TestFlight build (Debug-only, a condition, or a different screen), fix it, and tell me the exact taps. It must show while an earlier household exists and the merge hasn't run.
 Tests for each. Then archive the next build (new number, Review scheme, both containers), full suites, schema check (live) and release check; STOP in Organizer with the build number. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone.
+```
+
+## ☐ H4 · Let Landi join with her own household on her phone (decided 5 Dec)
+```
+One item. Ruling: Landi belongs in my household; change the rule safely, reusing the item 11 merge code.
+1. When a phone that has its own household opens a valid invite, don't refuse. Show "Join Hein's household? Your sessions, sets and records come with you." with a list of what moves and the counts.
+2. Check first and report in the confirm: who the 2 people in her household are (name, role, sessions, sets). A person who matches someone already in my household (same iCloud user, or same full name and role) is merged, as in item 11. Anyone else: ask "Bring <name> too" or "Leave out" per person. Never guess.
+3. Only after a fresh backup copy, with nothing waiting to upload, behind the confirm. Her old household stays (hidden, read-only) until Copy check shows "Joined Hein's household: done"; removal comes later as its own step, like 11b.
+4. Never change or delete anything in my household except adding her records. Teen rules unchanged.
+5. Copy check on both phones: before and after counts, "Household share: Hein (owner), Landi (joined)".
+Unit tests on copies of both stores, plus a join test with an existing household. If it needs a new stored field, STOP and say so first (CloudKit deploy). Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
 ## ☐ 11b · Remove Household 2 and the earlier Lenaigh (approved 5 Dec)
