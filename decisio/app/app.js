@@ -343,9 +343,10 @@
       try {
         const res = await this.db.fetchRecords([{ recordName: s.id.toUpperCase() }], { zoneID: { zoneName: "WebAudio" }, desiredKeys: ["audio", "duration"] });
         const r = res.records && res.records[0];
+        if (res.hasErrors) S.audioErr = res.errors.map((x) => x.ckErrorCode || x.serverErrorCode).join(", ");
         const a = r && r.fields && r.fields.audio && r.fields.audio.value;
         return a && a.downloadURL ? a.downloadURL : null;
-      } catch (e) { return null; }
+      } catch (e) { S.audioErr = (e && (e.ckErrorCode || e.serverErrorCode || e.message)) || "error"; return null; }
     },
     async deleteAudio(s) {
       if (!s || !s.id) return;
@@ -596,7 +597,8 @@
         apiTokenAuth: { apiToken: CFG.apiToken, persist: true,
           signInButton: { id: "apple-sign-in-button", theme: "black" },
           signOutButton: { id: "apple-sign-out-button", theme: "white-with-outline" } },
-        environment: CFG.environment || "production",
+        // ?dev reads the Development database, where builds run from Xcode save. TestFlight and App Store use Production.
+        environment: new URLSearchParams(location.search).has("dev") ? "development" : (CFG.environment || "production"),
       }],
     });
     S.source = Cloud;
@@ -1172,12 +1174,12 @@
   async function loadAudio() {
     const s = sess(S.selected), box = $("#audio-box");
     if (!s || !box) return;
-    if (!(s.rec in S.audio)) S.audio[s.rec] = await S.source.audio(s);
+    if (!(s.rec in S.audio)) { S.audioErr = ""; S.audio[s.rec] = await S.source.audio(s); }
     const b = $("#audio-box"); if (!b || S.selected !== s.rec) return;
     const url = S.audio[s.rec];
     b.innerHTML = url
       ? `<h3>Recording</h3><audio controls preload="metadata" src="${esc(url)}" style="width:100%"></audio><div class="hint">A smaller copy for the web. The full-quality recording stays on your iPhone and in iCloud Drive.</div>`
-      : '<div class="banner">To play this recording here, update DECISIO on your iPhone and open the app. It then puts a small copy of each recording in your iCloud for the web.</div>';
+      : `<div class="banner">To play this recording here, update DECISIO on your iPhone and open the app. It then puts a small copy of each recording in your iCloud for the web.</div>${S.debug ? `<p class="fine">Debug: looked for WebAudio/${esc((s.id || "").toUpperCase())} in ${new URLSearchParams(location.search).has("dev") ? "development" : "production"}${S.audioErr ? " · " + esc(S.audioErr) : " · not found"}</p>` : ""}`;
   }
   async function loadTranscript() {
     const s = sess(S.selected); const box = $("#tx");
