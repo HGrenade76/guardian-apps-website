@@ -418,7 +418,7 @@ One item: move all TwoPlates folders out of iCloud Drive so the repo can be back
 One item only. Work in this chat, no helper agents. Run only the checks above, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H4 · Let Landi join with her own household on her phone (decided 5 Dec)
+## ☑ H4 · Let Landi join with her own household on her phone — build 20261205.1 (8456f6c2 last); join tests Core 4, app 6, UI 1 pass; Core 1516, app unit 631→637, UI 375 + 7 on rerun; no schema change. Not yet run on two real phones
 ```
 One item. Ruling: Landi belongs in my household; change the rule safely, reusing the item 11 merge code.
 1. When a phone that has its own household opens a valid invite, don't refuse. Show "Join Hein's household? Your sessions, sets and records come with you." with a list of what moves and the counts.
