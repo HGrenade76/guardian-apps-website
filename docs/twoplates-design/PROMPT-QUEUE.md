@@ -437,7 +437,8 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 ```
 
 ## Waiting on something
-- **Workout issues from Hein's latest workout:** waiting on his images; each becomes a queued item.
+- **Workout issues from Hein's latest workout (collecting, 5 Dec):**
+  1. Quick start preview (Pull, 45 min, two stations) is a plain text list. Layout: one panel per person (Spec 37) with thumbnails, sets × reps right-aligned, each person's minutes. Coaching: Hein's pull has two curls (Kettlebell Curl and Barbell Curl) and no vertical pull; Lenaigh's has two curls and Dumbbell Upright Row (a shoulder move). Pull lineup must be: a vertical pull, a row, a rear-delt move, then at most one biceps move per 45 min; no two from one swap group (8c-fix rule applies to Quick start too).
 - After H3's build: Hein invites Landi (his wife; she was the joined participant, not Lenaigh), she joins; Copy check shows "Household share: Hein (owner), Landi (joined)".
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
