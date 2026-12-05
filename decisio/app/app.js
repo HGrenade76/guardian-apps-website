@@ -363,6 +363,14 @@
       const r = res.records[0];
       this._recs[r.recordName] = Object.assign({}, this._recs[r.recordName] || {}, r, { fields: Object.assign({}, (this._recs[r.recordName] || {}).fields, r.fields) });
     },
+    // "Prepared by" name and organization from the app's Settings (WebAudioService.publishProfile).
+    async profile() {
+      try {
+        const res = await this.db.fetchRecords([{ recordName: "profile" }], { zoneID: { zoneName: "WebAudio" } });
+        const f = res.records && res.records[0] && res.records[0].fields;
+        return f ? { name: (f.reporterName && f.reporterName.value) || "", org: (f.organizationName && f.organizationName.value) || "" } : null;
+      } catch (e) { return null; }
+    },
     async deleteAudio(s) {
       if (!s || !s.id) return;
       try { await this.db.deleteRecords([{ recordName: s.id.toUpperCase() }], { zoneID: { zoneName: "WebAudio" } }); } catch (e) { /* none uploaded */ }
@@ -477,6 +485,7 @@
       async deleteAction() {},
       async audio() { return null; },
       async deleteAudio() {},
+      async profile() { return null; },
       async requeue() {},
       async quickCapture() {
         const found = S.sessions.find((x) => x.title === QC_TITLE);
@@ -568,6 +577,7 @@
       }
       apply(data);
       showApp();
+      S.source.profile().then((p) => { S.profile = p; });
     } catch (e) {
       console.error("DECISIO load error", e);
       const code = errText(e);
@@ -1134,7 +1144,9 @@
   async function reportModel(s, withTranscript) {
     return {
       title: s.title, date: s.date, duration: s.duration, conf: s.conf, participants: s.participants, summary: s.summary,
-      implication: s.implication, openQuestions: s.openQuestions, reporter: myName(),
+      implication: s.implication, openQuestions: s.openQuestions,
+      // The app's Settings name wins, as it does for reports sent from the iPhone.
+      reporter: (S.profile && S.profile.name) || myName(), organization: (S.profile && S.profile.org) || "",
       decisions: S.decisions.filter((d) => d.session === s.rec),
       actions: S.actions.filter((a) => a.session === s.rec).sort(actionSort),
       risks: S.risks.filter((r) => r.session === s.rec),
