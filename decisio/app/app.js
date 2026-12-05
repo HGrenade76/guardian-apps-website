@@ -144,7 +144,7 @@
       "beforeNextMeeting", "strategicThemes", "leadershipImplication", "audioURLString", "isArchived"],
     ActionModel: ["id", "actionDescription", "owner", "ownerEmail", "dueDate", "statusRaw", "priorityRaw", "notes", "timestamp",
       "completedDate", "originalDueDate", "rescheduleCount", "isDueDateConfirmed", "isArchived", "session"],
-    DecisionModel: ["id", "statement", "timestamp", "statusRaw", "tags", "notes", "session"],
+    DecisionModel: ["id", "statement", "timestamp", "statusRaw", "tags", "notes", "supersedesId", "session"],
     RiskModel: ["id", "riskDescription", "typeRaw", "session"],
   };
   const DESIRED = [...new Set(Object.values(KEYS).flat())].map((k) => "CD_" + k);
@@ -168,7 +168,7 @@
     };
   }
   const decisionFrom = (r) => ({ rec: r.recordName, id: str(r, "id"), text: str(r, "statement"), timestamp: str(r, "timestamp"),
-    status: str(r, "statusRaw") || "Active", tags: list(F(r, "tags")), notes: str(r, "notes"), session: str(r, "session"),
+    status: str(r, "statusRaw") || "Active", tags: list(F(r, "tags")), notes: str(r, "notes"), supersedesId: str(r, "supersedesId"), session: str(r, "session"),
     mod: (r.modified && r.modified.timestamp) || 0 });
   const riskFrom = (r) => ({ rec: r.recordName, text: str(r, "riskDescription"), type: str(r, "typeRaw") || "Stated", session: str(r, "session") });
 
@@ -264,6 +264,9 @@
     async saveDecision(d, changes) {
       const fields = {};
       if ("status" in changes) fields.CD_statusRaw = { value: changes.status, type: "STRING" };
+      if ("text" in changes) fields.CD_statement = { value: changes.text, type: "STRING" };
+      if ("notes" in changes) fields.CD_notes = { value: changes.notes || null, type: "STRING" };
+      if ("supersedesId" in changes) fields.CD_supersedesId = { value: changes.supersedesId || null, type: "STRING" };
       const rec = this._recs[d.rec];
       const attempt = async (tag) => this.db.saveRecords([{ recordName: d.rec, recordType: "CD_DecisionModel", recordChangeTag: tag, fields }], { zoneID: ZONE });
       let res = await attempt(rec && rec.recordChangeTag);
@@ -1082,7 +1085,7 @@
   // ---------- Decisions ----------
   function decisionRow(d) {
     const s = sess(d.session);
-    return `<a class="row" href="${s ? "#/sessions/" + encodeURIComponent(s.rec) : "#/decisions"}">
+    return `<a class="row ${S.view === "decisions" && S.selectedDecision === d.rec ? "sel" : ""}" href="#" data-decision="${esc(d.rec)}">
       <div class="body"><div class="t">${esc(d.text)}</div>
         <div class="m">${s ? `<span>${esc(s.title)} · ${esc(fmtDate(s.date))}</span>` : ""}${d.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>
       <div class="end">${decChip(d.status)}</div></a>`;
@@ -1093,10 +1096,74 @@
     const tabs = ["Active", "Resolved", "Reversed", "Superseded", "all"];
     const count = (k) => k === "all" ? S.decisions.length : S.decisions.filter((d) => d.status === k).length;
     const rows = S.decisions.filter((d) => (S.filter === "all" || d.status === S.filter) && has(q, d.text, d.tags, d.notes, (sess(d.session) || {}).title));
+    const sel = S.decisions.find((d) => d.rec === S.selectedDecision);
     return `
       <div class="topbar"><h1>Decisions</h1><div class="right">${searchBox("Search decisions")}</div></div>
       <div class="tabs">${tabs.map((k) => `<a href="#/decisions/${k}" class="${S.filter === k ? "on" : ""}">${k === "all" ? "All" : k}<i>${count(k)}</i></a>`).join("")}</div>
-      <div class="card"><div class="list">${rows.length ? rows.map(decisionRow).join("") : '<div class="empty">No decisions here.</div>'}</div></div>`;
+      <div class="split">
+        <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map(decisionRow).join("") : '<div class="empty">No decisions here.</div>'}</div>
+          ${rows.length > S.limit ? `<button class="btn block" data-more>Show ${Math.min(PAGE, rows.length - S.limit)} more of ${rows.length - S.limit}</button>` : ""}</div>
+        <div class="card" id="ddetail">${sel ? decisionDetail(sel) : '<div class="empty">Pick a decision to see where it came from and update it.</div>'}</div>
+      </div>`;
+  }
+
+  // ---------- decision detail ----------
+  // The app's decision statuses: Active, Resolved, Reversed, Superseded. Supersession is stored on the
+  // newer decision (supersedesId = the older decision's id), as in the app's model.
+  const decKey = (d) => d.id || d.rec;
+  const DEC_MOVES = {
+    Active: [["Resolved", "Mark as resolved"], ["Superseded", "Mark as superseded"], ["Reversed", "Reverse"]],
+    Resolved: [["Active", "Reopen"]], Superseded: [["Active", "Reopen"]], Reversed: [["Active", "Reactivate"]],
+  };
+  function decisionDetail(d) {
+    const s = sess(d.session);
+    const replaces = d.supersedesId && S.decisions.find((x) => decKey(x) === d.supersedesId);
+    const replacedBy = S.decisions.filter((x) => x.supersedesId && x.supersedesId === decKey(d));
+    const others = S.decisions.filter((x) => x.rec !== d.rec && x.status === "Active");
+    const link = (x) => `<a href="#" data-decision="${esc(x.rec)}">${esc(x.text)}</a>`;
+    return `<div class="detail">
+      <div class="head"><h2>${esc(d.text)}</h2><div class="m">${decChip(d.status)}${d.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join("")}</div></div>
+      <div class="row-btns" style="flex-wrap:wrap">${(DEC_MOVES[d.status] || DEC_MOVES.Active).map(([to, label]) =>
+        `<button class="btn ${to === "Resolved" || to === "Active" ? "primary" : ""}" data-dec-move="${to}" ${S.decBusy ? "disabled" : ""}>${label}</button>`).join("")}</div>
+      ${S.supersede === d.rec ? `<div class="report">
+        <b>Which decision replaces it?</b>
+        <select class="sel" id="f-replacedby"><option value="">Not linked to another decision</option>${others.map((x) => `<option value="${esc(x.rec)}">${esc(x.text.length > 90 ? x.text.slice(0, 88) + "…" : x.text)}${sess(x.session) ? " · " + esc(fmtDate(sess(x.session).date)) : ""}</option>`).join("")}</select>
+        <div class="row-btns"><button class="btn primary" data-supersede-yes>Mark as superseded</button><button class="btn" data-supersede-no>Cancel</button></div></div>` : ""}
+      <form id="decision-form" class="kv">
+        <label for="d-text">Decision</label><textarea id="d-text" rows="3" required>${esc(d.text)}</textarea>
+        <label for="d-notes">Notes</label><textarea id="d-notes" rows="3" placeholder="Optional">${esc(d.notes)}</textarea>
+        <span></span><div><button class="btn primary" type="submit" ${S.decBusy ? "disabled" : ""}>Save changes</button></div>
+      </form>
+      <div class="kv">
+        ${s ? `<label>From</label><div><a href="#/sessions/${encodeURIComponent(s.rec)}">${esc(s.title)}</a> · ${esc(fmtDate(s.date))}${d.timestamp && !/^0?0:00(:00)?$/.test(d.timestamp) ? ` · at ${esc(d.timestamp)}` : ""}</div>` : ""}
+        ${replaces ? `<label>Replaces</label><div>${link(replaces)}</div>` : ""}
+        ${replacedBy.length ? `<label>Replaced by</label><div>${replacedBy.map(link).join("<br>")}</div>` : ""}
+        ${d.tags.length ? `<label>Tags</label><div>${d.tags.map((t) => `<span class="chip">${esc(t)}</span>`).join(" ")} <span class="hint">Edit tags in the app.</span></div>` : ""}
+      </div>
+    </div>`;
+  }
+  async function saveDecision(d, changes, msg) {
+    S.decBusy = true; S.dirty = true; render();
+    try {
+      Object.assign(d, await S.source.saveDecision(d, changes));
+      if (msg) toast(msg);
+      return true;
+    } catch (e) {
+      console.error("DECISIO decision save error", e);
+      toast("Couldn't save. Check your connection and try again.");
+      return false;
+    } finally { S.decBusy = false; S.dirty = false; render(); }
+  }
+  async function moveDecision(d, to) {
+    if (to === "Superseded") { S.supersede = d.rec; render(); return; }
+    const words = { Resolved: "Decision resolved", Reversed: "Decision reversed", Active: "Decision is active again" };
+    await saveDecision(d, { status: to }, words[to]);
+  }
+  async function supersede(d, byRec) {
+    S.supersede = null;
+    if (!(await saveDecision(d, { status: "Superseded" }, "Decision marked as superseded"))) return;
+    const by = byRec && S.decisions.find((x) => x.rec === byRec);
+    if (by) await saveDecision(by, { supersedesId: decKey(d) });
   }
 
   // ---------- events ----------
@@ -1134,6 +1201,20 @@
     const of = t.closest("[data-owner-filter]");
     if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
     if (t.closest("[data-refresh]")) { refresh(); return; }
+    const dr = t.closest("[data-decision]");
+    if (dr) {
+      e.preventDefault();
+      const d = S.decisions.find((x) => x.rec === dr.dataset.decision);
+      if (!d) return;
+      S.selectedDecision = d.rec; S.supersede = null;
+      if (S.view !== "decisions" || (S.filter !== "all" && S.filter !== d.status)) location.hash = "#/decisions/" + (S.view === "decisions" && S.filter === "all" ? "all" : d.status);
+      else render();
+      return;
+    }
+    const dm = t.closest("[data-dec-move]");
+    if (dm) { const d = S.decisions.find((x) => x.rec === S.selectedDecision); if (d) moveDecision(d, dm.dataset.decMove); return; }
+    if (t.closest("[data-supersede-no]")) { S.supersede = null; render(); return; }
+    if (t.closest("[data-supersede-yes]")) { const d = S.decisions.find((x) => x.rec === S.selectedDecision); if (d) supersede(d, ($("#f-replacedby") || {}).value); return; }
     const qd = t.closest("[data-quickdue]");
     if (qd) {
       // Same shortcuts as the app: Today, Tomorrow, +7 days, +1 month. They fill the field; Save commits.
@@ -1218,6 +1299,17 @@
     }
   });
   document.addEventListener("submit", (e) => {
+    if (e.target.id === "decision-form") {
+      e.preventDefault();
+      const d = S.decisions.find((x) => x.rec === S.selectedDecision);
+      const text = $("#d-text").value.trim(), notes = $("#d-notes").value.trim();
+      if (!d || !text) return;
+      const ch = {};
+      if (text !== d.text) ch.text = text;
+      if (notes !== (d.notes || "")) ch.notes = notes;
+      if (Object.keys(ch).length) saveDecision(d, ch, "Decision saved"); else toast("No changes to save");
+      return;
+    }
     if (e.target.id === "name-form") {
       e.preventDefault();
       const v = $("#name-in").value.trim();
