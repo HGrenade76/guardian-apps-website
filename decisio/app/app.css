@@ -184,3 +184,7 @@ select.sel{height:38px;border:1px solid #D5DAE3;border-radius:10px;background:#f
 /* Let the browser skip layout and paint for rows that are off screen. */
 .list > .row{content-visibility:auto;contain-intrinsic-size:auto 64px}
 .transcript{position:relative}
+
+.btn.busy svg{animation:sp .8s linear infinite}
+.report{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:12px;background:#FCFBF8}
+.report .tabs{justify-self:start}

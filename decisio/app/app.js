@@ -16,6 +16,8 @@
     search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
     dl: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
     back: '<path d="M15 6l-6 6 6 6"/>',
+    send: '<path d="M4 12l16-8-6 16-3-7z"/><path d="M11 13l9-9"/>',
+    refresh: '<path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/>',
   };
 
   // ---------- dates ----------
@@ -536,6 +538,7 @@
     if (S.view === "actions") S.filter = ["open", "progress", "blocked", "overdue", "week", "done", "confirm", "all"].includes(arg) ? arg : (S.filterA || "open");
     if (S.view === "decisions") S.filter = ["Active", "Resolved", "Reversed", "Superseded", "all"].includes(arg) ? arg : "Active";
     if (S.view === "sessions") S.selected = arg ? decodeURIComponent(arg) : (S.selectedSession || null);
+    if (S.report && (S.view !== "sessions" || S.report.rec !== S.selected)) S.report = null;
     if (S.view === "actions") S.filterA = S.filter;
     if (prev !== S.view) S.q = "";
     S.limit = PAGE;
@@ -585,6 +588,21 @@
         <div class="m"><span>${esc(fmtDay(s.date))} · ${esc(fmtTime(s.date))}</span>${s.duration ? `<span>${esc(fmtDur(s.duration))}</span>` : ""}${s.participants.length ? `<span>${esc(s.participants.slice(0, 3).join(", "))}${s.participants.length > 3 ? ` +${s.participants.length - 3}` : ""}</span>` : ""}</div></div>
       <div class="end">${n ? `<span class="chip gold">${n} open</span>` : ""}${s.status !== "Complete" ? `<span class="chip">${esc(s.status)}</span>` : ""}</div>
     </a>`;
+  }
+
+  const refreshBtn = (size) => S.demo ? "" : `<button class="btn ${size || ""} ${S.refreshing ? "busy" : ""}" data-refresh ${S.refreshing ? "disabled" : ""} title="Get the latest from iCloud">${icon(I.refresh)}${S.refreshing ? "Refreshing…" : "Refresh"}</button>`;
+  async function refresh() {
+    if (S.refreshing || S.source !== Cloud) return;
+    S.refreshing = true; render();
+    try {
+      apply(await Cloud.load());
+      S.tx = {};
+      lastSync = Date.now();
+      toast("Up to date");
+    } catch (e) {
+      console.error("DECISIO refresh error", e);
+      toast("Couldn't refresh. Check your connection and try again.");
+    } finally { S.refreshing = false; render(); }
   }
 
   const searchBox = (ph) => `<label class="search">${icon(I.search)}<input id="q" type="search" placeholder="${esc(ph)}" value="${esc(S.q)}"></label>`;
@@ -898,7 +916,7 @@
     const rows = S.sessions.filter((s) => has(q, s.title, s.participants, s.summary, s.themes));
     const s = S.selected && sess(S.selected);
     return `
-      <div class="topbar"><h1>Meetings</h1><div class="right">${searchBox("Search meetings, people, topics")}</div></div>
+      <div class="topbar"><h1>Meetings</h1><div class="right">${refreshBtn()}${searchBox("Search meetings, people, topics")}</div></div>
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.map(sessionRow).join("") : '<div class="empty">No meetings match.</div>'}</div></div>
         <div class="card">${s ? sessionDetail(s) : '<div class="empty">Pick a meeting to see the summary, actions and transcript.</div>'}</div>
@@ -912,9 +930,12 @@
     const risks = S.risks.filter((r) => r.session === s.rec);
     const bl = (title, arr) => arr.length ? `<div><h3>${title}</h3><ul class="bul">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
     return `<div class="detail">
-      <div class="head"><h2>${esc(s.title)}</h2>
+      <div class="head"><div class="topbar"><h2 style="margin:0">${esc(s.title)}</h2>
+        <div class="right"><button class="btn primary sm" data-report-open="${esc(s.rec)}">${icon(I.send)}Send report</button></div></div>
         <div class="m"><span>${esc(fmtDay(s.date))} · ${esc(fmtTime(s.date))}</span>${s.duration ? `<span>${esc(fmtDur(s.duration))}</span>` : ""}${s.conf ? `<span class="chip">${esc(s.conf)}</span>` : ""}</div>
         ${s.participants.length ? `<div class="m">${esc(s.participants.join(", "))}</div>` : ""}</div>
+      ${S.report && S.report.rec === s.rec ? reportPanel(s) : ""}
+      ${s.status !== "Complete" ? `<div class="banner" style="align-items:center;justify-content:space-between"><span>This meeting is still processing on your iPhone or iPad. Refresh to check for the results.</span>${refreshBtn("sm")}</div>` : ""}
       ${bl("Summary", s.summary)}
       ${s.implication ? `<div><h3>Leadership implication</h3><div class="note">${esc(s.implication)}</div></div>` : ""}
       ${decs.length ? `<div><h3>Decisions</h3><div class="list">${decs.map(decisionRow).join("")}</div></div>` : ""}
@@ -937,6 +958,90 @@
            <div class="row-btns"><button class="btn danger-btn" data-delete-yes="${esc(s.rec)}">Delete meeting</button><button class="btn" data-delete-no>Cancel</button></div>`
         : `<button class="btn" data-delete="${esc(s.rec)}">Delete meeting</button>`}</div>
     </div>`;
+  }
+
+  // ---------- Send report ----------
+  // Same three reports the app's Share Report offers (SessionReportService), plus plain text. The PDF is
+  // built in the browser with pdfmake, loaded on first use, and prepared as soon as the panel opens so
+  // Share can open straight from the click (browsers only allow sharing directly from a user action).
+  const REPORT_STYLES = { brief: "Executive brief", record: "Meeting record", "record-tx": "Meeting record + transcript" };
+  const canShareFiles = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.pdf", { type: "application/pdf" })] })); } catch (e) { return false; } })();
+  let pdfLib = null;
+  const loadScript = (src) => new Promise((res, rej) => { const el = document.createElement("script"); el.src = src; el.onload = res; el.onerror = () => rej(new Error("Couldn't load " + src)); document.head.appendChild(el); });
+  async function pdfMakeLib() {
+    if (!pdfLib) pdfLib = loadScript("vendor/pdfmake.min.js?v=0.2.23").then(() => loadScript("vendor/vfs_fonts.js?v=0.2.23")).then(() => window.pdfMake);
+    try { return await pdfLib; } catch (e) { pdfLib = null; throw e; }
+  }
+  async function fullText(rec, field) {
+    const key = rec + "|" + field;
+    if (!(key in S.tx)) { try { S.tx[key] = await S.source.text(rec, field); } catch (e) { S.tx[key] = null; } }
+    const v = S.tx[key];
+    return typeof v === "string" ? v : "";
+  }
+  async function reportModel(s, withTranscript) {
+    return {
+      title: s.title, date: s.date, duration: s.duration, conf: s.conf, participants: s.participants, summary: s.summary,
+      implication: s.implication, openQuestions: s.openQuestions, reporter: myName(),
+      decisions: S.decisions.filter((d) => d.session === s.rec),
+      actions: S.actions.filter((a) => a.session === s.rec).sort(actionSort),
+      risks: S.risks.filter((r) => r.session === s.rec),
+      // The app prefers the full transcript and falls back to the focused one.
+      transcript: withTranscript ? ((await fullText(s.rec, "transcript")) || (await fullText(s.rec, "focusedTranscript"))) : "",
+    };
+  }
+  function prepareReport(rec, style) {
+    const s = sess(rec); if (!s) return;
+    const job = { rec, style, state: "busy" };
+    S.report = job; render();
+    const opts = { style: style === "brief" ? "brief" : "record", transcript: style === "record-tx" };
+    (async () => {
+      const m = await reportModel(s, opts.transcript);
+      const pm = await pdfMakeLib();
+      const blob = await new Promise((res, rej) => { try { pm.createPdf(window.DXReport.doc(m, opts)).getBlob(res); } catch (e) { rej(e); } });
+      Object.assign(job, { state: "ready", m, opts, blob, name: window.DXReport.fileName(m, opts), subject: window.DXReport.subject(m, opts), cover: window.DXReport.coverMessage(m, opts) });
+    })().catch((e) => { console.error("DECISIO report error", e); job.state = "error"; })
+      .finally(() => { if (S.report === job) render(); });
+  }
+  function reportPanel(s) {
+    const r = S.report, ready = r.state === "ready", dis = ready ? "" : "disabled";
+    return `<div class="report">
+      <div class="topbar"><h3 style="margin:0">Send report</h3><div class="right"><button class="btn sm" data-report-close>Close</button></div></div>
+      <div class="tabs">${Object.entries(REPORT_STYLES).map(([k, v]) => `<a href="#" data-report-style="${k}" class="${r.style === k ? "on" : ""}">${esc(v)}</a>`).join("")}</div>
+      <div class="row-btns" style="flex-wrap:wrap">
+        ${canShareFiles ? `<button class="btn primary" data-report-do="share" ${dis}>${icon(I.send)}Share…</button>` : ""}
+        <button class="btn ${canShareFiles ? "" : "primary"}" data-report-do="email" ${dis}>Email</button>
+        <button class="btn" data-report-do="download" ${dis}>${icon(I.dl)}Download PDF</button>
+        <button class="btn" data-report-do="text">Copy as text</button>
+      </div>
+      <p class="fine" style="margin:0">${r.state === "busy" ? "Preparing the PDF…" : r.state === "error" ? "Couldn't build the PDF. Check your connection and try again." :
+        `${esc(r.name)} is ready. ${canShareFiles ? "Share sends the PDF with a cover message to Mail, Messages or AirDrop. " : ""}Email downloads the PDF and opens a message with the cover note, so you can attach it.`}</p>
+    </div>`;
+  }
+  function downloadBlob(blob, name) {
+    const url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+  async function reportAction(kind) {
+    const r = S.report; if (!r) return;
+    if (kind === "text") {
+      const s = sess(r.rec); if (!s) return;
+      const txt = window.DXReport.plainText(await reportModel(s, false));
+      try { await navigator.clipboard.writeText(txt); toast("Report copied. Paste it into an email or chat."); }
+      catch (e) { toast("Couldn't copy. Your browser blocked clipboard access."); }
+      return;
+    }
+    if (r.state !== "ready") return;
+    if (kind === "share") {
+      const file = new File([r.blob], r.name, { type: "application/pdf" });
+      navigator.share({ files: [file], title: r.subject, text: r.cover }).catch((e) => { if (e && e.name !== "AbortError") toast("Couldn't open sharing. Use Email or Download instead."); });
+    } else if (kind === "download") {
+      downloadBlob(r.blob, r.name); toast("PDF downloaded");
+    } else if (kind === "email") {
+      downloadBlob(r.blob, r.name);
+      setTimeout(() => { location.href = `mailto:?subject=${encodeURIComponent(r.subject)}&body=${encodeURIComponent(r.cover)}`; }, 300);
+      toast("PDF downloaded. Attach it to the email.");
+    }
   }
 
   async function loadTranscript() {
@@ -1027,6 +1132,14 @@
     if (t.closest("[data-name-cancel]")) { S.editName = false; render(); return; }
     const of = t.closest("[data-owner-filter]");
     if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
+    if (t.closest("[data-refresh]")) { refresh(); return; }
+    const ro = t.closest("[data-report-open]");
+    if (ro) { if (S.report && S.report.rec === ro.dataset.reportOpen) { S.report = null; render(); } else prepareReport(ro.dataset.reportOpen, "brief"); return; }
+    if (t.closest("[data-report-close]")) { S.report = null; render(); return; }
+    const rs = t.closest("[data-report-style]");
+    if (rs) { e.preventDefault(); if (S.report && S.report.style !== rs.dataset.reportStyle) prepareReport(S.report.rec, rs.dataset.reportStyle); return; }
+    const rd = t.closest("[data-report-do]");
+    if (rd) { reportAction(rd.dataset.reportDo); return; }
     if (t.closest("[data-more]")) { S.limit += PAGE; render(); return; }
     const dl = t.closest("[data-delete]");
     if (dl) { S.confirmDelete = dl.dataset.delete; render(); const d = document.querySelector(".danger"); if (d) d.scrollIntoView({ block: "center" }); return; }
