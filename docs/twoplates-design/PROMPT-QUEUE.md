@@ -415,6 +415,17 @@ One item: the last step of the earlier-profile merge. The 5 Dec Copy check (2026
 Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ 15 · Solid panels (SPEC-UPDATE-37, option B), after H3 and 11b
+```
+One item: apply SPEC-UPDATE-37 "Solid panels". git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups 40-compare.png and 41-b-set-and-meals.png into docs/design.
+1. Build one Panel component (white / Dark elevated surface, 16 pt radius, 16 pt margin, 14×16 padding, 12 pt gap, 0 1 2 shadow at 6 % ink, no blur) with a heading row (15 pt semibold sentence case + accent action). Panels never nest; stat tiles inside a panel become numbers with hairline dividers.
+2. Apply it screen by screen as listed in §7: Home, Train, Progress, My stats, Programs, Meals (all steps), Buddies, Me, session overview, set screen. First panel under a photo header overlaps it by 18 pt. Commit after each group of screens.
+3. Glass only on the floating layer: tab bar, workout bar, the set screen's rest bar and sheets. Never on content.
+4. Set screen per §4 (current set outlined in accent with larger numbers, rest bar in glass above "Log set N · load × reps"). Meals › Plan per §5 (one "Name's day" panel per adult; fat ring in ink 75 %, never body blue). Teen rules unchanged.
+5. Snapshot tests for Panel in Light, Dark and the largest Dynamic Type size; captures of every changed screen in Light and Dark into Tools/agent-shots/panels/.
+Larger item: commit after the component, then after each group of screens, back up each time. Work in this chat, no helper agents. Run only these areas' tests. Don't install on my iPhone. STOP and report with the captures.
+```
+
 ## ☐ 14 · Dead-code scan (after 11b, before the next archive)
 ```
 One item: find and remove dead code, report first.
@@ -426,7 +437,6 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 ```
 
 ## Waiting on something
-- **15 · Design: too flat now (5 Dec, Hein).** Find the middle between "hundreds of cards" and fully flat: designer makes mockups first from Hein's screenshots, then a spec update and prompt.
 - **Workout issues from Hein's latest workout:** waiting on his images; each becomes a queued item.
 - After H3's build: Hein invites Landi (his wife; she was the joined participant, not Lenaigh), she joins; Copy check shows "Household share: Hein (owner), Landi (joined)".
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
