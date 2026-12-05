@@ -780,6 +780,7 @@
         <label for="f-status">Status</label><select id="f-status">${st.map((x) => `<option ${x === a.status ? "selected" : ""}>${x}</option>`).join("")}</select>
         <label for="f-prio">Priority</label><select id="f-prio">${pr.map((x) => `<option ${x === a.priority ? "selected" : ""}>${x}</option>`).join("")}</select>
         <label for="f-due">Due date</label><div><input id="f-due" type="date" value="${isoDay(a.due)}">
+          <div class="quick">${[["today", "Today"], ["tomorrow", "Tomorrow"], ["week", "Next week"], ["month", "Next month"], ["clear", "No date"]].map(([k, v]) => `<button type="button" class="btn sm" data-quickdue="${k}">${v}</button>`).join("")}</div>
           ${a.confirmed || a.status === "Done" || a.status === "Cancelled" ? "" : `<label class="tick"><input type="checkbox" id="f-confirm"> Confirm this due date</label>
           <div class="hint">The date was suggested by AI. Confirming makes it the date your follow-through score measures against.</div>`}</div>
         <label for="f-done" class="${a.status === "Done" ? "" : "dim"}">Completed on</label><div><input id="f-done" type="date" max="${isoDay(new Date())}" value="${a.status === "Done" ? isoDay(a.completed || new Date()) : ""}" ${a.status === "Done" ? "" : "disabled"}>
@@ -1133,6 +1134,16 @@
     const of = t.closest("[data-owner-filter]");
     if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
     if (t.closest("[data-refresh]")) { refresh(); return; }
+    const qd = t.closest("[data-quickdue]");
+    if (qd) {
+      // Same shortcuts as the app: Today, Tomorrow, +7 days, +1 month. They fill the field; Save commits.
+      const d = today0(), k = qd.dataset.quickdue, f = $("#f-due");
+      if (k === "tomorrow") d.setDate(d.getDate() + 1);
+      if (k === "week") d.setDate(d.getDate() + 7);
+      if (k === "month") d.setMonth(d.getMonth() + 1);
+      if (f) { f.value = k === "clear" ? "" : isoDay(d); f.dispatchEvent(new Event("input", { bubbles: true })); f.focus(); }
+      return;
+    }
     const ro = t.closest("[data-report-open]");
     if (ro) { if (S.report && S.report.rec === ro.dataset.reportOpen) { S.report = null; render(); } else prepareReport(ro.dataset.reportOpen, "brief"); return; }
     if (t.closest("[data-report-close]")) { S.report = null; render(); return; }
