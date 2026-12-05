@@ -172,6 +172,7 @@
     mod: (r.modified && r.modified.timestamp) || 0 });
   const riskFrom = (r) => ({ rec: r.recordName, text: str(r, "riskDescription"), type: str(r, "typeRaw") || "Stated", session: str(r, "session") });
 
+  const QC_TITLE = "Quick Capture";
   const authErr = (e) => /AUTHENTICATION|NOT_AUTHENTICATED|ACCESS_DENIED|AUTH_PERSIST/i.test((e && (e.ckErrorCode || e.serverErrorCode || e.message)) || "");
 
   const Cloud = {
@@ -318,6 +319,23 @@
       });
       return decisionFrom(r);
     },
+    // Items with no meeting go to one "Quick Capture" meeting, the same one the app's Quick Capture Inbox uses
+    // (it finds it by title). Created here only if the app hasn't made it yet.
+    async quickCapture() {
+      const found = Object.values(this._recs).find((r) => r.recordType === "CD_SessionModel" && F(r, "title") === QC_TITLE && !bool(r, "isArchived"));
+      if (found) return sessionFrom(found);
+      const empty = this.emptyList();
+      if (!empty) throw new Error("NO_LIST_TEMPLATE");
+      const L = { value: empty.value, type: empty.type || "BYTES" };
+      const r = await this.create("SessionModel", {
+        CD_id: { value: crypto.randomUUID().toUpperCase(), type: "STRING" }, CD_title: { value: QC_TITLE, type: "STRING" },
+        CD_date: { value: Date.now(), type: "TIMESTAMP" }, CD_duration: { value: 0, type: "DOUBLE" },
+        CD_statusRaw: { value: "Complete", type: "STRING" }, CD_confidentialityRaw: { value: "Internal", type: "STRING" },
+        CD_participants: L, CD_summary: L, CD_openQuestions: L, CD_beforeNextMeeting: L, CD_strategicThemes: L,
+        CD_isArchived: { value: 0, type: "INT64" }, CD_recordingAnnouncementPlayed: { value: 0, type: "INT64" },
+      });
+      return sessionFrom(r);
+    },
     async deleteAction(a) {
       const res = await this.db.deleteRecords([{ recordName: a.rec }], { zoneID: ZONE });
       if (res.hasErrors && !/NOT_FOUND/.test(res.errors[0].ckErrorCode || res.errors[0].serverErrorCode || "")) throw res.errors[0];
@@ -426,6 +444,10 @@
       async createAction(v) { return Object.assign({ rec: "a" + Date.now(), status: "Open", reschedules: 0, confirmed: !!v.due, archived: false, completed: null }, v); },
       async createDecision(v) { return Object.assign({ rec: "d" + Date.now(), status: "Active", tags: [], timestamp: "" }, v); },
       async deleteAction() {},
+      async quickCapture() {
+        const found = S.sessions.find((x) => x.title === QC_TITLE);
+        return found || { rec: "qc", id: "qc", title: QC_TITLE, date: new Date(), duration: 0, status: "Complete", conf: "Internal", participants: [], summary: [], openQuestions: [], beforeNext: [], themes: [], implication: "", hasAudio: false, archived: false };
+      },
       async deleteSession(rec) {
         const keep = (x) => x.session !== rec;
         return { sessions: S.sessions.filter((s) => s.rec !== rec), actions: S.actions.filter(keep), decisions: S.decisions.filter(keep), risks: S.risks.filter(keep) };
@@ -1249,13 +1271,13 @@
   // ---------- New actions and decisions, archive, delete ----------
   // Like the app's Add Action sheet: an action needs a description, an owner and the meeting it belongs to
   // (the app has no actions without a meeting). A date you pick yourself counts as confirmed.
-  const meetingOptions = (selRec) => S.sessions.map((x) => `<option value="${esc(x.rec)}" ${x.rec === selRec ? "selected" : ""}>${esc(x.title)} · ${esc(fmtDate(x.date))}</option>`).join("");
+  const meetingOptions = (selRec) => `<option value="__qc" ${selRec ? "" : "selected"}>No meeting · Quick Capture</option>` + S.sessions.filter((x) => x.title !== QC_TITLE).map((x) => `<option value="${esc(x.rec)}" ${x.rec === selRec ? "selected" : ""}>${esc(x.title)} · ${esc(fmtDate(x.date))}</option>`).join("");
   function newActionForm() {
-    const pre = S.createFor || (S.sessions[0] || {}).rec;
+    const pre = S.createFor;
     return `<div class="detail"><div class="head"><h2>New action</h2></div>
       <form id="new-action" class="kv">
         <label for="n-text">Action</label><textarea id="n-text" rows="2" required placeholder="What needs to be done?"></textarea>
-        <label for="f-owner">Owner</label><div class="combo"><input id="f-owner" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="owner-list" required placeholder="Who is responsible?"><ul id="owner-list" class="combo-list" role="listbox" hidden></ul></div>
+        <label for="f-owner">Owner</label><div class="combo"><input id="f-owner" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="owner-list" required placeholder="Who is responsible?" value="${esc(S.createFor ? "" : myName())}"><ul id="owner-list" class="combo-list" role="listbox" hidden></ul></div>
         <label for="n-session">Meeting</label><select id="n-session" class="sel" required>${meetingOptions(pre)}</select>
         <label for="n-prio">Priority</label><select id="n-prio" class="sel">${["Low", "Medium", "High", "Urgent"].map((x) => `<option ${x === "Medium" ? "selected" : ""}>${x}</option>`).join("")}</select>
         <label for="f-due">Due date</label><div><input id="f-due" type="date">
@@ -1265,7 +1287,7 @@
       </form></div>`;
   }
   function newDecisionForm() {
-    const pre = S.createFor || (S.sessions[0] || {}).rec;
+    const pre = S.createFor;
     return `<div class="detail"><div class="head"><h2>New decision</h2></div>
       <form id="new-decision" class="kv">
         <label for="n-dtext">Decision</label><textarea id="n-dtext" rows="3" required placeholder="What was decided?"></textarea>
@@ -1276,9 +1298,16 @@
   }
   const saveErr = (e) => toast(authErr(e) ? "Your sign-in expired. Reload and sign in again." :
     /NO_LIST_TEMPLATE|NO_TEMPLATE/.test(e && e.message) ? "Add your first one in the app. The web needs one from your iPhone to copy the format." : "Couldn't save. Check your connection and try again.");
+  async function resolveMeeting(rec) {
+    if (rec !== "__qc") return rec;
+    const qc = await S.source.quickCapture();
+    if (!S.bySession[qc.rec]) { S.bySession[qc.rec] = qc; S.sessions.push(qc); S.sessions.sort((a, b) => b.date - a.date); }
+    return qc.rec;
+  }
   async function createAction(v) {
     S.busy = true; S.dirty = true; render();
     try {
+      v.session = await resolveMeeting(v.session);
       const a = await S.source.createAction(v);
       S.actions.push(a); S.actions.sort(actionSort);
       S.creating = null; S.selectedAction = a.rec; S.filterA = "all";
@@ -1289,6 +1318,7 @@
   async function createDecision(v) {
     S.busy = true; S.dirty = true; render();
     try {
+      v.session = await resolveMeeting(v.session);
       const d = await S.source.createDecision(v);
       S.decisions.unshift(d);
       S.creating = null; S.selectedDecision = d.rec;
