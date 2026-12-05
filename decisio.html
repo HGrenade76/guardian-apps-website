@@ -233,7 +233,21 @@
   .ipad-grid h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;line-height:1.12;margin-bottom:1rem}
   .ipad-grid p{color:var(--muted);font-size:1rem;line-height:1.65}
 
+  /* Web band */
+  .web-band{padding:6rem 0}
+  .web-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:3.4rem;align-items:center;max-width:1200px;margin:0 auto}
+  .web-grid h2{font-size:clamp(1.8rem,3vw,2.5rem);font-weight:800;line-height:1.12;margin-bottom:1rem}
+  .web-grid h2 .g{color:var(--gold-2)}
+  .web-grid > div > p{color:var(--muted);font-size:1rem;line-height:1.65;margin-bottom:1.4rem}
+  .web-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+  .browser{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#1B2333;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+  .browser-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1B2333}
+  .browser-bar i{width:10px;height:10px;border-radius:50%;background:#3A4458}
+  .browser-bar span{margin-left:10px;font-size:.72rem;color:#8A93A6;background:#0F1726;border-radius:6px;padding:3px 10px}
+  .browser img{display:block;width:100%;height:auto}
+
   @media (max-width:860px){
+    .web-grid{grid-template-columns:1fr;gap:1.8rem}
     .hero-grid{grid-template-columns:1fr;gap:2.4rem}
     .hero-phone{width:244px}
     .hero .hero-copy{max-width:none}
@@ -435,6 +449,7 @@
           "Weekly executive brief",
           "Ask questions across months of meeting history",
           "Private iCloud sync across iPhone and iPad",
+          "Web access from any computer, with Sign in with Apple",
           "Siri App Intents and Home Screen widgets"
         ],
         "publisher": {
@@ -750,6 +765,32 @@
   </div>
 </section>
 
+<section class="web-band" id="web">
+  <div class="wrap">
+    <div class="web-grid">
+      <div>
+        <div class="eyebrow">On the web</div>
+        <h2>Your work,<br><span class="g">from any computer.</span></h2>
+        <p>Sign in with your Apple ID and pick up where your iPhone left off. Close out actions, move due dates, read the transcript and send the report, right from your desk.</p>
+        <ul class="mini">
+          <li><span class="chip"><svg><use href="#i-check"/></svg></span><span>Actions and due dates <small>— changes sync straight back to your iPhone and iPad</small></span></li>
+          <li><span class="chip"><svg><use href="#i-book"/></svg></span><span>Meetings and decisions <small>— summaries, decisions, risks and searchable transcripts</small></span></li>
+          <li><span class="chip"><svg><use href="#i-arrow"/></svg></span><span>Send reports <small>— the same Executive Briefing and Meeting Record PDFs as the app</small></span></li>
+          <li><span class="chip"><svg><use href="#i-lock"/></svg></span><span>Read from your own iCloud <small>— in your browser, never through our servers</small></span></li>
+        </ul>
+        <div class="web-cta">
+          <a href="/decisio/app/" class="btn btn-primary">Open on the web</a>
+          <a href="/decisio/app/?demo" class="btn btn-ghost">See a demo</a>
+        </div>
+      </div>
+      <div class="browser">
+        <div class="browser-bar"><i></i><i></i><i></i><span>gap-apps.com/decisio/app</span></div>
+        <img src="assets/decisio-web-today.webp" alt="DECISIO on the web — the Today view with open and overdue actions, the follow-through card, what needs attention and recent meetings" width="2880" height="1800" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="caps">
   <div class="wrap">
     <div class="caps-head">
@@ -820,6 +861,7 @@
       <li><svg><use href="#i-check"/></svg>Calendar integration <span class="pro">Pro</span></li>
       <li><svg><use href="#i-check"/></svg>Siri &amp; Shortcuts support</li>
       <li><svg><use href="#i-check"/></svg>iCloud sync across iPhone &amp; iPad</li>
+      <li><svg><use href="#i-check"/></svg>DECISIO on the web — actions, meetings and reports from any computer</li>
       <li><svg><use href="#i-check"/></svg>Face ID / passcode (iOS Data Protection)</li>
       <li><svg><use href="#i-check"/></svg>Confidentiality classification per meeting</li>
     </ul>
