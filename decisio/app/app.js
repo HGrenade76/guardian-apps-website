@@ -336,6 +336,21 @@
       });
       return sessionFrom(r);
     },
+    // Compressed copies of recordings that the iPhone app uploads for the web (WebAudioService.swift):
+    // zone "WebAudio", one record per meeting named by the meeting's id, with the audio as an asset.
+    async audio(s) {
+      if (!s.id) return null;
+      try {
+        const res = await this.db.fetchRecords([{ recordName: s.id.toUpperCase() }], { zoneID: { zoneName: "WebAudio" }, desiredKeys: ["audio", "duration"] });
+        const r = res.records && res.records[0];
+        const a = r && r.fields && r.fields.audio && r.fields.audio.value;
+        return a && a.downloadURL ? a.downloadURL : null;
+      } catch (e) { return null; }
+    },
+    async deleteAudio(s) {
+      if (!s || !s.id) return;
+      try { await this.db.deleteRecords([{ recordName: s.id.toUpperCase() }], { zoneID: { zoneName: "WebAudio" } }); } catch (e) { /* none uploaded */ }
+    },
     async deleteAction(a) {
       const res = await this.db.deleteRecords([{ recordName: a.rec }], { zoneID: ZONE });
       if (res.hasErrors && !/NOT_FOUND/.test(res.errors[0].ckErrorCode || res.errors[0].serverErrorCode || "")) throw res.errors[0];
@@ -444,6 +459,8 @@
       async createAction(v) { return Object.assign({ rec: "a" + Date.now(), status: "Open", reschedules: 0, confirmed: !!v.due, archived: false, completed: null }, v); },
       async createDecision(v) { return Object.assign({ rec: "d" + Date.now(), status: "Active", tags: [], timestamp: "" }, v); },
       async deleteAction() {},
+      async audio() { return null; },
+      async deleteAudio() {},
       async quickCapture() {
         const found = S.sessions.find((x) => x.title === QC_TITLE);
         return found || { rec: "qc", id: "qc", title: QC_TITLE, date: new Date(), duration: 0, status: "Complete", conf: "Internal", participants: [], summary: [], openQuestions: [], beforeNext: [], themes: [], implication: "", hasAudio: false, archived: false };
@@ -653,7 +670,7 @@
     const views = { today: renderToday, actions: renderActions, sessions: renderSessions, decisions: renderDecisions, prep: renderPrep };
     const typing = document.activeElement && document.activeElement.id === "q";
     $("#main").innerHTML = (S.demo ? '<div class="demo-bar">You\'re looking at sample data. Sign in to see your own meetings.</div>' : "") + views[S.view]();
-    if (S.view === "sessions" && S.selected) loadTranscript();
+    if (S.view === "sessions" && S.selected) { loadTranscript(); loadAudio(); }
     if (S.scrollToSel) { S.scrollToSel = false; const r = document.querySelector(".row.sel"); if (r) r.scrollIntoView({ block: "nearest" }); }
     const q = $("#q");
     if (q && typing) { q.focus(); const v = q.value; q.value = ""; q.value = v; }
@@ -694,7 +711,7 @@
     S.refreshing = true; render();
     try {
       apply(await Cloud.load());
-      S.tx = {};
+      S.tx = {}; S.audio = {};
       lastSync = Date.now();
       toast("Up to date");
     } catch (e) {
@@ -988,6 +1005,7 @@
     S.dirty = true;
     try {
       apply(await S.source.deleteSession(rec));
+      S.source.deleteAudio(s);
       S.confirmDelete = null; S.selected = null; S.selectedSession = null;
       toast(`"${s.title}" deleted.`);
       location.hash = "#/sessions";
@@ -1058,7 +1076,7 @@
             <label class="search" style="min-width:180px">${icon(I.search)}<input id="txq" type="search" placeholder="Find in transcript" value="${esc(S.txQ)}"></label></div></div>
         <div id="tx" class="transcript" style="margin-top:10px"><div class="spin"></div></div>
       </div>
-      ${s.hasAudio ? '<div class="banner">Recording playback on the web is coming soon. For now, play this recording in DECISIO on your iPhone or iPad.</div>' : ""}
+      ${s.hasAudio ? '<div id="audio-box"></div>' : ""}
       <div class="danger">${S.confirmDelete === s.rec
         ? `<p><b>Delete this meeting?</b> ${acts.length || decs.length ? `Its ${[acts.length && `${acts.length} action${acts.length > 1 ? "s" : ""}`, decs.length && `${decs.length} decision${decs.length > 1 ? "s" : ""}`].filter(Boolean).join(" and ")} will be deleted too. ` : ""}This removes it from all your devices and can't be undone.</p>
            <div class="row-btns"><button class="btn danger-btn" data-delete-yes="${esc(s.rec)}">Delete meeting</button><button class="btn" data-delete-no>Cancel</button></div>`
@@ -1150,6 +1168,17 @@
     }
   }
 
+  S.audio = {};
+  async function loadAudio() {
+    const s = sess(S.selected), box = $("#audio-box");
+    if (!s || !box) return;
+    if (!(s.rec in S.audio)) S.audio[s.rec] = await S.source.audio(s);
+    const b = $("#audio-box"); if (!b || S.selected !== s.rec) return;
+    const url = S.audio[s.rec];
+    b.innerHTML = url
+      ? `<h3>Recording</h3><audio controls preload="metadata" src="${esc(url)}" style="width:100%"></audio><div class="hint">A smaller copy for the web. The full-quality recording stays on your iPhone and in iCloud Drive.</div>`
+      : '<div class="banner">To play this recording here, update DECISIO on your iPhone and open the app. It then puts a small copy of each recording in your iCloud for the web.</div>';
+  }
   async function loadTranscript() {
     const s = sess(S.selected); const box = $("#tx");
     if (!s || !box) return;
