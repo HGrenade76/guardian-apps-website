@@ -348,6 +348,21 @@
         return a && a.downloadURL ? a.downloadURL : null;
       } catch (e) { S.audioErr = (e && (e.ckErrorCode || e.serverErrorCode || e.message)) || "error"; return null; }
     },
+    // Ask the iPhone to process a meeting again: set it back to Pending AI. The app retries every Pending AI
+    // meeting when it opens (transcribing first if there's no transcript yet).
+    async requeue(s) {
+      const rec = this._recs[s.rec];
+      const attempt = (tag) => this.db.saveRecords([{ recordName: s.rec, recordType: "CD_SessionModel", recordChangeTag: tag, fields: { CD_statusRaw: { value: "Pending AI", type: "STRING" } } }], { zoneID: ZONE });
+      let res = await attempt(rec && rec.recordChangeTag);
+      if (res.hasErrors && /CONFLICT/.test(res.errors[0].ckErrorCode || res.errors[0].serverErrorCode || "")) {
+        const fresh = await this.db.fetchRecords([{ recordName: s.rec }], { zoneID: ZONE, desiredKeys: DESIRED });
+        const r = fresh.records && fresh.records[0];
+        if (r) { this._recs[r.recordName] = r; res = await attempt(r.recordChangeTag); }
+      }
+      if (res.hasErrors) throw res.errors[0];
+      const r = res.records[0];
+      this._recs[r.recordName] = Object.assign({}, this._recs[r.recordName] || {}, r, { fields: Object.assign({}, (this._recs[r.recordName] || {}).fields, r.fields) });
+    },
     async deleteAudio(s) {
       if (!s || !s.id) return;
       try { await this.db.deleteRecords([{ recordName: s.id.toUpperCase() }], { zoneID: { zoneName: "WebAudio" } }); } catch (e) { /* none uploaded */ }
@@ -462,6 +477,7 @@
       async deleteAction() {},
       async audio() { return null; },
       async deleteAudio() {},
+      async requeue() {},
       async quickCapture() {
         const found = S.sessions.find((x) => x.title === QC_TITLE);
         return found || { rec: "qc", id: "qc", title: QC_TITLE, date: new Date(), duration: 0, status: "Complete", conf: "Internal", participants: [], summary: [], openQuestions: [], beforeNext: [], themes: [], implication: "", hasAudio: false, archived: false };
@@ -709,6 +725,16 @@
   }
 
   const refreshBtn = (size) => S.demo ? "" : `<button class="btn ${size || ""} ${S.refreshing ? "busy" : ""}" data-refresh ${S.refreshing ? "disabled" : ""} title="Get the latest from iCloud">${icon(I.refresh)}${S.refreshing ? "Refreshing…" : "Refresh"}</button>`;
+  // Failed meetings, and ones stuck mid-processing for over an hour (the app was closed part-way).
+  // A meeting that is Transcribing or Summarizing right now is left alone so it isn't processed twice.
+  const canRequeue = (s) => !S.demo && (s.status === "Failed" || (["Transcribing", "Summarizing", "Processing"].includes(s.status) && Date.now() - s.date > 3600000 + (s.duration || 0) * 1000));
+  async function requeue(rec) {
+    const s = sess(rec); if (!s) return;
+    S.dirty = true;
+    try { await S.source.requeue(s); s.status = "Pending AI"; toast("Sent to your iPhone. Open DECISIO there to process it."); }
+    catch (e) { console.error(e); toast(authErr(e) ? "Your sign-in expired. Reload and sign in again." : "Couldn't save. Check your connection and try again."); }
+    finally { S.dirty = false; render(); }
+  }
   async function refresh() {
     if (S.refreshing || S.source !== Cloud) return;
     S.refreshing = true; render();
@@ -1060,7 +1086,7 @@
         <div class="m"><span>${esc(fmtDay(s.date))} · ${esc(fmtTime(s.date))}</span>${s.duration ? `<span>${esc(fmtDur(s.duration))}</span>` : ""}${s.conf ? `<span class="chip">${esc(s.conf)}</span>` : ""}</div>
         ${s.participants.length ? `<div class="m">${esc(s.participants.join(", "))}</div>` : ""}</div>
       ${S.report && S.report.rec === s.rec ? reportPanel(s) : ""}
-      ${s.status !== "Complete" ? `<div class="banner" style="align-items:center;justify-content:space-between"><span>This meeting is still processing on your iPhone or iPad. Refresh to check for the results.</span>${refreshBtn("sm")}</div>` : ""}
+      ${s.status !== "Complete" ? `<div class="banner" style="align-items:center;justify-content:space-between"><span>${s.status === "Failed" ? "Processing failed on your iPhone." : s.status === "Pending AI" ? "Waiting for your iPhone to finish the analysis." : "This meeting is still processing on your iPhone or iPad."} ${canRequeue(s) ? "Reprocess sends it back to your iPhone, which picks it up next time DECISIO opens." : "Refresh to check for the results."}</span><span class="row-btns">${canRequeue(s) ? `<button class="btn sm primary" data-requeue="${esc(s.rec)}">Reprocess</button>` : ""}${refreshBtn("sm")}</span></div>` : ""}
       ${bl("Summary", s.summary)}
       ${s.implication ? `<div><h3>Leadership implication</h3><div class="note">${esc(s.implication)}</div></div>` : ""}
       <div><div class="topbar"><h3 style="margin:0">Decisions</h3><div class="right"><button class="btn sm" data-new-decision="${esc(s.rec)}">Add decision</button></div></div>
@@ -1646,6 +1672,8 @@
     const of = t.closest("[data-owner-filter]");
     if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
     if (t.closest("[data-refresh]")) { refresh(); return; }
+    const rq = t.closest("[data-requeue]");
+    if (rq) { requeue(rq.dataset.requeue); return; }
     const na = t.closest("[data-new-action]");
     if (na) { S.creating = "action"; S.createFor = na.dataset.newAction || null; S.selectedAction = null; if (S.view !== "actions") location.hash = "#/actions/" + (S.filterA || "open"); else render(); const i = $("#n-text"); if (i) i.focus(); return; }
     const nd = t.closest("[data-new-decision]");
