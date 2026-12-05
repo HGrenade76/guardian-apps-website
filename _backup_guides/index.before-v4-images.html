@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guardian.Apps: iPhone apps built for real people</title>
+<meta name="description" content="Guardian.Apps makes private iPhone apps for real parts of your week: DECISIO.ai for meeting decisions and follow-through, plus TwoPlates, a strength coach for two, and MileGuard, a mileage log for work, both coming soon.">
+<meta name="theme-color" content="#0A111E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0A111E;--bg-top:#0E1A2C;--surface:#0F1B2D;--surface-2:#15243A;
+    --line:rgba(255,255,255,0.09);--line-soft:rgba(255,255,255,0.055);
+    --text:#EAF0F8;--muted:#8B98AD;--faint:#74829A;
+    --gold:#D4A84A;--gold-2:#E8C56E;--green:#34D399;--green-2:#5FE3B4;--ink:#0A111E; --paper:#F5F6F8; --paper-2:#FFFFFF; --ink-strong:#0F1F3A; --ink-muted:#41506B; --line-on-paper:#E2E5EC; --gold-text:#8A6516;
+    --radius:16px;--shadow:0 30px 80px -30px rgba(0,0,0,0.75);--maxw:1180px;
+    --sans:-apple-system,"SF Pro Display","SF Pro Text","Inter",system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --serif:"Cormorant Garamond",Georgia,serif;
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:400;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;z-index:-2;background:
+    radial-gradient(70% 55% at 80% -2%,rgba(212,168,74,0.10),transparent 55%),
+    radial-gradient(60% 50% at -5% 10%,rgba(52,211,153,0.07),transparent 55%),
+    linear-gradient(180deg,var(--bg-top) 0%,var(--bg) 38%,var(--bg) 100%)}
+  body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0.07;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E")}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 6%}
+  a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 6%;border-bottom:1px solid var(--line-soft);background:rgba(10,17,30,0.72);backdrop-filter:blur(18px) saturate(140%)}
+  .nav-logo{font-weight:700;font-size:1.15rem;letter-spacing:-0.01em}.nav-logo span{color:var(--green)}
+  .nav-links{display:flex;gap:2.2rem;list-style:none}
+  .nav-links a{color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{display:inline-flex;align-items:center;gap:.5rem;background:var(--gold);color:var(--ink);padding:.55rem 1.2rem;border-radius:10px;font-size:.82rem;font-weight:700;transition:transform .2s,box-shadow .2s}
+  .nav-cta:hover{transform:translateY(-1px);box-shadow:0 10px 26px -10px rgba(212,168,74,.55)}
+  .nav-cta svg{width:15px;height:15px}
+
+  .eyebrow{display:inline-flex;align-items:center;gap:.7rem;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem}
+  .eyebrow::before{content:'';width:26px;height:1px;background:var(--gold);opacity:.8}
+  h1,h2,h3{letter-spacing:-0.02em;line-height:1.05;font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;border-radius:11px;font-weight:700;font-size:.92rem;padding:.95rem 1.7rem;transition:transform .2s,box-shadow .2s,border-color .2s,color .2s;cursor:pointer;border:1px solid transparent}
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:var(--gold);color:var(--ink)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(212,168,74,.55)}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold-2)}
+
+  .cta-fine{display:inline-block;max-width:40rem;margin-top:.95rem;font-size:.8rem;line-height:1.5;color:var(--faint);font-weight:500;letter-spacing:.01em}
+  .cta-fine b{color:var(--muted);font-weight:600}
+
+  /* hero */
+  .hero{position:relative;padding:160px 0 60px}
+  .hero-copy{max-width:52rem}
+  .hero h1{font-size:clamp(2.5rem,4.6vw,4rem);font-weight:800}
+  .hero h1 .g{color:var(--gold-2)}
+  .hero-sub{color:var(--muted);font-size:1.1rem;max-width:34rem;margin:1.6rem 0 2.2rem}
+  .hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+  .hero-proof{display:flex;align-items:center;gap:1.1rem;flex-wrap:wrap;margin-top:2.3rem;font-size:.82rem;color:var(--faint);font-weight:500}
+  .hero-proof b{color:var(--muted);font-weight:600}.hero-proof .dot{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.7}
+  .stage{position:relative;margin:0 auto}
+  .stage img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05)}
+  .stage::before{content:'';position:absolute;inset:-7% -6% -10%;z-index:-1;background:radial-gradient(60% 60% at 50% 35%,rgba(212,168,74,.13),transparent 70%),radial-gradient(55% 55% at 22% 92%,rgba(52,211,153,.11),transparent 70%);filter:blur(10px)}
+  .hero-stage{margin-top:3.4rem}
+
+  /* Device frames */
+  .dev-glow{position:relative}
+  .dev-glow::before{content:'';position:absolute;inset:-12% -18%;z-index:-1;background:radial-gradient(50% 50% at 70% 28%,rgba(212,168,74,.16),transparent 70%),radial-gradient(55% 55% at 22% 88%,rgba(52,211,153,.14),transparent 70%);filter:blur(20px)}
+  .phone{position:relative;width:100%;background:linear-gradient(155deg,#11181f,#090d12);border-radius:42px;padding:9px;border:1px solid rgba(255,255,255,.10);box-shadow:0 40px 70px -34px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1.5px rgba(0,0,0,.55)}
+  .phone-screen{position:relative;border-radius:34px;overflow:hidden;aspect-ratio:1242/2688;background:#F5F6F8}
+  .phone-screen img{width:100%;height:100%;object-fit:cover;display:block}
+  .phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:35%;height:19px;background:#090d12;border-radius:0 0 13px 13px;z-index:3}
+  .phone-notch::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:32%;height:4px;border-radius:3px;background:rgba(255,255,255,.12)}
+  .tablet{position:relative;width:100%;background:linear-gradient(155deg,#11181f,#090d12);border-radius:24px;padding:13px;border:1px solid rgba(255,255,255,.10);box-shadow:0 44px 80px -38px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1.5px rgba(0,0,0,.5)}
+  .tablet-screen{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:2360/1640;background:#0A111E}
+  .tablet-screen img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3.4rem;align-items:center}
+  .hero-phone{width:300px;max-width:78vw;justify-self:center}
+  .hero .hero-copy{max-width:37rem}
+  .media-tablet{width:100%;max-width:900px;margin:2.8rem auto 0}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr;gap:2.4rem}
+    .hero-phone{width:244px}
+    .hero .hero-copy{max-width:none}
+  }
+  .fade{opacity:0;transform:translateY(20px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.32s}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* philosophy */
+  .sec{padding:6rem 0}
+  .philosophy{border-top:1px solid var(--line-soft)}
+  .phil-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:4.5rem;align-items:start}
+  .sec-head h2{font-size:clamp(1.9rem,3.3vw,2.7rem)}
+  .sec-head h2 .g{color:var(--gold-2)}
+  .sec-head p{color:var(--muted);margin-top:1rem;font-size:1.02rem;max-width:34rem}
+  .pillars{display:flex;flex-direction:column;gap:.4rem}
+  .pillar{display:flex;gap:1.1rem;padding:1.4rem 0;border-bottom:1px solid var(--line-soft)}
+  .pillar:first-child{border-top:1px solid var(--line-soft)}
+  .pillar-ic{flex-shrink:0;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(212,168,74,.16),rgba(212,168,74,.05));border:1px solid rgba(212,168,74,.25)}
+  .pillar-ic svg{width:20px;height:20px;color:var(--gold-2)}
+  .pillar.green .pillar-ic{background:linear-gradient(145deg,rgba(52,211,153,.16),rgba(52,211,153,.05));border-color:rgba(52,211,153,.28)}
+  .pillar.green .pillar-ic svg{color:var(--green-2)}
+  .pillar h4{font-size:1rem;font-weight:600;margin-bottom:.25rem}
+  .pillar p{font-size:.9rem;color:var(--muted);line-height:1.6}
+
+  /* showcase */
+  .showcase{border-top:1px solid var(--line-soft);position:relative}
+  .show-copy{max-width:44rem;margin-bottom:2.8rem}
+  .show-media{position:relative;margin:0 auto}
+  .show-media img{width:100%;display:block;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.05)}
+  .show-media::before{content:'';position:absolute;inset:-7% -6% -10%;z-index:-1;background:radial-gradient(60% 60% at 50% 40%,rgba(52,211,153,.12),transparent 70%),radial-gradient(50% 50% at 82% 18%,rgba(212,168,74,.1),transparent 70%);filter:blur(9px)}
+  .badge{display:inline-block;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(212,168,74,.4);border-radius:5px;padding:.25rem .65rem;margin-bottom:1.1rem}
+  .show-copy h2{font-size:clamp(2rem,3.6vw,2.9rem);font-weight:800;margin-bottom:1rem}
+  .show-copy > p{color:var(--muted);font-size:1.03rem;max-width:38rem;margin-bottom:1.6rem}
+  .flist{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-bottom:2rem}
+  .flist li{display:flex;align-items:flex-start;gap:.7rem;font-size:.94rem;color:var(--text)}
+  .flist svg{width:16px;height:16px;color:var(--green-2);flex-shrink:0;margin-top:.25rem}
+
+  /* who */
+  .who{border-top:1px solid var(--line-soft)}
+  .who-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:4.5rem;align-items:center}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden}
+  .role{background:var(--surface);padding:1.3rem 1.3rem;display:flex;align-items:center;gap:.8rem;font-size:.9rem;color:var(--muted);transition:background .2s,color .2s}
+  .role:hover{background:var(--surface-2);color:var(--text)}
+  .role svg{width:17px;height:17px;color:var(--gold-2);flex-shrink:0}
+
+  /* cta banner */
+  .ctab{border-top:1px solid var(--line-soft);text-align:center;position:relative}
+  .ctab::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:560px;height:280px;background:radial-gradient(ellipse,rgba(52,211,153,.1),transparent 70%);pointer-events:none}
+  .ctab h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800;position:relative}
+  .ctab h2 .g{color:var(--gold-2)}
+  .ctab p{color:var(--muted);margin:1rem auto 2.2rem;max-width:32rem;position:relative}
+  .ctab .hero-actions{justify-content:center;position:relative}
+
+  /* newsletter */
+  .news{border-top:1px solid var(--line-soft);text-align:center;padding:5rem 0}
+  .news-inner{max-width:560px;margin:0 auto}
+  .news h2{font-size:clamp(1.6rem,2.6vw,2.1rem);font-weight:700}.news h2 .g{color:var(--gold-2)}
+  .news-inner>p{color:var(--muted);font-size:.95rem;margin:.9rem auto 1.8rem;max-width:30rem}
+  .news-form{display:flex;gap:.7rem;max-width:430px;margin:0 auto;flex-wrap:wrap}
+  .news-form input{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--line);color:var(--text);padding:.85rem 1rem;border-radius:10px;font-family:var(--sans);font-size:.9rem;outline:none;transition:border-color .2s}
+  .news-form input:focus{border-color:var(--green)}
+  .news-form button{background:var(--gold);color:var(--ink);border:none;padding:.85rem 1.5rem;border-radius:10px;font-weight:700;font-size:.85rem;cursor:pointer;transition:transform .2s}
+  .news-form button:hover{transform:translateY(-1px)}
+  .news-note{font-size:.76rem;color:var(--faint);margin-top:1rem}.news-note a{color:var(--gold-2)}
+  .news-powered{font-size:.72rem;margin-top:.5rem}.news-powered a{color:var(--faint)}
+  .news-success{display:none;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3);color:var(--green-2);padding:.9rem 1.3rem;border-radius:10px;font-size:.9rem;max-width:430px;margin:0 auto}
+
+  footer{border-top:1px solid var(--line-soft);padding:2.6rem 0;margin-top:1rem}
+  .foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  .foot-brand{font-weight:700;font-size:1.05rem}.foot-brand span{color:var(--green)}
+  .foot-links{display:flex;gap:1.8rem;list-style:none;flex-wrap:wrap}
+  .foot-links a{font-size:.78rem;color:var(--muted);transition:color .2s}.foot-links a:hover{color:var(--gold-2)}
+  .foot-social{display:flex;gap:1.1rem}
+  .foot-social a{font-size:.76rem;color:var(--faint);transition:color .2s}.foot-social a:hover{color:var(--green-2)}
+  .foot-copy{font-size:.74rem;color:var(--faint)}
+
+  :focus-visible{outline:2px solid var(--green);outline-offset:3px;border-radius:4px}
+
+  @media (max-width:900px){
+    .nav-links{display:none}
+    .phil-grid,.who-grid{grid-template-columns:1fr;gap:2.6rem}
+    .hero{padding:120px 0 50px}
+    .roles{grid-template-columns:1fr}
+    .foot{flex-direction:column;align-items:flex-start}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fade{animation:none;opacity:1;transform:none}*{transition:none!important}}
+
+  /* Light band — mirrors the Executive Briefing body: navy masthead, gold rule, light body */
+  section.on-paper{--text:var(--ink-strong);--muted:var(--ink-muted);--faint:var(--ink-muted);--line:var(--line-on-paper);--line-soft:var(--line-on-paper);--surface:var(--paper-2);--surface-2:var(--paper);--gold-2:var(--gold-text);
+    background:var(--paper);color:var(--ink-strong);border-top:5px solid var(--gold)}
+  .on-paper .eyebrow{color:var(--gold-text)}
+  .on-paper .eyebrow::before{background:var(--gold)}
+  .on-paper .flist svg{color:#0F7A57}
+  .on-paper .phone,.on-paper .tablet{box-shadow:0 34px 60px -30px rgba(15,31,58,.45),inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1.5px rgba(0,0,0,.5)}
+  .on-paper .dev-glow::before{opacity:.45}
+
+  section.on-paper{--green-2:#0F7A57}
+  section.on-paper + section.on-paper{border-top:1px solid var(--line-on-paper)}
+
+  .hero-duo{position:relative;width:360px;max-width:84vw;justify-self:center;padding-left:14%}
+  .duo-back{position:absolute;top:7%;left:0;width:64%;transform:rotate(-7deg);z-index:1}
+  .duo-front{position:relative;width:78%;margin-left:auto;z-index:2}
+  .duo-tag{position:absolute;bottom:-2.1rem;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .duo-back .duo-tag{left:10%}.duo-front .duo-tag{right:10%}
+  .phone-screen.dark{background:#0A111E}
+  @media (max-width:860px){.hero-duo{width:290px;margin-bottom:2rem}}
+  .soon{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,168,74,.5);border-radius:6px;padding:.08rem .34rem;margin-left:.4rem;vertical-align:1px;line-height:1.4}
+  /* hero (two apps) */
+  .hero .hero-copy.wide{max-width:52rem}
+  .hero h1 .serif{font-family:var(--serif);font-style:italic;font-weight:600;letter-spacing:0;color:var(--gold-2);font-size:1.1em}
+  .hero-sub.wide{max-width:40rem}
+  .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem;margin-top:3rem}
+  .app{border-radius:24px;padding:2rem;display:flex;flex-direction:column;gap:1rem;position:relative;overflow:hidden;min-height:460px}
+  .app.dec{background:linear-gradient(160deg,#13233a,#0c1626);border:1px solid var(--line)}
+  .app.tp{background:linear-gradient(160deg,#1b1b1f,#0b0b0d);border:1px solid rgba(212,168,74,.35)}
+  .app .top{display:flex;align-items:center;gap:1rem}
+  .app .top img{width:64px;height:64px;border-radius:16px}
+  .app h3{font-size:1.7rem}.app .k{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+  .state{align-self:flex-start;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:.35rem .7rem}
+  .state.live{background:rgba(52,211,153,.12);color:var(--green);border:1px solid rgba(52,211,153,.35)}
+  .state.soon-tag{background:rgba(212,168,74,.12);color:var(--gold-2);border:1px solid rgba(212,168,74,.45)}
+  .app p{color:#B7C2D4}
+  .app ul{list-style:none;color:#C9D3E2;font-size:.92rem}.app li{padding:.3rem 0}.app li::before{content:"✓  ";color:var(--green)}
+  .app.tp li::before{color:var(--gold)}
+  .app .acts{margin-top:auto;display:flex;gap:.7rem;flex-wrap:wrap}
+  .app .btn{padding:.8rem 1.1rem;font-size:.88rem}
+  @media (max-width:860px){.apps{grid-template-columns:1fr}.app{min-height:0;padding:1.6rem}}
+  .app.mg{background:linear-gradient(160deg,#0f2620,#08120f);border:1px solid rgba(61,220,151,.35)}
+  .app.mg li::before{color:#3DDC97}
+  .state.mg-tag{background:rgba(61,220,151,.12);color:#5FE3B4;border:1px solid rgba(61,220,151,.45)}
+  .btn.mg-btn{background:#3DDC97;color:#06231A;border-color:#3DDC97}
+  .mg-band{padding:40px 0 110px}
+  .mg-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:3rem;align-items:center}
+  .mg-band .eyebrow{color:#5FE3B4}
+  .mg-band h2{font-size:clamp(2rem,3.8vw,2.9rem);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin-top:.8rem}
+  .mg-band .g2{color:#5FE3B4}
+  .mg-band p{color:var(--muted);margin-top:1.1rem;max-width:30rem}
+  .mg-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.4rem}
+  .mg-chips span{font-size:.8rem;color:#C9D3E2;border:1px solid var(--line);border-radius:999px;padding:.35rem .8rem}
+  .mg-band .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.8rem}
+  .mg-stage{position:relative;height:560px}
+  .mg-ph{position:absolute;width:232px;border-radius:38px;padding:8px;background:linear-gradient(160deg,#3a3d44,#0b0c0f);box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.12)}
+  .mg-ph img{width:100%;border-radius:30px;display:block}
+  .mg-ph.l{left:0;top:70px;transform:rotate(-7deg)}
+  .mg-ph.c{left:50%;margin-left:-128px;top:0;width:256px;z-index:2}
+  .mg-ph.r{right:0;top:80px;transform:rotate(7deg)}
+  @media (max-width:900px){.mg-grid{grid-template-columns:1fr}.mg-stage{height:420px}.mg-ph{width:160px;border-radius:28px;padding:6px}.mg-ph img{border-radius:22px}.mg-ph.c{width:176px;margin-left:-88px}}
+
+  /* promise */
+  .promise .sec-head{max-width:46rem}
+  .promise-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem}
+  .pr-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#FFFFFF;border:1px solid var(--line-on-paper);color:var(--gold-text)}
+  .pr-ic svg{width:22px;height:22px}
+  .pr h3{font-size:1.05rem;font-weight:700;margin:1rem 0 .4rem;letter-spacing:-.01em}
+  .pr p{font-size:.92rem;color:var(--ink-muted);line-height:1.6}
+  @media (max-width:960px){.promise-grid{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.promise-grid{grid-template-columns:1fr}}
+
+</style>
+  <!-- Canonical & indexing -->
+  <link rel="canonical" href="https://gap-apps.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="Guardian.Apps">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gap-apps.com/">
+  <meta property="og:title" content="Guardian.Apps: iPhone apps built for real people">
+  <meta property="og:description" content="Guardian.Apps makes private iPhone apps for real parts of your week: DECISIO.ai for meeting decisions and follow-through, plus TwoPlates, a strength coach for two, and MileGuard, a mileage log for work, both coming soon.">
+  <meta property="og:image" content="https://gap-apps.com/assets/gap-og-2026.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Guardian.Apps — Apps built for real people. Private by default.">
+  <meta property="og:locale" content="en_US">
+
+  <!-- X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Guardian.Apps: iPhone apps built for real people">
+  <meta name="twitter:description" content="Guardian.Apps makes private iPhone apps for real parts of your week: DECISIO.ai for meeting decisions and follow-through, plus TwoPlates, a strength coach for two, and MileGuard, a mileage log for work, both coming soon.">
+  <meta name="twitter:image" content="https://gap-apps.com/assets/gap-og-2026.png">
+  <meta name="twitter:image:alt" content="Guardian.Apps — Apps built for real people. Private by default.">
+
+  <!-- Icons & app identity -->
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="application-name" content="Guardian.Apps">
+  <meta name="apple-mobile-web-app-title" content="DECISIO.ai">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://gap-apps.com/#organization",
+        "name": "Guardian Apps LLC",
+        "alternateName": "Guardian.Apps",
+        "url": "https://gap-apps.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://gap-apps.com/android-chrome-512x512.png",
+          "width": 512,
+          "height": 512
+        },
+        "image": "https://gap-apps.com/assets/gap-og-2026.png",
+        "email": "support@guardian-apps.com",
+        "foundingDate": "2025",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Houston",
+          "addressRegion": "TX",
+          "addressCountry": "US"
+        },
+        "description": "Guardian Apps LLC builds private, on-device AI applications for professionals. Maker of DECISIO.ai.",
+        "sameAs": [
+          "https://apps.apple.com/us/app/decisio-ai/id6759219287",
+          "https://bsky.app/profile/guardianapps.bsky.social",
+          "https://mastodon.social/@guardianAppsLLC"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://gap-apps.com/#website",
+        "url": "https://gap-apps.com/",
+        "name": "Guardian.Apps",
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://gap-apps.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://gap-apps.com/#webpage",
+        "url": "https://gap-apps.com/",
+        "name": "Guardian.Apps — DECISIO.ai · Meeting Decisions &amp; Follow-Through",
+        "description": "Guardian.Apps builds DECISIO.ai — a private iOS instrument that turns the decisions in your meetings into clear ownership and follow-through. Privacy-first. No bots.",
+        "isPartOf": {
+          "@id": "https://gap-apps.com/#website"
+        },
+        "about": {
+          "@id": "https://gap-apps.com/#organization"
+        },
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": "https://gap-apps.com/decisio.html#app",
+        "name": "DECISIO.ai",
+        "alternateName": "DECISIO",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Meeting intelligence, decision tracking, action item management",
+        "operatingSystem": "iOS 17.0 or later",
+        "softwareVersion": "4.7",
+        "url": "https://gap-apps.com/decisio.html",
+        "installUrl": "https://apps.apple.com/us/app/decisio-ai/id6759219287",
+        "downloadUrl": "https://apps.apple.com/us/app/decisio-ai/id6759219287",
+        "screenshot": [
+          "https://gap-apps.com/assets/decisio-today.png",
+          "https://gap-apps.com/assets/decisio-decision-log.png",
+          "https://gap-apps.com/assets/decisio-action-register.png",
+          "https://gap-apps.com/assets/decisio-weekly-brief.png"
+        ],
+        "image": "https://gap-apps.com/assets/decisio-og.png",
+        "description": "DECISIO.ai records and transcribes meetings on-device, extracts the decisions and action items, and tracks follow-through. Audio never leaves the device. iPhone and iPad.",
+        "featureList": [
+          "On-device recording and transcription",
+          "Automatic decision capture",
+          "Action register with ownership and follow-through scorecard",
+          "Meeting prep briefs",
+          "Weekly executive brief",
+          "Ask questions across months of meeting history",
+          "Private iCloud sync across iPhone and iPad",
+          "Siri App Intents and Home Screen widgets"
+        ],
+        "publisher": {
+          "@id": "https://gap-apps.com/#organization"
+        },
+        "author": {
+          "@id": "https://gap-apps.com/#organization"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "DECISIO.ai",
+            "price": "0",
+            "priceCurrency": "USD",
+            "category": "free",
+            "url": "https://apps.apple.com/us/app/decisio-ai/id6759219287"
+          },
+          {
+            "@type": "Offer",
+            "name": "DECISIO Pro — 30-day free trial",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://apps.apple.com/us/app/decisio-ai/id6759219287",
+            "description": "The first 30 days of DECISIO Pro are free. Then $7.99/month or $79.99/year. Cancel anytime."
+          },
+          {
+            "@type": "Offer",
+            "name": "DECISIO Pro (Monthly)",
+            "price": "7.99",
+            "priceCurrency": "USD",
+            "url": "https://apps.apple.com/us/app/decisio-ai/id6759219287"
+          },
+          {
+            "@type": "Offer",
+            "name": "DECISIO Pro (Annual)",
+            "price": "79.99",
+            "priceCurrency": "USD",
+            "url": "https://apps.apple.com/us/app/decisio-ai/id6759219287"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+<link rel="stylesheet" href="assets/site-chrome.css?v=20261126">
+<script src="assets/site-chrome.js?v=20261126" defer></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.05 12.04c-.03-2.42 1.98-3.58 2.07-3.64-1.13-1.65-2.89-1.88-3.51-1.9-1.49-.15-2.91.88-3.67.88-.76 0-1.93-.86-3.17-.84-1.63.02-3.14.95-3.98 2.41-1.7 2.95-.43 7.3 1.21 9.69.8 1.17 1.76 2.48 3.01 2.43 1.21-.05 1.67-.78 3.13-.78 1.46 0 1.87.78 3.15.76 1.3-.02 2.12-1.19 2.91-2.36.92-1.35 1.3-2.66 1.32-2.73-.03-.01-2.53-.97-2.56-3.85zM14.62 5.39c.67-.81 1.12-1.94.99-3.06-.96.04-2.13.64-2.82 1.45-.62.72-1.16 1.87-1.02 2.97 1.07.08 2.17-.55 2.85-1.36z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16l5-5 3 3 7-7"/><path d="M15 7h4v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.2l2.6 2.6L16.5 9"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 19.5c.7-3 3.3-4.6 6.5-4.6s5.8 1.6 6.5 4.6"/></symbol>
+  <symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8h4M8 12h8M8 16h6"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 4h11l-2 3.5L17 11H6"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-2.2 5a2.6 2.6 0 0 0 4.4 0L9 7M19 7l-2.2 5a2.6 2.6 0 0 0 4.4 0L23 7"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1 1-1.5 4-1.5 4s3-.5 4-1.5M14.5 4.5C18 4 20 6 19.5 9.5c-.4 2.7-3 6-7 9l-3-3c3-4 6.3-6.6 9-7z"/><circle cx="14.5" cy="9.5" r="1.6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<nav class="gn" aria-label="Main">
+  <a href="index.html" class="gn-logo"><img src="assets/brand/guardian-mark.svg" alt="" width="26" height="26">Guardian Apps</a>
+  <button class="gn-burger" type="button" aria-expanded="false" aria-controls="gn-menu" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="gn-menu" id="gn-menu">
+    <ul class="gn-links">
+      <li class="gn-dd">
+        <button class="gn-dd-btn" type="button" aria-expanded="false" aria-controls="gn-apps">Apps<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="gn-panel" id="gn-apps">
+          <a href="decisio.html" class="gn-app"><img src="assets/brand/decisio-mark-128.webp" alt="" width="40" height="40"><span><b>DECISIO.ai</b><small>Meeting decisions and follow-through</small></span></a>
+          <a href="twoplates.html" class="gn-app"><img src="assets/twoplates/tp-icon-128.webp" alt="" width="40" height="40"><span><b>TwoPlates<span class="soon">Soon</span></b><small>Strength training for two</small></span></a>
+          <a href="mileguard.html" class="gn-app"><img src="assets/mileguard/mg-icon-128.webp" alt="" width="40" height="40"><span><b>MileGuard<span class="soon">Soon</span></b><small>Mileage log for work</small></span></a>
+          <a href="index.html#apps" class="gn-all">All apps →</a>
+        </div>
+      </li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="#apps" class="gn-cta">Our apps</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-copy wide">
+      <div class="eyebrow fade d1">Guardian.Apps · iPhone &amp; iPad</div>
+      <h1 class="fade d1">Apps built for real people.<br><span class="serif">Private by default.</span></h1>
+      <p class="hero-sub wide fade d2">We make a few iPhone apps, each one designed around a real part of your week, and we build them well. <b style="color:var(--text)">DECISIO.ai</b> for the decisions you make at work. <b style="color:var(--text)">TwoPlates</b> for the training you do together, and <b style="color:var(--text)">MileGuard</b> for the miles you drive for work, both coming soon. Your data stays yours.</p>
+    </div>
+    <div class="apps fade d3" id="apps">
+      <div class="app dec"><span class="state live">On the App Store</span>
+        <div class="top"><img src="assets/brand/decisio-mark-256.webp" alt="" width="64" height="64"><div><div class="k">Decision &amp; follow-through</div><h3>DECISIO.ai</h3></div></div>
+        <p>Turns every meeting into structured decisions, tracked actions and executive-ready briefs. Audio stays on your device.</p>
+        <ul><li>One-tap capture, no meeting bots</li><li>Action Register with owners and dates</li><li>Monday Mandate: what's overdue, before anyone asks</li></ul>
+        <div class="acts"><a class="btn btn-primary" href="https://apps.apple.com/us/app/decisio-ai/id6759219287" target="_blank" rel="noopener">Try free for 30 days</a><a class="btn btn-ghost" href="decisio.html">Explore the app</a></div>
+      </div>
+      <div class="app tp"><span class="state soon-tag">Coming soon</span>
+        <div class="top"><img src="assets/twoplates/tp-icon-512.webp" alt="" width="64" height="64"><div><div class="k">Strength training for two</div><h3>TwoPlates</h3></div></div>
+        <p>A strength coach and meal planner for you and the person you train with. One plan each, trained side by side. Safe for teens by design.</p>
+        <ul><li>A real program for each of you</li><li>Train together, live: whose turn, what to load</li><li>One meal plan, a portion for each, groceries done</li><li>Teen rules built in: no calories, no weigh-ins</li></ul>
+        <div class="acts"><a class="btn btn-primary" href="twoplates.html#waitlist">Join the waitlist</a><a class="btn btn-ghost" href="twoplates.html">Learn more</a></div>
+      </div>
+      <div class="app mg"><span class="state mg-tag">Launching Dec 21 · iPhone, CarPlay &amp; web</span>
+        <div class="top"><img src="assets/mileguard/mg-icon-512.webp" alt="" width="64" height="64"><div><div class="k">Mileage log for work</div><h3>MileGuard</h3></div></div>
+        <p>Records every work drive on its own, starts with CarPlay, and keeps tolls, parking, meals and receipts with the drive. Tax summary ready at year end.</p>
+        <ul><li>Starts and stops with your car</li><li>Toll roads spotted, statements matched</li><li>Year-end tax summary for your preparer</li></ul>
+        <div class="acts"><a class="btn btn-primary mg-btn" href="mileguard.html#waitlist">Join the waitlist</a><a class="btn btn-ghost" href="mileguard.html">Learn more</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="mg-band" id="mileguard">
+  <div class="wrap mg-grid">
+    <div>
+      <div class="eyebrow">New · Launching December 21</div>
+      <h2>Every work mile logged.<br><span class="g2">Tax time already done.</span></h2>
+      <p>MileGuard starts when you pull away in your car and stops when you park. Swipe each drive business or personal. Tolls, parking, fuel, meals and receipts stay with the drive, and the year-end summary is ready for your tax preparer.</p>
+      <div class="mg-chips"><span>Records on its own</span><span>Works with CarPlay</span><span>Toll roads spotted</span><span>Year-end tax summary</span><span>Driving score</span></div>
+      <div class="acts"><a class="btn btn-primary mg-btn" href="mileguard.html">See MileGuard</a><a class="btn btn-ghost" href="mileguard.html#waitlist">Join the waitlist</a></div>
+    </div>
+    <div class="mg-stage" aria-label="MileGuard screens">
+      <div class="mg-ph l"><img src="assets/mileguard/mg-screen-driving.webp?v=3" alt="MileGuard My Driving score" loading="lazy"></div>
+      <div class="mg-ph c"><img src="assets/mileguard/mg-screen-home-light.webp?v=3" alt="MileGuard home: this month's miles and business value" loading="lazy"></div>
+      <div class="mg-ph r"><img src="assets/mileguard/mg-screen-reports.webp?v=3" alt="MileGuard year-end tax summary" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec promise on-paper" id="promise">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Our promise</div>
+      <h2>Your data is <span class="g">yours.</span><br>In every app we make.</h2>
+    </div>
+    <div class="promise-grid">
+      <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+        <h3>It stays with you</h3><p>Audio, workouts and body data stay on your device or in your own iCloud.</p></div>
+      <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div>
+        <h3>AI gets the text, not you</h3><p>When an app uses AI, only the text it needs is sent for analysis. Never your recordings.</p></div>
+      <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/></svg></div>
+        <h3>Never sold</h3><p>We don't sell, rent or trade your data. Not to advertisers, not to anyone.</p></div>
+      <div class="pr"><div class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <h3>Built the Apple way</h3><p>Native iPhone and iPad apps that work with iCloud, Siri and Apple Health.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec philosophy" id="philosophy">
+  <div class="wrap phil-grid">
+    <div class="sec-head">
+      <div class="eyebrow">Our philosophy</div>
+      <h2>Built for <span class="g">clarity,</span><br>not complexity.</h2>
+      <p>A family-built technology company focused on practical innovation over hype. Every feature is designed around a real workflow — not demo-room theatrics.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar green"><div class="pillar-ic"><svg><use href="#i-target"/></svg></div><div><h4>Small on purpose</h4><p>A few apps, each built for one part of your week. We'd rather do fewer things and do them well.</p></div></div>
+      <div class="pillar"><div class="pillar-ic"><svg><use href="#i-bolt"/></svg></div><div><h4>Built around real routines</h4><p>Every feature starts with something people actually do, at work or in the gym. Not a feature list someone dreamed up.</p></div></div>
+      <div class="pillar"><div class="pillar-ic"><svg><use href="#i-check"/></svg></div><div><h4>Zero training required</h4><p>Clean, intuitive experiences that fit naturally into your day. If it needs a manual, we didn't do our job.</p></div></div>
+      <div class="pillar"><div class="pillar-ic"><svg><use href="#i-trend"/></svg></div><div><h4>Driven by real users</h4><p>We improve our apps based on how people actually use them — not engagement metrics or investor demos.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="newsletter">
+  <div class="wrap news-inner">
+    <div class="eyebrow" style="justify-content:center">Stay in the loop</div>
+    <h2>New apps and updates, <span class="g">first.</span></h2>
+    <p>News on our apps, what we're building next, and the occasional note on building privacy-first tools. No spam, unsubscribe anytime.</p>
+    <iframe name="bd-iframe" title="newsletter" style="display:none"></iframe>
+    <form id="newsletterForm" class="news-form" action="https://buttondown.com/api/emails/embed-subscribe/MyGuardianApps" method="post" target="bd-iframe">
+      <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" required>
+      <input type="hidden" name="embed" value="1">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="news-success" id="newsletterSuccess">✓ &nbsp;Thanks! Check your inbox to confirm your subscription.</div>
+    <p class="news-note">Double opt-in — we'll only email you the newsletter. See our <a href="privacy.html">Privacy Policy</a>.</p>
+    <p class="news-powered"><a href="https://buttondown.com/refer/MyGuardianApps" target="_blank" rel="noopener">Powered by Buttondown</a></p>
+  </div>
+</section>
+
+<footer class="gf">
+  <div class="gf-in">
+    <div class="gf-top">
+      <div class="gf-brand">
+        <a href="index.html" class="gf-logo"><img src="assets/brand/guardian-mark.svg" alt="" width="24" height="24">Guardian Apps</a>
+        <p>Apps built for real people. Private by default.</p>
+        <div class="gf-social">
+          <a href="https://bsky.app/profile/guardianapps.bsky.social" target="_blank" rel="me noopener">Bluesky ↗</a>
+          <a href="https://mastodon.social/@guardianAppsLLC" target="_blank" rel="me noopener">Mastodon ↗</a>
+        </div>
+      </div>
+      <div class="gf-col"><div class="gf-h">Apps</div><ul>
+        <li><a href="decisio.html">DECISIO.ai</a></li>
+        <li><a href="products.html">DECISIO.ai features</a></li>
+        <li><a href="twoplates.html">TwoPlates<span class="soon">Soon</span></a></li>
+        <li><a href="mileguard.html">MileGuard<span class="soon">Soon</span></a></li>
+      </ul></div>
+      <div class="gf-col"><div class="gf-h">Company</div><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#philosophy">Philosophy</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul></div>
+      <div class="gf-col"><div class="gf-h">Legal</div><ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+      </ul></div>
+    </div>
+    <div class="gf-bottom">© 2025–2026 Guardian Apps LLC</div>
+  </div>
+</footer>
+
+<script>
+  (function(){var form=document.getElementById('newsletterForm');if(!form)return;
+   form.addEventListener('submit',function(){var i=form.querySelector('input[name="email"]');if(!i.value)return;
+   setTimeout(function(){form.style.display='none';document.getElementById('newsletterSuccess').style.display='block';},400);});})();
+</script>
+</body>
+</html>
