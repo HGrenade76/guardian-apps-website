@@ -391,6 +391,19 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 Archive the next build from the latest commit (Review scheme, both containers), with a new build number (20261203.1 or later; 20261201.1 is already in TestFlight). A Debug build showing 20261201.1 is on my iPhone: say whether you installed it (you must not), and don't install anything on it. Before archiving: full Core and app unit suites, and the full UI suite once on a freshly erased simulator; fix real failures and report counts. Schema check must say OK to upload (read live). Release check: no review tools, no Replay onboarding, no debug seed data, no TP_ launch settings; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
 
+## ☐ H3 · Invite link "share not found", and no Earlier profile row (before 11b)
+```
+One item, two blockers on 20261204.1 from TestFlight. Correction first: the person who was on my household share is Landi (my wife, l••@me.com), not Lenaigh. Lenaigh is a profile in my household. Read H2's notes with that in mind.
+1. Invite link: I sent Landi a new invite on 20261204.1. On her phone (20261204.1, Production, her own household with 2 people) every tap of the link fails: "Join error 11 unknownItem … share not found … fetching short token metadata for https://www.icloud.com/share/0feXlaN2…" (Dec 4 at 19:37, three times; the log says "link opened (with a share, with a session)"). My phone's last share log says "Household share: someone (owner); nobody else on it", and on Dec 2 at 21:53 it logged another "household share ready, 1 people on it".
+   • Find which share URL the link carried and where it came from (a saved invite link from an older share, the Start together session link, or the current share). The link must always carry the current share's URL, read fresh from iCloud; a saved URL is never reused without checking it still exists.
+   • Make sure Landi is added to the current share as a participant before the link is sent, and that the Start together link and the household invite use the same current share.
+   • Copy check on both phones: the share's short URL token and when it was made, so we can match the link to the share.
+   • Landi's side: "share not found" shows a plain message ("This invite has expired. Ask Hein to send a new one.") instead of the raw error, and is logged once, not three times.
+2. Landi's phone has "Waiting to send (household): 1 · Streak streak-838D57B… · save · 0 attempts · queued Dec 4 at 19:38". Say why it has 0 attempts and make sure it sends.
+3. No "Earlier profile" row: Copy check says "Earlier profile merge: not run yet (Me › Settings › iCloud sync, after a confirm)", but Me › Settings › iCloud sync shows only Try again now, Copy details and Copy check. Find what hides the row on a TestFlight build (Debug-only, a condition, or a different screen), fix it, and tell me the exact taps. It must show while an earlier household exists and the merge hasn't run.
+Tests for each. Then archive the next build (new number, Review scheme, both containers), full suites, schema check (live) and release check; STOP in Organizer with the build number. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone.
+```
+
 ## ☐ 11b · Remove Household 2 and the earlier Lenaigh (approved 5 Dec)
 ```
 One item: the last step of the earlier-profile merge. The 5 Dec Copy check (20261204.1, Production, backlog 0) says the earlier Lenaigh is "no (same first name, different full name (Lenaigh now, role adult))", so she is in the current household under her full name. Approved: run this only after "Earlier profile merge: done" shows in Copy check.
@@ -403,7 +416,7 @@ Unit tests on a copy of the store. One item only. Work in this chat, no helper a
 ```
 
 ## Waiting on something
-- After build 13: Hein opens Invite for Lenaigh, sends the new link, she joins on her phone (latest build); Copy check shows "Household share: Hein (owner), Lenaigh (joined)".
+- After H3's build: Hein invites Landi (his wife; she was the joined participant, not Lenaigh), she joins; Copy check shows "Household share: Hein (owner), Landi (joined)".
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
