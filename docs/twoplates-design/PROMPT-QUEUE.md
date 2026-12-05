@@ -391,8 +391,18 @@ One item only. Work in this chat, no helper agents. Run only this area's tests, 
 Archive the next build from the latest commit (Review scheme, both containers), with a new build number (20261203.1 or later; 20261201.1 is already in TestFlight). A Debug build showing 20261201.1 is on my iPhone: say whether you installed it (you must not), and don't install anything on it. Before archiving: full Core and app unit suites, and the full UI suite once on a freshly erased simulator; fix real failures and report counts. Schema check must say OK to upload (read live). Release check: no review tools, no Replay onboarding, no debug seed data, no TP_ launch settings; the teen pending-goals switch is off. Open the archive in Organizer and STOP with the build number. Don't install on my iPhone.
 ```
 
+## ☐ 11b · Remove Household 2 and the earlier Lenaigh (approved 5 Dec)
+```
+One item: the last step of the earlier-profile merge. The 5 Dec Copy check (20261204.1, Production, backlog 0) says the earlier Lenaigh is "no (same first name, different full name (Lenaigh now, role adult))", so she is in the current household under her full name. Approved: run this only after "Earlier profile merge: done" shows in Copy check.
+1. Behind a confirm in Me › Settings › iCloud sync › Earlier profile, after a fresh backup copy and only with nothing waiting to upload: remove Household 2 with the earlier Hein and earlier Lenaigh profiles, their 7 old planned weeks, 3 meal plans, 68 shopping items, the buddy pair and its gyms.
+2. Check first that Household 2 still has 0 sessions and 0 sets, and that the earlier Hein has nothing left but the records the merge skipped; list those skipped records in the confirm text. If anything else is there, change nothing and report.
+3. Never touch the current household, logged sessions or sets, the 76 nameless BuddyFeed rows, or any share or zone.
+4. Copy check: before and after counts (households, people, sessions, sets, planned weeks, meal plans, shopping items), and "Earlier household: removed".
+5. Small fix: "Shares (last read)" shows the owner as "someone"; show the household owner's own profile name (Hein) when iCloud doesn't give a name.
+Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## Waiting on something
-- Item 11 step 2: after the next build, Hein sends Copy check's Lenaigh "no (…)" line; then a separate step removes Household 2.
 - After build 13: Hein opens Invite for Lenaigh, sends the new link, she joins on her phone (latest build); Copy check shows "Household share: Hein (owner), Lenaigh (joined)".
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
