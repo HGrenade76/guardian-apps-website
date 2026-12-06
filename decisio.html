@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>DECISIO.ai — Meeting Decisions &amp; Follow-Through · Guardian.Apps</title>
 <meta name="description" content="DECISIO.ai turns meeting decisions into clear ownership and follow-through. Your audio never reaches our servers. iPhone, iPad and web. Free download, 30-day Pro trial.">
-<meta name="theme-color" content="#0A111E">
+<meta name="theme-color" content="#121212">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   :root{
-    --bg:#0A111E; --bg-top:#0E1A2C;
-    --surface:#0F1B2D; --surface-2:#15243A;
+    --bg:#121212; --bg-top:#171717;
+    --surface:#1C1C1E; --surface-2:#2C2C2E;
     --line:rgba(255,255,255,0.09); --line-soft:rgba(255,255,255,0.055);
-    --text:#EAF0F8; --muted:#8B98AD; --faint:#74829A;
+    --text:#F7F7F5; --muted:#A1A09B; --faint:#8C8A84;
     --gold:#D4A84A; --gold-2:#E8C56E;
     --green:#34D399; --green-2:#5FE3B4;
-    --ink:#0A111E; --paper:#F5F6F8; --paper-2:#FFFFFF; --ink-strong:#0F1F3A; --ink-muted:#41506B; --line-on-paper:#E2E5EC; --gold-text:#8A6516;
+    --ink:#121212; --paper:#F7F7F5; --paper-2:#FFFFFF; --ink-strong:#1C1C1A; --ink-muted:#63625D; --line-on-paper:#E5E4E0; --gold-text:#8A6516;
     --radius:16px;
     --shadow:0 30px 80px -30px rgba(0,0,0,0.75);
     --maxw:1180px;
@@ -40,7 +40,7 @@
   .sprite{position:absolute;width:0;height:0;overflow:hidden}
 
   nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-    padding:1rem 6%;border-bottom:1px solid var(--line-soft);background:rgba(10,17,30,0.72);backdrop-filter:blur(18px) saturate(140%)}
+    padding:1rem 6%;border-bottom:1px solid var(--line-soft);background:rgba(18,18,18,0.72);backdrop-filter:blur(18px) saturate(140%)}
   .nav-logo{font-weight:700;font-size:1.15rem;letter-spacing:-0.01em;color:var(--text)}
   .nav-logo span{color:var(--green)}
   .nav-links{display:flex;gap:2.2rem;list-style:none}
@@ -137,7 +137,7 @@
   .quote-by b{color:var(--text)}
 
   .privacy{padding:5.5rem 0}
-  .privacy-box{background:linear-gradient(180deg,var(--surface),rgba(15,27,45,.4));border:1px solid var(--line);border-radius:22px;padding:3.4rem;display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:start;position:relative;overflow:hidden}
+  .privacy-box{background:linear-gradient(180deg,var(--surface),rgba(28,28,30,.4));border:1px solid var(--line);border-radius:22px;padding:3.4rem;display:grid;grid-template-columns:.85fr 1.15fr;gap:3.5rem;align-items:start;position:relative;overflow:hidden}
   .privacy-box::before{content:'';position:absolute;top:-40%;right:-12%;width:420px;height:420px;background:radial-gradient(ellipse,rgba(52,211,153,.12),transparent 65%);pointer-events:none}
   .privacy-box h2{font-size:2rem;font-weight:700;margin-bottom:1rem}
   .privacy-box > div:first-child > p{color:var(--muted);font-size:.96rem}
@@ -200,7 +200,7 @@
   .phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:35%;height:19px;background:#090d12;border-radius:0 0 13px 13px;z-index:3}
   .phone-notch::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:32%;height:4px;border-radius:3px;background:rgba(255,255,255,.12)}
   .tablet{position:relative;width:100%;background:linear-gradient(155deg,#11181f,#090d12);border-radius:24px;padding:13px;border:1px solid rgba(255,255,255,.10);box-shadow:0 44px 80px -38px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.10),inset 0 0 0 1.5px rgba(0,0,0,.5)}
-  .tablet-screen{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:2360/1640;background:#0A111E}
+  .tablet-screen{position:relative;border-radius:11px;overflow:hidden;aspect-ratio:2360/1640;background:#121212}
   .tablet-screen img{width:100%;height:100%;object-fit:cover;display:block}
 
   /* Hero split */
@@ -243,7 +243,7 @@
   .browser{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#1B2333;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
   .browser-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1B2333}
   .browser-bar i{width:10px;height:10px;border-radius:50%;background:#3A4458}
-  .browser-bar span{margin-left:10px;font-size:.72rem;color:#8A93A6;background:#0F1726;border-radius:6px;padding:3px 10px}
+  .browser-bar span{margin-left:10px;font-size:.72rem;color:#8A93A6;background:#1C1C1E;border-radius:6px;padding:3px 10px}
   .browser img{display:block;width:100%;height:auto}
 
   @media (max-width:860px){
@@ -309,7 +309,7 @@
   .duo-front{position:relative;width:78%;margin-left:auto;z-index:2}
   .duo-tag{position:absolute;bottom:-2.1rem;font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
   .duo-back .duo-tag{left:10%}.duo-front .duo-tag{right:10%}
-  .phone-screen.dark{background:#0A111E}
+  .phone-screen.dark{background:#121212}
   /* Carousel theme toggle */
   .show-sub{color:var(--muted);margin-top:.6rem}
   .theme-tog{display:inline-flex;gap:2px;margin-top:1.2rem;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
@@ -327,10 +327,10 @@
   .soon{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(212,168,74,.5);border-radius:6px;padding:.08rem .34rem;margin-left:.4rem;vertical-align:1px;line-height:1.4}
 
   /* HERO: photo banner, same treatment as the MileGuard page */
-  .hero.banner{background:linear-gradient(90deg,rgba(10,17,30,.93) 0%,rgba(10,17,30,.78) 42%,rgba(10,17,30,.38) 100%),linear-gradient(180deg,rgba(10,17,30,.45) 0%,rgba(10,17,30,0) 28%,rgba(10,17,30,0) 72%,var(--bg) 100%),url(assets/decisio-hero-bg.webp) center 40%/cover no-repeat}
+  .hero.banner{background:linear-gradient(90deg,rgba(18,18,18,.93) 0%,rgba(18,18,18,.78) 42%,rgba(18,18,18,.38) 100%),linear-gradient(180deg,rgba(18,18,18,.45) 0%,rgba(18,18,18,0) 28%,rgba(18,18,18,0) 72%,var(--bg) 100%),url(assets/decisio-hero-bg.webp) center 40%/cover no-repeat}
   .hero.banner .hero-sub{color:#C9D3E2}
   .hero.banner .hero-proof,.hero.banner .cta-fine{color:#A9B6C9}
-  @media (max-width:860px){.hero.banner{background:linear-gradient(180deg,rgba(10,17,30,.80) 0%,rgba(10,17,30,.88) 60%,var(--bg) 100%),url(assets/decisio-hero-bg.webp) center 30%/cover no-repeat}}
+  @media (max-width:860px){.hero.banner{background:linear-gradient(180deg,rgba(18,18,18,.80) 0%,rgba(18,18,18,.88) 60%,var(--bg) 100%),url(assets/decisio-hero-bg.webp) center 30%/cover no-repeat}}
 </style>
   <!-- Canonical & indexing -->
   <link rel="canonical" href="https://gap-apps.com/decisio.html">
@@ -356,10 +356,9 @@
   <meta name="twitter:image:alt" content="DECISIO.ai — private, on-device meeting intelligence for iPhone and iPad.">
 
   <!-- Icons & app identity -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/decisio/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/decisio/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/decisio/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="application-name" content="Guardian.Apps">
   <meta name="apple-mobile-web-app-title" content="DECISIO.ai">

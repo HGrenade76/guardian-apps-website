@@ -1,6 +1,6 @@
 :root{
-  --navy:#0A111E;--navy-2:#0F1B2D;--ink:#0F1F3A;--ink-2:#1B2F52;--gold:#D4A84A;--gold-tx:#8A6516;
-  --tx:#0F1F3A;--sub:#5A6880;--line:#E2E5EC;--bg:#F5F6F8;--card:#fff;--chip:#EEF0F4;
+  --navy:#121212;--navy-2:#1C1C1E;--ink:#1C1C1A;--ink-2:#3A3A3C;--gold:#D4A84A;--gold-tx:#8A6516;
+  --tx:#1C1C1A;--sub:#63625D;--line:#E5E4E0;--bg:#F7F7F5;--card:#fff;--chip:#EFEFEC;
   --green:#18925F;--green-bg:#E6F5EE;--red:#C9423A;--red-bg:#FCEDEC;--amber:#A86400;--amber-bg:#FFF4E5;--blue:#3E5BD8;--blue-bg:#ECEFFD;
   --sans:Inter,-apple-system,"SF Pro Text",system-ui,"Segoe UI",Roboto,sans-serif;
 }
@@ -18,7 +18,7 @@ h3{margin:0 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter
 
 /* Sign in */
 .gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;
-  background:radial-gradient(1200px 600px at 50% -10%,#1B2F52 0%,#0E1A2C 45%,#0A111E 100%)}
+  background:radial-gradient(1200px 600px at 50% -10%,#2C2C2E 0%,#171717 45%,#121212 100%)}
 .gate-card{width:100%;max-width:460px;background:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 30px 80px -30px rgba(0,0,0,.6);
   display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
 .gate-card img{border-radius:16px}
@@ -125,7 +125,7 @@ select.sel{height:38px;border:1px solid #D5DAE3;border-radius:10px;background:#f
 .transcript{background:var(--bg);border-radius:12px;padding:14px 16px;line-height:1.65;white-space:pre-wrap;max-height:520px;overflow:auto;font-size:13.5px}
 .transcript mark{background:#F6E3B4;padding:0 2px;border-radius:3px}
 .banner{display:flex;gap:10px;align-items:flex-start;background:var(--blue-bg);color:#24398F;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5}
-.spin{width:28px;height:28px;border:3px solid #E2E5EC;border-top-color:var(--ink);border-radius:50%;animation:sp 0.8s linear infinite;margin:6px auto}
+.spin{width:28px;height:28px;border:3px solid #E5E4E0;border-top-color:var(--ink);border-radius:50%;animation:sp 0.8s linear infinite;margin:6px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
