@@ -24,7 +24,7 @@
   m.innerHTML='<div class="gn-modal-card" role="dialog" aria-modal="true" aria-labelledby="gn-modal-t">'+
     '<button type="button" class="gn-modal-x" aria-label="Close">&times;</button>'+
     '<h2 id="gn-modal-t">Sign in</h2><p>Choose the app you want to open on the web. You\'ll sign in with the Apple ID you use on your iPhone.</p>'+
-    '<a class="gn-pick" href="'+root+'decisio/app/"><img src="'+root+'assets/brand/decisio-mark-128.webp" alt="" width="44" height="44"><span><b>DECISIO.ai</b><small>Actions, decisions and meeting records</small></span><i>&rsaquo;</i></a>'+
+    '<a class="gn-pick" href="'+root+'decisio/app/"><img src="'+root+'assets/brand/decisio-mark-v2-128.webp" alt="" width="44" height="44"><span><b>DECISIO.ai</b><small>Actions, decisions and meeting records</small></span><i>&rsaquo;</i></a>'+
     '<a class="gn-pick" href="'+root+'app/"><img src="'+root+'assets/mileguard/mg-icon-128.webp" alt="" width="44" height="44"><span><b>MileGuard</b><small>Drives, costs and mileage reports · Pro</small></span><i>&rsaquo;</i></a>'+
     '<p class="gn-modal-fine">Your data is read from your own iCloud, in your browser. Guardian Apps never sees it.</p></div>';
   document.body.appendChild(m);
