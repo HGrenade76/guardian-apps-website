@@ -4,9 +4,9 @@ Source: "Copy session audit" (read only). 62 sessions, all in the real household
 
 | Group | Sessions (# from the audit) | Why | Proposal |
 |---|---|---|---|
-| 1 Real training | 1, 6, 31, 33, 42, 43, 44, 45, 54, 55, 56, 60, 61, 62 (14) | Plausible minutes with real sets or a real run; 31, 33, 42, 44, 45, 54 and runs 43, 55 match Garmin days (27 and 30 Oct, 4, 7, 10, 11, 20, 21 Nov) | Keep |
+| 1 Real training | 1, 6, 31, 33, 42, 43, 44, 45, 54, 55, 56, 60, 62 (13; 61 is in group 3) | Plausible minutes with real sets or a real run; 31, 33, 42, 44, 45, 54 and runs 43, 55 match Garmin days (27 and 30 Oct, 4, 7, 10, 11, 20, 21 Nov) | Keep |
 | 2 Real, timer left running | 3 (557 min), 7 (3708), 11 (1187), 16 (1945), 20 (293) | Real sets, impossible length | Keep, trim end to last set + 5 min |
-| 3 False start, same day | 58 → 60 (Hein), 59 → 61 (Landi → Lenaigh's pair: 59 is Landi, keep separate if Landi trained) | 3 Dec 17:04 start, restarted 17:15 (H1 era); 1–2 real sets each | Move their real sets into the 17:15 session, remove the 17:04 one |
+| 3 False start, same day (3 Dec) | 58 → 60 (Hein); 59 (Landi, 17:04) and 61 (shown as Lenaigh, 17:15) | Started 17:04, restarted 17:15 (H1 era); 58 and 59 have 1–2 real sets. Hein said Lenaigh did not train with him on 3 Dec, so 61 (62 min, 16 real sets) is most likely Landi's workout under the wrong profile | Move 58's sets into 60; move 61 to Landi and 59's sets into it; remove 58 and 59 (Hein confirms 61 is Landi's) |
 | 4 Logged in under 5 min with real sets | 2, 4, 5, 12, 18, 19, 21, 22, 23, 26, 27, 28, 30, 32, 34, 35, 38 (17) | Either back-filled after a real workout or test taps. Clusters are clearly testing: 25 Oct (18–23), 27 Oct 07:12–07:31 (26–30), 31 Oct 08:48–08:56 (34–38) | Hein decides; default remove the three clusters |
 | 5 Empty | 8, 9, 10, 13, 14, 15, 24, 25, 29, 36, 37, 39, 40, 41, 46, 47, 48, 50, 51, 52, 53, 57 (22) | 0–2 real sets, or a run/conditioning of 0–1 min | Remove |
 | 6 Unsure | 17 (Conditioning 19 Oct, 76 min, no sets), 49 (Pull 15 Nov, 81 min, 0 real of 20) | Real-looking length, nothing logged | Hein decides |
