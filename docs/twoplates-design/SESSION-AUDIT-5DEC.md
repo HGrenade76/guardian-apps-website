@@ -12,3 +12,10 @@ Source: "Copy session audit" (read only). 62 sessions, all in the real household
 | 6 Unsure | 17 (Conditioning 19 Oct, 76 min, no sets), 49 (Pull 15 Nov, 81 min, 0 real of 20) | Real-looking length, nothing logged | Hein decides |
 
 Rules for the cleanup tool: backup copy first, nothing waiting to upload, confirm per group with counts, removes the session's sets and its household share summary, recalculates PRs, streaks and stats, never touches group 1, never automatic. Stats and PRs count only real sets (load and reps entered), never empty planned sets.
+
+## Hein's decisions (6 Dec)
+- 3 Dec: Hein trained with **Lenaigh** (switching between the two). 61 stays Lenaigh's and is real; 60 and 61 should be marked together. 58's real sets move into 60; 58 and 59 (Landi, a false start) are removed.
+- Group 4: all test workouts, remove.
+- Group 6: remove.
+- Result: keep 19 (group 1 + 61; group 2 trimmed), remove 43 (group 4: 17, group 5: 22, group 6: 2, plus 58 and 59).
+- Bug found: in a together session he couldn't finish his own and then Lenaigh's; finishing his ended the whole session (61 "ended early"), and it showed as not together. Queued as item 18.

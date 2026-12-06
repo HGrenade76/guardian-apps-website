@@ -461,6 +461,29 @@ One item. Copy check on my phone, 6 Dec, after installing 20261205.2. Change and
 Unit tests on a copy of my store as it is now. Then archive the next build with the full suites, schema check (live) and release check. One agent session only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ H6 · Clean up the 62 sessions by Hein's decisions (SESSION-AUDIT-5DEC.md), on 20261206.1 or later
+```
+One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, from my decisions in docs/design/SESSION-AUDIT-5DEC.md (copy it from design-drop). Session numbers are the rows of the audit I sent from 20261205.2; match each by start time, profile and title, and if any doesn't match exactly one session, change nothing and report.
+1. Keep, untouched: 1, 6, 31, 33, 42, 43, 44, 45, 54, 55, 56, 60, 61, 62.
+2. Keep and trim the end time to the last real set + 5 min: 3, 7, 11, 16, 20.
+3. 3 Dec: move 58's real sets into 60 (Hein); mark 60 (Hein) and 61 (Lenaigh) as one together session; remove 58 and 59.
+4. Remove (with their sets, exercise entries and household share summaries): 2, 4, 5, 12, 18, 19, 21, 22, 23, 26, 27, 28, 30, 32, 34, 35, 38 (test workouts); 8, 9, 10, 13, 14, 15, 24, 25, 29, 36, 37, 39, 40, 41, 46, 47, 48, 50, 51, 52, 53, 57 (empty); 17, 49; 58, 59. That is 43 removed, 19 kept.
+5. Order: backup copy, nothing waiting to upload, server count matches, then one confirm screen listing every session by group with counts. Then recalculate PRs, streaks, week history and stats. Stats and PRs count only real sets (load and reps entered), never empty planned sets; check that rule in Core.
+6. This is a list I chose, so the 30-day guard doesn't apply to it, but it may only touch the 62b2cb27 household and the sessions listed.
+7. Copy check: before and after (sessions 62 → 19, sets, real sets), "Session clean-up: done", and the session audit again.
+Unit tests on a copy of my store's shape. Then archive the next build (untick Manage Version and Build Number; name the commit). One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 18 · Together sessions: each person finishes on their own (found 3 Dec)
+```
+One item. On 3 Dec I trained with Lenaigh, switching between us. When I finished mine, the whole session ended (hers shows "ended early") and the session didn't show as trained together. Fix:
+1. In a together session, Finish offers "Finish mine" (the other person carries on, their screen stays) and "Finish for both". The session ends when the last person finishes.
+2. Each person's summary shows "Trained together with <name>" whenever both logged at least one set, whoever finished first.
+3. Switching between people keeps each person's current exercise, set and rest timer (H1's rule per entry, now per person).
+4. If the app is closed or the phone locks, both people's progress is kept and the session resumes for whoever isn't finished.
+Tests: two people, finish one then the other; finish for both; lock and resume. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ 17 · Gym lookup is back (after H5)
 ```
 One item: people could look up their gym by name and it's gone. Find in git history where gym lookup lived (search, the commit that removed or hid it, and why), then bring it back:
