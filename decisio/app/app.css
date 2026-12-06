@@ -129,6 +129,8 @@ select.sel{height:38px;border:1px solid #D5DAE3;border-radius:10px;background:#f
 @keyframes sp{to{transform:rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s}
 .toast.show{opacity:1;transform:translateX(-50%)}
+.toast.has-act{pointer-events:auto}
+.toast-act{margin-left:12px;background:none;border:0;color:var(--gold);font:inherit;font-weight:700;cursor:pointer;padding:0}
 .demo-bar{background:#FBF3E1;color:var(--gold-tx);border-radius:12px;padding:10px 14px;font-weight:600;font-size:13px}
 
 @media (max-width:760px){

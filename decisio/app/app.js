@@ -48,12 +48,31 @@
     return `Due ${fmtDate(d)}`;
   };
 
-  function toast(msg) {
+  // toast("Saved") or toast("Marked done", { label: "Undo", run: () => ... }).
+  function toast(msg, act) {
     const t = $("#toast");
-    t.textContent = msg;
+    t.innerHTML = esc(msg) + (act ? ` <button type="button" class="toast-act">${esc(act.label)}</button>` : "");
+    t.classList.toggle("has-act", !!act);
     t.classList.add("show");
+    toast.act = act || null;
     clearTimeout(toast.h);
-    toast.h = setTimeout(() => t.classList.remove("show"), 3200);
+    toast.h = setTimeout(() => { t.classList.remove("show", "has-act"); toast.act = null; }, act ? 5000 : 3200);
+  }
+
+  // Same rules as PersonName.clean in the app: "Ellis, Hein / Kuehne + Nagel / Hou NQ" → "Hein Ellis",
+  // "mary goodyard" → "Mary Goodyard". Emails and already-clean names pass through.
+  const PARTICLES = new Set(["de", "da", "di", "du", "van", "von", "der", "den", "la", "le", "bin", "al"]);
+  function cleanName(raw) {
+    let n = String(raw == null ? "" : raw).trim();
+    if (!n || n.includes("@")) return n;
+    const slash = n.indexOf("/"); if (slash >= 0) n = n.slice(0, slash).trim();
+    const parts = n.split(",").map((x) => x.trim()).filter(Boolean);
+    if (parts.length === 2) n = `${parts[1]} ${parts[0]}`;
+    return n.split(/\s+/).map((w, i) => (w === w.toLowerCase() && w.length > 1 && !(i > 0 && PARTICLES.has(w)) ? w[0].toUpperCase() + w.slice(1) : w)).join(" ");
+  }
+  function cleanNames(list) {
+    const seen = new Set();
+    return list.map(cleanName).filter((n) => n && !seen.has(n.toLowerCase()) && seen.add(n.toLowerCase()));
   }
 
   // ---------- decoding SwiftData values ----------
@@ -153,14 +172,14 @@
     return {
       rec: r.recordName, id: str(r, "id"), title: str(r, "title") || "Untitled meeting", date: date(r, "date") || new Date(0),
       duration: num(r, "duration"), status: str(r, "statusRaw") || "Complete", conf: str(r, "confidentialityRaw"),
-      participants: list(F(r, "participants")), summary: list(F(r, "summary")), openQuestions: list(F(r, "openQuestions")),
+      participants: cleanNames(list(F(r, "participants"))), summary: list(F(r, "summary")), openQuestions: list(F(r, "openQuestions")),
       beforeNext: list(F(r, "beforeNextMeeting")), themes: list(F(r, "strategicThemes")),
       implication: str(r, "leadershipImplication"), hasAudio: !!str(r, "audioURLString"), archived: bool(r, "isArchived"),
     };
   }
   function actionFrom(r) {
     return {
-      rec: r.recordName, tag: r.recordChangeTag, id: str(r, "id"), text: str(r, "actionDescription"), owner: str(r, "owner"),
+      rec: r.recordName, tag: r.recordChangeTag, id: str(r, "id"), text: str(r, "actionDescription"), owner: cleanName(str(r, "owner")),
       ownerEmail: str(r, "ownerEmail"), due: date(r, "dueDate"), status: str(r, "statusRaw") || "Open", priority: str(r, "priorityRaw") || "Medium",
       notes: str(r, "notes"), timestamp: str(r, "timestamp"), completed: date(r, "completedDate"), originalDue: date(r, "originalDueDate"),
       reschedules: num(r, "rescheduleCount"), confirmed: bool(r, "isDueDateConfirmed"), archived: bool(r, "isArchived"), session: str(r, "session"),
@@ -687,6 +706,7 @@
     if (S.view === "sessions") S.selected = arg ? decodeURIComponent(arg) : (S.selectedSession || null);
     if (S.report && (S.view !== "sessions" || S.report.rec !== S.selected)) S.report = null;
     if (S.view === "actions") S.filterA = S.filter;
+    if (S.review && (S.view !== "actions" || S.filter !== "overdue")) S.review = null;
     if (prev !== S.view) S.q = "";
     if ((S.creating === "action" && S.view !== "actions") || (S.creating === "decision" && S.view !== "decisions")) S.creating = null;
     S.limit = PAGE;
@@ -917,12 +937,13 @@
       <div class="topbar"><h1>Actions</h1>
         <div class="right">${searchBox("Search actions")}
           <select class="sel" id="owner"><option value="">Everyone</option>${owners.map((o) => `<option ${o === S.owner ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>
+          ${S.filter === "overdue" && counts.overdue && !S.review ? '<button class="btn" data-review>Review one by one</button>' : ""}
           <button class="btn" id="csv">${icon(I.dl)}Export CSV</button><button class="btn primary" data-new-action>New action</button></div></div>
       <div class="tabs">${Object.keys(names).filter((k) => (k !== "confirm" || counts.confirm || S.filter === "confirm") && (k !== "archived" || counts.archived || S.filter === "archived")).map((k) => `<a href="#/actions/${k}" class="${S.filter === k ? "on" : ""}">${names[k]}<i>${counts[k]}</i></a>`).join("")}</div>
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map((a) => actionRow(a)).join("") : '<div class="empty">No actions here.</div>'}</div>
           ${rows.length > S.limit ? `<button class="btn block" data-more>Show ${Math.min(PAGE, rows.length - S.limit)} more of ${rows.length - S.limit}</button>` : ""}</div>
-        <div class="card" id="detail">${S.creating === "action" ? newActionForm() : sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
+        <div class="card" id="detail">${S.review ? reviewCard() : S.creating === "action" ? newActionForm() : sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
       </div>`;
   }
 
@@ -990,10 +1011,13 @@
     const before = S.view === "actions" ? actionsFiltered().map((x) => x.rec) : [];
     const pos = before.indexOf(a.rec);
     try {
+      const prevStatus = a.status;
       const updated = await S.source.saveAction(a, changes);
       Object.assign(a, updated);
       S.actions.sort(actionSort);
-      toast(changes.status === "Done" ? "Marked done. It'll sync to your iPhone." : Object.keys(changes).join() === "confirmed" ? "Due date confirmed." : "Saved. It'll sync to your iPhone.");
+      if (changes.status === "Done" && !want.silent) toast("Marked done", { label: "Undo", run: () => updateAction(a, { status: prevStatus, silent: true }) });
+      else if (!want.silent) toast(Object.keys(changes).join() === "confirmed" ? "Due date confirmed." : "Saved. It'll sync to your iPhone.");
+      else toast("Restored");
       if (changes.status) await autoResolve(a.session);
       if (S.view === "actions" && pos >= 0 && (S.selectedAction === a.rec || changes.status === "Done")) {
         const after = actionsFiltered();
@@ -1008,6 +1032,64 @@
       console.error(e);
       toast(authErr(e) ? "Your sign-in expired. Reload and sign in again." : "Couldn't save. Check your connection and try again.");
     } finally { S.dirty = false; render(); }
+  }
+
+
+  // ---------- Overdue review: one at a time, like the app's OverdueReviewView ----------
+  function startReview() {
+    S.review = { queue: S.actions.filter(isOverdue).sort(actionSort).map((a) => a.rec), i: 0, done: 0 };
+    S.creating = null; render();
+  }
+  function reviewCurrent() {
+    const r = S.review; if (!r) return null;
+    while (r.i < r.queue.length) {
+      const a = S.actions.find((x) => x.rec === r.queue[r.i]);
+      if (a && isOverdue(a)) return a;
+      r.i++;
+    }
+    return null;
+  }
+  function chaseLink(a) {
+    const s = sess(a.session), first = (a.owner || "").split(" ")[0] || "there";
+    const body = `Hi ${first},\n\nFollowing up on an open item${s ? ` from our "${s.title}" meeting` : ""} when you have a chance:\n\n• ${a.text}${a.due ? ` (due ${fmtDate(a.due)})` : ""}\n\nThanks so much!`;
+    return `mailto:${encodeURIComponent(a.ownerEmail || "")}?subject=${encodeURIComponent("Following up: " + a.text)}&body=${encodeURIComponent(body)}`;
+  }
+  function reviewCard() {
+    const r = S.review, a = reviewCurrent();
+    if (!a) return `<div class="detail review"><div class="head"><h2>All caught up</h2>
+      <p class="fine">You went through ${r.queue.length} overdue action${r.queue.length === 1 ? "" : "s"}${r.done ? `, ${r.done} handled` : ""}.</p></div>
+      <div class="row-btns"><button class="btn primary" data-rv="close">Close</button></div></div>`;
+    const s = sess(a.session);
+    return `<div class="detail review">
+      <div class="fine">${r.i + 1} of ${r.queue.length} overdue</div>
+      <div class="head"><h2>${esc(a.text)}</h2>
+        <div class="m">${a.owner ? `<span>${esc(a.owner)}</span>` : ""}<span class="chip red">${esc(relDue(a.due))}</span>${s ? `<span>${esc(s.title)}</span>` : ""}</div></div>
+      <div class="row-btns" style="flex-wrap:wrap">
+        <button class="btn primary" data-rv="done">Done</button>
+        <button class="btn" data-rv="drop">Drop</button>
+        <a class="btn" href="${chaseLink(a)}" data-rv="chase">Chase</a>
+        <button class="btn" data-rv="skip">Skip</button>
+      </div>
+      <div class="kv">
+        <label for="rv-due">New date</label><div class="row-btns"><input id="rv-due" type="date" min="${isoDay(new Date())}" value="${isoDay(new Date(Date.now() + 7 * DAY))}"><button class="btn" data-rv="date">Move</button></div>
+        <label for="rv-owner">Reassign</label><div class="row-btns"><input id="rv-owner" value="${esc(a.owner)}" placeholder="New owner"><button class="btn" data-rv="owner">Reassign</button></div>
+      </div>
+      <div class="row-btns"><button class="btn sm" data-rv="close">Stop reviewing</button></div>
+    </div>`;
+  }
+  async function reviewDo(kind) {
+    const r = S.review, a = reviewCurrent();
+    if (kind === "close" || !a) { S.review = null; render(); return; }
+    if (kind === "chase") { r.i++; setTimeout(render, 300); return; }
+    if (kind === "skip") { r.i++; render(); return; }
+    const want = kind === "done" ? { status: "Done" } : kind === "drop" ? { status: "Cancelled" }
+      : kind === "date" ? { due: (($("#rv-due") || {}).value ? new Date(($("#rv-due").value) + "T17:00:00") : null), confirm: true }
+      : { owner: ($("#rv-owner") || {}).value || "" };
+    if (kind === "date" && !want.due) return toast("Pick a date first");
+    if (kind === "owner" && !want.owner.trim()) return toast("Type a name first");
+    if (kind === "owner") want.owner = cleanName(want.owner);
+    r.i++; r.done++;
+    await updateAction(a, want);
   }
 
   // App rule: when every live action in a meeting is Done or Cancelled, its Active decisions become Resolved.
@@ -1667,6 +1749,10 @@
     const t = e.target;
     if (t.closest("#retry")) return location.reload();
     if (t.closest("#apple-go")) { const target = appleTarget(); if (target) target.click(); return; }
+    if (t.closest(".toast-act")) { const act = toast.act; $("#toast").classList.remove("show", "has-act"); toast.act = null; if (act) act.run(); return; }
+    if (t.closest("[data-review]")) { startReview(); return; }
+    const rv = t.closest("[data-rv]");
+    if (rv) { if (rv.dataset.rv !== "chase") e.preventDefault(); reviewDo(rv.dataset.rv); return; }
     const tg = t.closest("[data-toggle]");
     if (tg) {
       e.preventDefault(); e.stopPropagation();
@@ -1683,7 +1769,7 @@
         location.hash = "#/actions/" + (a && !isOpen(a) ? "all" : "open");
         return;
       }
-      S.selectedAction = rec; S.creating = null; S.confirmDelAction = null;
+      S.selectedAction = rec; S.creating = null; S.confirmDelAction = null; S.review = null;
       const a = S.actions.find((x) => x.rec === rec) || (S.archived || []).find((x) => x.rec === rec), box = $("#detail");
       if (a && box) {
         document.querySelectorAll(".row.sel").forEach((r) => r.classList.remove("sel"));
