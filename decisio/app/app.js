@@ -173,6 +173,10 @@
   const riskFrom = (r) => ({ rec: r.recordName, text: str(r, "riskDescription"), type: str(r, "typeRaw") || "Stated", session: str(r, "session") });
 
   const QC_TITLE = "Quick Capture";
+  // Quick Capture and Imported Actions are holders for items with no meeting, not meetings.
+  // Their actions show everywhere; the holders stay out of meeting lists (same rule as the app).
+  const isHolder = (s) => (s.title === QC_TITLE || s.title === "Imported Actions") && !s.duration && !s.hasAudio;
+  const meetings = () => S.sessions.filter((s) => !isHolder(s));
   const authErr = (e) => /AUTHENTICATION|NOT_AUTHENTICATED|ACCESS_DENIED|AUTH_PERSIST/i.test((e && (e.ckErrorCode || e.serverErrorCode || e.message)) || "");
 
   const Cloud = {
@@ -765,7 +769,7 @@
   // ---------- Today ----------
   function renderToday() {
     const open = S.actions.filter(isOpen), over = S.actions.filter(isOverdue), week = open.filter(dueThisWeek);
-    const recent = S.sessions.filter((s) => s.date > new Date(Date.now() - 7 * DAY));
+    const recent = meetings().filter((s) => s.date > new Date(Date.now() - 7 * DAY));
     const urgent = open.filter((a) => isOverdue(a) || dueThisWeek(a)).slice(0, 8);
     const hello = new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 17 ? "Good afternoon" : "Good evening";
     const first = (S.user || "").split(" ")[0];
@@ -782,7 +786,7 @@
       <div class="grid2">
         <div class="card"><h3>Needs attention</h3><div class="list">${urgent.length ? urgent.map((a) => actionRow(a)).join("") : '<div class="empty">Nothing overdue or due this week.</div>'}</div>
           ${open.length > urgent.length ? '<p><a href="#/actions/open">See all open actions →</a></p>' : ""}</div>
-        <div class="card"><h3>Recent meetings</h3><div class="list">${S.sessions.slice(0, 6).map(sessionRow).join("") || '<div class="empty">No meetings yet.</div>'}</div>
+        <div class="card"><h3>Recent meetings</h3><div class="list">${meetings().slice(0, 6).map(sessionRow).join("") || '<div class="empty">No meetings yet.</div>'}</div>
           ${S.sessions.length > 6 ? '<p><a href="#/sessions">See all meetings →</a></p>' : ""}</div>
       </div>
       ${S.decisions.length ? `<div class="card"><h3>Latest decisions</h3><div class="list">${S.decisions.slice(0, 5).map(decisionRow).join("")}</div></div>` : ""}`;
@@ -1074,7 +1078,7 @@
   // ---------- Meetings ----------
   function renderSessions() {
     const q = S.q.toLowerCase();
-    const rows = S.sessions.filter((s) => has(q, s.title, s.participants, s.summary, s.themes));
+    const rows = meetings().filter((s) => has(q, s.title, s.participants, s.summary, s.themes));
     const s = S.selected && sess(S.selected);
     return `
       <div class="topbar"><h1>Meetings</h1><div class="right">${refreshBtn()}${searchBox("Search meetings, people, topics")}</div></div>
@@ -1237,13 +1241,22 @@
     paintTranscript(S.tx[key]);
   }
 
+  // Speaker-labelled transcripts (one "Name: text" line per turn, written by the app's
+  // on-device diarization) get the speaker in bold. Plain transcripts are left alone.
+  function speakerBold(h) {
+    const lines = h.split("\n").filter((l) => l.trim());
+    const re = /^([^:\n<]{1,40}): /;
+    if (lines.length < 2 || !lines.every((l) => re.test(l))) return h;
+    return h.replace(/^([^:\n<]{1,40}): /gm, "<b>$1:</b> ");
+  }
+
   function paintTranscript(v) {
     const box = $("#tx"); if (!box) return;
     let note = "";
     if (v && v.fallback) { note = '<p class="muted" style="margin:0 0 8px">No focused transcript for this meeting, so here is the full one.</p>'; v = v.fallback; }
     if (v && v.url) { box.innerHTML = `This transcript is large. <a href="${esc(v.url)}" target="_blank" rel="noopener">Open it in a new tab</a>.`; return; }
     if (!v) { box.innerHTML = '<span class="muted">No transcript for this meeting.</span>'; return; }
-    if (S.txEscSrc !== v) { S.txEscSrc = v; S.txEsc = esc(v); }
+    if (S.txEscSrc !== v) { S.txEscSrc = v; S.txEsc = speakerBold(esc(v)); }
     let h = S.txEsc;
     const q = S.txQ.trim();
     if (q.length > 1) {
@@ -1496,7 +1509,7 @@
     if (!name || P.people.some((x) => x.toLowerCase() === name.toLowerCase())) return;
     P.people.push(name);
     // Like the app: pull in their five most recent meetings.
-    S.sessions.filter((x) => x.participants.some((p) => p.toLowerCase() === name.toLowerCase())).slice(0, 5)
+    meetings().filter((x) => x.participants.some((p) => p.toLowerCase() === name.toLowerCase())).slice(0, 5)
       .forEach((x) => { if (!P.sessions.includes(x.rec)) P.sessions.push(x.rec); });
   }
   function prepText(items, goal) {
@@ -1551,8 +1564,8 @@
   }
   function prepSessionPicker() {
     const P = S.prep, q = P.q.trim().toLowerCase();
-    const list = q ? S.sessions.filter((x) => has(q, x.title, x.participants, x.summary, fmtDay(x.date),
-      S.decisions.filter((d) => d.session === x.rec).map((d) => d.text), S.actions.filter((a) => a.session === x.rec).map((a) => a.text))) : S.sessions;
+    const list = q ? meetings().filter((x) => has(q, x.title, x.participants, x.summary, fmtDay(x.date),
+      S.decisions.filter((d) => d.session === x.rec).map((d) => d.text), S.actions.filter((a) => a.session === x.rec).map((a) => a.text))) : meetings();
     const rows = list.slice(0, q ? 12 : 10);
     return rows.length ? rows.map((x) => {
       const on = P.sessions.includes(x.rec), open = S.actions.filter((a) => a.session === x.rec && isOpen(a)).length;
