@@ -6,8 +6,9 @@
   "use strict";
 
   const C = {
-    navy: "#0F1F3A", gold: "#D4A84A", white: "#FFFFFF", text: "#1E1E28", text2: "#64646E", light: "#96969E",
-    border: "#DCDCE4", bg: "#F8F8FA", red: "#B3261E", green: "#2E7D32", orange: "#F97316", blue: "#2A4A7B",
+    // Graphite since Dec 2026, matching the app's PrintPalette: no blue or orange; gold is the accent.
+    navy: "#1C1C1A", gold: "#D4A84A", white: "#FFFFFF", text: "#1E1E28", text2: "#64646E", light: "#96969E",
+    border: "#E5E4E0", bg: "#F7F7F5", red: "#B3261E", green: "#2E7D32", orange: "#8A6516", blue: "#5F5E59",
   };
   const APP_STORE = "https://apps.apple.com/us/app/decisio-ai/id6759219287";
   const PAGE_W = 612, PAGE_H = 792, ML = 50, MR = 50, CW = PAGE_W - ML - MR;
@@ -112,7 +113,20 @@
     return { table: { headerRows: 1, dontBreakRows: true, widths: [CW * 0.65 - 12, CW * 0.2 - 8, "*"], body }, layout: tableLayout((i) => fills[i]), margin: [0, 0, 0, 12] };
   }
 
-  function actionsTable(actions, record) {
+  // One row for a task given to several people (the extraction makes one action per owner).
+  function mergeShared(actions) {
+    const out = [];
+    actions.forEach((a) => {
+      const key = clean(a.text).toLowerCase();
+      const hit = out.find((x) => clean(x.text).toLowerCase() === key && x.due === a.due && x.priority === a.priority && x.status === a.status);
+      if (!hit) { out.push({ ...a }); return; }
+      const o = clean(a.owner);
+      if (o && !(hit.owner || "").toLowerCase().includes(o.toLowerCase())) hit.owner = hit.owner ? `${hit.owner}, ${o}` : o;
+    });
+    return out;
+  }
+
+  function actionsTable(actions, record, all) {
     const body = [[th("ACTION"), th("OWNER"), th("DUE DATE"), th("PRIORITY"), th("STATUS")]], fills = [null];
     actions.forEach((a, i) => {
       const od = isOverdue(a), fill = od ? tint(C.red, 0.08) : i % 2 ? C.bg : null;
@@ -129,8 +143,9 @@
         fills.push(fill);
       }
     });
-    const open = actions.filter(isOpenish).length, done = actions.filter((a) => a.status === "Done").length, od = actions.filter(isOverdue).length;
-    const parts = [`${actions.length} total`];
+    const counted = all || actions;
+    const open = counted.filter(isOpenish).length, done = counted.filter((a) => a.status === "Done").length, od = counted.filter(isOverdue).length;
+    const parts = [`${counted.length} total`];
     if (open) parts.push(`${open} open`);
     if (done) parts.push(`${done} done`);
     if (od) parts.push(`${od} overdue`);
@@ -233,10 +248,12 @@
       { stack: [metaLabel("TIME"), metaVal(time(m.date))] },
       { stack: [metaLabel("DURATION"), metaVal(dur(m.duration))] },
     ], margin: [0, 0, 0, 12] });
-    content.push(metaLabel("PARTICIPANTS"), { text: m.participants.length ? m.participants.join(", ") : "-", fontSize: 11, color: C.text, margin: [0, 0, 0, 10] });
+    if (m.participants.length) content.push(metaLabel("PARTICIPANTS"), { text: m.participants.join(", "), fontSize: 11, color: C.text, margin: [0, 0, 0, 10] });
     content.push(divider([0, 0, 0, 12]));
 
     content.push(metricsBand(m));
+    // The takeaway leads, on page 1 (same as the app).
+    if (clean(m.implication)) content.push(callout("LEADERSHIP IMPLICATION", clean(m.implication), C.gold));
 
     const summary = m.summary.filter((s) => clean(s));
     if (record) {
@@ -253,12 +270,12 @@
       }
     }
 
-    if (clean(m.implication)) content.push(callout("LEADERSHIP IMPLICATION", clean(m.implication), C.green));
-
     if (m.decisions.length) { content.push(sectionHeader("Key Decisions"), decisionsTable(m.decisions, record)); }
     if (m.actions.length) {
-      content.push(sectionHeader("Action Items"), ...actionsTable(m.actions, record));
-      if (record) content.push(...actionsByOwner(m.actions));
+      const printed = mergeShared(m.actions);
+      content.push(sectionHeader("Action Items"), ...actionsTable(printed, record, m.actions));
+      // By Owner only pays for a longer list; for a handful it repeated the table.
+      if (record && printed.length >= 6) content.push(...actionsByOwner(m.actions));
     }
     if (m.risks.length) { content.push(sectionHeader("Risks Identified"), ...risksSection(m.risks), { text: "", margin: [0, 0, 0, 12] }); }
     if (m.openQuestions.length) {
