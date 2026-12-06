@@ -429,7 +429,7 @@ One item. Ruling: Landi belongs in my household; change the rule safely, reusing
 Unit tests on copies of both stores, plus a join test with an existing household. If it needs a new stored field, STOP and say so first (CloudKit deploy). Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H5 · STOP-SHIP: 20261205.1 shows the empty household and calls the real one "earlier" (5 Dec)
+## ◐ H5 · STOP-SHIP: 20261205.1 shows the empty household — fixed ace5f7c4, 1502cb75, UI test fixes 584d3adb; build 20261205.2 (TwoPlates-20261205.2-h5.xcarchive, from 584d3adb): UI 392 + 5 fixed, app unit 641/0, schema OK live, release OK, appex only in Extensions, codesign strict OK. Open: Organizer Validate, Hein switches back on the phone, session audit text → docs/SESSION-AUDIT-5DEC.md. A second agent session also archived a 20261205.2 at 21:35: never upload that one
 Agent found (5 Dec): no household-picking code changed; the stored "this phone's person" id now points at the earlier Hein (0 sessions). Writers: Use on this phone, end of first-run setup (first household in record order), join from first run, the re-point repair. "Earlier household" repair runs at launch (Copy check: not run yet). Ruling: show the household of the profile the phone was on until 20261205.1 (real Hein, latest session 5 Dec), not "most sessions"; never auto-switch, ask; launch-time Earlier household repair off, only behind a confirm; first-run setup never picks by order; add the read-only "Copy session audit" export. Go given.
 ```
 HOTFIX, one item. Change and delete nothing in my data while you investigate.
@@ -523,7 +523,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Show / Hide logged sets: make it per exercise (remembered per entry) instead of one switch for the whole workout.
 - Core tests that fail in UTC+14 (3) and at 22:13 local (1): fix the date handling, not the tests.
 - UI on Fix A: 5 Train/Progress classes fail from leftover seed state; erase Fix A and reseed before the next full run.
-- ☑ Archive warning: TwoPlatesAssets.appex embed fixed 5 Dec in project.yml (dependency copy: destination wrapper, subpath Extensions; correct for an ExtensionKit Background Assets extension). Confirm on the next TestFlight archive: appex only in TwoPlates.app/Extensions (not also in PlugIns), codesign --verify --deep --strict passes, Organizer Validate passes.
+- ☑ Archive warning: TwoPlatesAssets.appex embed fixed 5 Dec (d4a647ef; confirmed on 20261205.2 except Organizer Validate) in project.yml (dependency copy: destination wrapper, subpath Extensions; correct for an ExtensionKit Background Assets extension). Confirm on the next TestFlight archive: appex only in TwoPlates.app/Extensions (not also in PlugIns), codesign --verify --deep --strict passes, Organizer Validate passes.
 - Capture tests must never overwrite: with no phase set, save with a date suffix instead of the bare name (the full UI run on 30 Nov overwrote the visual-first "before" images).
 - Fix B simulator keypad stall (6 set-screen UI tests); passes on Fix A.
 - Decided 30 Nov: #4A7FB8 stays as the body data colour, allowed only in ChartKit; banned everywhere else.
