@@ -447,7 +447,8 @@ On 20261204.1 it was the other way round: the shown household had the 61 session
 Unit tests on a copy of my store with both households exactly as above: the household with 62 sessions is shown; every repair refuses to touch it. Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H5b · 20261205.2 on the phone: still the empty household, no switch-back, 50 share items stuck (6 Dec)
+## ◐ H5b · Phone ran 20261206 = 20261205.1 renumbered by Xcode (15:02, 8456f6c2, no H5); H5 went up as 20261205.2 at 07:41 and sorts below it. Plan gate 50a10d53 (no new weeks/meals/shopping in a session-less household until chosen); Fresh start writes only the shown household. Stray in share: earlier Hein and Lenaigh member + 2 streak + 1 plan record (remove later, behind confirm). Standing rule: untick "Manage Version and Build Number"; every archive report names its commit. Next: Hein installs 20261205.2 from TestFlight Previous Builds; agent archives 20261206.1
+(original prompt below)
 ```
 One item. Copy check on my phone, 6 Dec, after installing 20261205.2. Change and delete nothing in my data.
 1. Still the wrong household: "Household here: 2 people", the current Hein has 0 sessions, and the 62 sessions (Hein 58, newest 5 Dec) are still in "Household 2". The switch-back question did not do its job. Find out why (did it show, was its condition met: same name and role, newer sessions?), fix it, and also add a plain row in Me › Settings › iCloud sync: "This phone is on: <name>, <household>, N sessions · Switch to Hein (62 sessions, last 5 Dec)" behind a confirm and a backup copy.
