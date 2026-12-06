@@ -447,6 +447,16 @@ On 20261204.1 it was the other way round: the shown household had the 61 session
 Unit tests on a copy of my store with both households exactly as above: the household with 62 sessions is shown; every repair refuses to touch it. Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ H5b · 20261205.2 on the phone: still the empty household, no switch-back, 50 share items stuck (6 Dec)
+```
+One item. Copy check on my phone, 6 Dec, after installing 20261205.2. Change and delete nothing in my data.
+1. Still the wrong household: "Household here: 2 people", the current Hein has 0 sessions, and the 62 sessions (Hein 58, newest 5 Dec) are still in "Household 2". The switch-back question did not do its job. Find out why (did it show, was its condition met: same name and role, newer sessions?), fix it, and also add a plain row in Me › Settings › iCloud sync: "This phone is on: <name>, <household>, N sessions · Switch to Hein (62 sessions, last 5 Dec)" behind a confirm and a backup copy.
+2. At 07:45 the Earlier household repair ran: server count, backup copy SyncRepair-20261206-074536, then "skipped: someone else in the other household has sessions; nothing changed". Good that the guard held. Say whether it started from launch or from the button. If from launch, that breaks the H5 ruling: fix it.
+3. "Waiting to send (household): 50" all queued at 07:45 with 0 attempts: 47 SessionSummary and 3 Streak. Say what queued them, for which profiles and sessions, and why 0 attempts (H3 fixed a Streak stuck at 0 attempts; is this the same cause?). They must carry the real Hein's ids, not the empty profile's. Hold them until item 1 is fixed, then make sure they send.
+4. "Copy session audit": confirm where the button is on 20261205.2 so I can send it.
+Unit tests on a copy of my store as it is now. Then archive the next build with the full suites, schema check (live) and release check. One agent session only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ 17 · Gym lookup is back (after H5)
 ```
 One item: people could look up their gym by name and it's gone. Find in git history where gym lookup lived (search, the commit that removed or hid it, and why), then bring it back:
