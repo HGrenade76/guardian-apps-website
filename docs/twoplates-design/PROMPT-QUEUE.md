@@ -462,6 +462,7 @@ Unit tests on a copy of my store as it is now. Then archive the next build with 
 ```
 
 ## ☐ H6 · Clean up the 62 sessions by Hein's decisions (SESSION-AUDIT-5DEC.md), on 20261206.1 or later
+REPLACED 6 Dec by a rule (Hein): remove lifting sessions under 45 min and runs under 19 min. Lifting length = first to last done set (so runaway timers don't keep junk; kept ones get trimmed). Shared Core "done set" rule (ticked with reps; PRs need load) fixes the prefilled flaw (HomeHousehold.swift:133). Confirm screen lists every session with a per-session Keep switch. Edge cases for Hein: 54 (20 Nov Legs, 6 min logged, Garmin 50 min), 62 (5 Dec run 13 min), 17 and 49 (he said remove).
 ```
 One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, from my decisions in docs/design/SESSION-AUDIT-5DEC.md (copy it from design-drop). Session numbers are the rows of the audit I sent from 20261205.2; match each by start time, profile and title, and if any doesn't match exactly one session, change nothing and report.
 1. Keep, untouched: 1, 6, 31, 33, 42, 43, 44, 45, 54, 55, 56, 60, 61, 62.
