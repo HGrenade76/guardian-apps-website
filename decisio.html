@@ -240,10 +240,10 @@
   .web-grid h2 .g{color:var(--gold-2)}
   .web-grid > div > p{color:var(--muted);font-size:1rem;line-height:1.65;margin-bottom:1.4rem}
   .web-cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
-  .browser{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#1B2333;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
-  .browser-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1B2333}
-  .browser-bar i{width:10px;height:10px;border-radius:50%;background:#3A4458}
-  .browser-bar span{margin-left:10px;font-size:.72rem;color:#8A93A6;background:#1C1C1E;border-radius:6px;padding:3px 10px}
+  .browser{border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#1C1C1E;box-shadow:0 40px 70px -30px rgba(0,0,0,.8)}
+  .browser-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#1C1C1E}
+  .browser-bar i{width:10px;height:10px;border-radius:50%;background:#3A3A3C}
+  .browser-bar span{margin-left:10px;font-size:.72rem;color:#A1A09B;background:#2C2C2E;border-radius:6px;padding:3px 10px}
   .browser img{display:block;width:100%;height:auto}
 
   @media (max-width:860px){
@@ -562,13 +562,11 @@
       <div class="hero-duo fade d3">
         <div class="phone duo-back">
           <div class="phone-notch"></div>
-          <div class="phone-screen dark"><img src="assets/ph-decisions.webp" alt="DECISIO.ai Decision Log on iPhone in dark mode" width="900" height="1948" loading="eager"></div>
-          <span class="duo-tag">Dark</span>
+          <div class="phone-screen dark"><img src="assets/v27/ph-actions.webp" alt="DECISIO.ai Action Register on iPhone" width="900" height="1948" loading="eager"></div>
         </div>
         <div class="phone dev-glow duo-front">
           <div class="phone-notch"></div>
-          <div class="phone-screen"><img src="assets/light/ph-decisions-light.webp" alt="DECISIO.ai Decision Log on iPhone in light mode — active decisions captured from meetings, each with status and related actions" width="1242" height="2688" loading="eager"></div>
-          <span class="duo-tag">Light</span>
+          <div class="phone-screen dark"><img src="assets/v27/ph-meeting.webp" alt="DECISIO.ai meeting summary on iPhone — the leadership implication, participants and the summary" width="900" height="1948" loading="eager"></div>
         </div>
       </div>
     </div>
@@ -580,75 +578,37 @@
     <div class="show-head">
       <div class="eyebrow">See it in action</div>
       <h2>Every screen, exactly as it looks.</h2>
-      <p class="show-sub">Light or dark — DECISIO follows your iPhone.</p>
-      <div class="theme-tog" role="group" aria-label="Screenshot appearance">
-        <button type="button" data-theme-btn="light" aria-pressed="true"><svg><use href="#i-sun"/></svg>Light</button>
-        <button type="button" data-theme-btn="dark" aria-pressed="false"><svg><use href="#i-moon"/></svg>Dark</button>
-      </div>
+      <p class="show-sub">Shown in dark. DECISIO follows your iPhone’s light or dark setting.</p>
     </div>
     <div class="car-wrap" data-carousel>
       <div class="car-track">
-        <!-- Light mode -->
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-home-light.webp" alt="Home in light mode — one-tap recording, the morning brief, and open, overdue, and decision counts" width="1242" height="2688" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Home</b>Record the meeting. Keep the decisions.</figcaption>
+        <figure class="car-slide">
+          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/v27/ph-home.webp" alt="Home — Start recording under the greeting, the morning brief, open, overdue and decision counts, and actions due" width="900" height="1948" loading="lazy"></div></div>
+          <figcaption class="car-cap"><b>Home</b>Know what's due before you walk in.</figcaption>
         </figure>
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-ask-light.webp" alt="Ask My Work in light mode — search across meetings, decisions, and actions in plain English" width="1242" height="2688" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Ask My Work</b>Question months of meetings in plain English.</figcaption>
+        <figure class="car-slide">
+          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/v27/ph-meeting.webp" alt="A meeting — the leadership implication, participants, counts of actions, decisions and risks, and the summary" width="900" height="1948" loading="lazy"></div></div>
+          <figcaption class="car-cap"><b>Meeting</b>Every meeting, boiled down to what matters.</figcaption>
         </figure>
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-actions-light.webp" alt="Action Register in light mode — open actions with owners, due dates, and status" width="1242" height="2688" loading="lazy"></div></div>
+        <figure class="car-slide">
+          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/v27/ph-recording.webp" alt="Recording — a live timer and waveform, with the recording shown on the lock screen" width="900" height="1948" loading="lazy"></div></div>
+          <figcaption class="car-cap"><b>Record</b>Hit record and stay in the conversation.</figcaption>
+        </figure>
+        <figure class="car-slide">
+          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/v27/ph-actions.webp" alt="Action Register — the most overdue item up top, counts, filters and every open action with its owner and date" width="900" height="1948" loading="lazy"></div></div>
           <figcaption class="car-cap"><b>Action Register</b>Every commitment gets an owner and a date.</figcaption>
         </figure>
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-edit-action-light.webp" alt="Edit Action in light mode — pick the owner from the meeting’s participants, set a due date and status" width="1242" height="2688" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Assign in one tap</b>The right owner, straight from the meeting.</figcaption>
+        <figure class="car-slide">
+          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/v27/ph-people.webp" alt="Meeting prep — contacts from your meetings with how many open actions each one owes" width="900" height="1948" loading="lazy"></div></div>
+          <figcaption class="car-cap"><b>Who owes what</b>Know who owes you what before the 1:1.</figcaption>
         </figure>
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-weekly-light.webp" alt="Monday Mandate in light mode — the week’s sessions, decisions, actions, and what needs attention" width="1242" height="2688" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Monday Mandate</b>Where everything stands, before anyone asks.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-brief-light.webp" alt="Morning Brief in light mode — the one thing to focus on today and what’s overdue" width="1242" height="2688" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Morning Brief</b>Your day, before it starts.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-session-light.webp" alt="Session in light mode — participants, audio playback, and an AI summary of the meeting" width="1242" height="2688" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Session</b>Record, transcribe, and summarize in a tap.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="light">
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen"><img src="assets/light/ph-siri-light.webp" alt="Siri &amp; Shortcuts in light mode — start recording, read open actions, and hear today’s decisions by voice" width="1242" height="2688" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Siri &amp; Shortcuts</b>Start recording with your voice.</figcaption>
-        </figure>
-        <!-- Dark mode -->
-        <figure class="car-slide" data-theme="dark" hidden>
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/ph-decisions.webp" alt="Decision Log in dark mode — active decisions with status and related actions" width="900" height="1948" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Decision Log</b>Every decision, with the person who owns it.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="dark" hidden>
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/ph-ask.webp" alt="Ask My Work in dark mode — search across meetings, decisions, and actions in plain English" width="900" height="1948" loading="lazy"></div></div>
+        <figure class="car-slide">
+          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/v27/ph-ask.webp" alt="Ask My Work — counts across sessions, decisions and actions, with suggested questions" width="900" height="1948" loading="lazy"></div></div>
           <figcaption class="car-cap"><b>Ask My Work</b>Question months of meetings in plain English.</figcaption>
         </figure>
-        <figure class="car-slide" data-theme="dark" hidden>
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/ph-prep.webp" alt="Plan Meeting in dark mode — meeting type, agenda items, and open actions pulled from past sessions" width="900" height="1948" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Meeting Prep</b>Walk in with the agenda already built.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="dark" hidden>
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/ph-actions.webp" alt="Action Register in dark mode — open actions with owners, due dates, and status" width="900" height="1948" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Action Register</b>Every commitment gets an owner and a date.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="dark" hidden>
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/ph-weekly.webp" alt="Monday Mandate in dark mode — the week’s summary, decisions, and what needs attention" width="900" height="1948" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Monday Mandate</b>Where everything stands, before anyone asks.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="dark" hidden>
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/ph-session.webp" alt="Meeting in dark mode — the leadership implication, participants, counts of actions, decisions and risks, and the summary" width="900" height="1948" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Session</b>Record, transcribe, and summarize in a tap.</figcaption>
-        </figure>
-        <figure class="car-slide" data-theme="dark" hidden>
-          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/ph-prep-preview.webp" alt="Agenda preview in dark mode — a clean, shareable agenda generated for the meeting" width="900" height="1948" loading="lazy"></div></div>
-          <figcaption class="car-cap"><b>Agenda preview</b>A clean agenda, ready to send.</figcaption>
+        <figure class="car-slide">
+          <div class="phone"><div class="phone-notch"></div><div class="phone-screen dark"><img src="assets/v27/ph-sessions.webp" alt="Sessions — the latest meeting, search and filters, and every session grouped by day" width="900" height="1948" loading="lazy"></div></div>
+          <figcaption class="car-cap"><b>Sessions</b>Find any meeting in seconds.</figcaption>
         </figure>
       </div>
       <div class="car-nav">
@@ -784,7 +744,7 @@
       </div>
       <div class="browser">
         <div class="browser-bar"><i></i><i></i><i></i><span>gap-apps.com/decisio/app</span></div>
-        <img src="assets/decisio-web-today.webp" alt="DECISIO on the web — the Today view with open and overdue actions, the follow-through card, what needs attention and recent meetings" width="2880" height="1800" loading="lazy">
+        <img src="assets/v27/web-today.webp" alt="DECISIO on the web — Today with the dark briefing header, open and overdue actions, the follow-through card, what needs attention and recent meetings" width="2880" height="1800" loading="lazy">
       </div>
     </div>
   </div>
