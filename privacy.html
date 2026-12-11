@@ -203,7 +203,7 @@
   <p style="color:var(--muted);font-size:0.95rem;max-width:600px;margin-top:0.8rem;">How Guardian Apps LLC collects, uses, and protects your information across all Guardian mobile applications and services.</p>
   <div class="meta">
     <div class="meta-item">Effective Date: <span>November 9, 2025</span></div>
-    <div class="meta-item">Last Updated: <span>December 6, 2026</span></div>
+    <div class="meta-item">Last Updated: <span>December 10, 2026</span></div>
     <div class="meta-item">Controller: <span>Guardian Apps LLC</span></div>
   </div>
 </div>
@@ -229,9 +229,9 @@
       <li><a href="#s12">12. Device Permissions</a></li>
       <li><a href="#s13">13. Subscriptions</a></li>
       <li><a href="#s14">14. MileGuard</a></li>
-      <li><a href="#s15">15. Children's Privacy</a></li>
-      <li><a href="#s21">21. Policy Changes</a></li>
-      <li><a href="#s24">24. Contact Us</a></li>
+      <li><a href="#s15">15. TwoPlates</a></li><li><a href="#s16">16. Children's Privacy</a></li>
+      <li><a href="#s17">17. Policy Changes</a></li>
+      <li><a href="#s18">18. Contact Us</a></li>
     </ul>
   </aside>
   <main class="content">
@@ -290,11 +290,11 @@
       <p>DECISIO.ai does not require or collect location data for its core features. If a future feature uses location, it will be requested only with your explicit, affirmative consent and can be revoked at any time through your device settings.</p>
       <p>MileGuard uses location to record the drives in your mileage log. How that data is handled is set out in Section 14 and in the <a href="mileguard/privacy/">MileGuard Privacy Policy</a>.</p>
       <h3>2.4 Device and Technical Identifiers</h3>
-      <ul><li>App-generated unique identifiers</li><li>Device type, operating system, and version information</li><li>IP address (collected automatically by servers processing your requests)</li></ul>
+      <ul><li>App-generated unique identifiers</li><li>Device type, operating system, and version information</li><li>IP address (collected automatically by servers processing your requests)</li><li>For DECISIO.ai's free plan, an Apple DeviceCheck token. It lets our server confirm a request comes from a genuine Apple device and count the free plan's monthly analyses, without identifying you</li></ul>
       <h3>2.5 Purchase and Subscription Data</h3>
       <p>In-app purchase and subscription history is processed by the respective app store. We do not receive or store payment card information or bank account details.</p>
       <h3>2.6 Usage and Diagnostics Data</h3>
-      <ul><li>Feature usage analytics</li><li>Crash logs, error reports, and performance diagnostics</li><li>Session duration and frequency of use</li></ul>
+      <p>Our apps do not include analytics, advertising or crash-reporting SDKs. If you have chosen in your device settings to share analytics with app developers, Apple gives us aggregated usage statistics and crash reports under Apple's terms. We use them only to fix problems and improve the apps.</p>
       <h3>2.7 AI Analysis Data</h3>
       <p>Meeting transcripts and text you voluntarily submit for AI-powered analysis, and the AI-generated outputs (summaries, decisions, action items, and briefs) derived from them.</p>
       <h3>2.8 Speaker Labels and Your Voiceprint</h3>
@@ -359,7 +359,7 @@
       <div class="section-num">Section 8</div>
       <h2>Data Sharing</h2>
       <div class="highlight-box"><p>We do not sell, rent, or trade your personal information to any third party for monetary or other valuable consideration.</p></div>
-      <p>We may share personal data with Apple Inc. (for app-store and iCloud services), AI service providers (limited to the meeting transcripts you submit for analysis), cloud infrastructure providers, analytics providers (aggregated/de-identified data only), our newsletter email delivery provider (limited to the email address of subscribers who opt in), and legal/regulatory authorities when required by law.</p>
+      <p>We may share personal data with Apple Inc. (for app-store and iCloud services), AI service providers (limited to the meeting transcripts you submit for analysis), cloud infrastructure and hosting providers that run our servers, our newsletter email delivery provider (limited to the email address of subscribers who opt in), and legal/regulatory authorities when required by law.</p>
     </div>
     <div class="legal-section" id="s9">
       <div class="section-num">Section 9</div>
@@ -400,7 +400,7 @@
     <div class="legal-section" id="s12">
       <div class="section-num">Section 12</div>
       <h2>Device Permissions</h2>
-      <p>Depending on the app, we may request access to: Microphone, Speech Recognition, Calendar, Notifications, Files, Location, Motion &amp; Fitness, Camera (for receipt photos) and Contacts (to pick a vehicle's usual driver). Each permission is requested only when the associated feature is accessed and can be revoked at any time in your device settings.</p>
+      <p>Each app asks only for the permissions its features need:</p><ul><li><strong>DECISIO.ai:</strong> Microphone and Speech Recognition (to record and transcribe), Calendar (to show meetings and link recordings to them), Contacts (to pick meeting participants and action owners), Face ID (to lock the app), Notifications, and adding to Photos (if you save something there)</li><li><strong>MileGuard:</strong> Location, Motion &amp; Fitness, Camera and Photos (for receipts), Contacts (to pick a vehicle's usual driver), Files and Notifications</li><li><strong>TwoPlates:</strong> Apple Health and Notifications</li></ul><p> Each permission is requested only when the associated feature is accessed and can be revoked at any time in your device settings.</p>
     </div>
     <div class="legal-section" id="s13">
       <div class="section-num">Section 13</div>
@@ -420,23 +420,35 @@
         <li><strong>Location while you drive.</strong> MileGuard asks for "Always" location access so it can record each drive's route and distance when the app is closed. It records only during a drive. Motion data, used to tell when you start and stop driving, stays on your iPhone.</li>
         <li><strong>Stored with you.</strong> Drives, routes, purposes, tolls, parking, meals, fuel, car costs, receipt photos, vehicles (including plate and VIN), places and settings are stored on your iPhone and in your private iCloud. We cannot see them.</li>
         <li><strong>Files you keep.</strong> If file backup is on, monthly logs and receipts are written to your iCloud Drive, or to a folder you choose such as OneDrive. Those files belong to you and stay if you delete the app.</li>
-        <li><strong>Route checks.</strong> For business drives, the route is sent to our server to check for toll roads, using OpenStreetMap. If driving insights are on, points from the faster parts of a drive are sent to look up posted speed limits. Routes are processed in memory to answer the request and are not stored.</li>
+        <li><strong>Route checks.</strong> For business drives, the route is sent to our server to check for toll roads, using OpenStreetMap. If toll pricing is on, the route may also be sent to Google's Routes API or TollGuru to estimate the toll amount. If driving insights are on, points from the faster parts of a drive are sent to look up posted speed limits. Routes are processed in memory to answer the request and are not stored.</li>
         <li><strong>Device check.</strong> Requests to our server are signed with Apple's App Attest so only the genuine app can use it. No account, name or contact details are involved.</li>
         <li><strong>Nothing else.</strong> No accounts, no advertising, no analytics SDKs, no tracking, and we never sell location data.</li>
       </ul>
     </div>
     <div class="legal-section" id="s15">
       <div class="section-num">Section 15</div>
+      <h2>TwoPlates</h2>
+      <p>TwoPlates is a strength-training app for two people who train together. It is in testing and not yet on the App Store. Before it launches, this section will be expanded with full details. What applies now:</p>
+      <ul>
+        <li><strong>Waitlist.</strong> If you join the waitlist on our website, we keep your email address to tell you when TwoPlates launches. It is held by our newsletter provider, and you can unsubscribe from any email.</li>
+        <li><strong>Stored with you.</strong> Your training syncs through your own iCloud account. We don't keep your workouts on our servers.</li>
+        <li><strong>Apple Health.</strong> Workouts are written to Apple Health only with your permission, which you can turn off at any time in the Health app. Health data is never used for advertising and is never sold.</li>
+        <li><strong>Sharing with your training partner.</strong> You choose what to share with the person you train with. Body metrics stay private unless you share them.</li>
+        <li><strong>Testers.</strong> Testers must be adults. Where a parent trains with a teenager, the parent signs up and sets up the household.</li>
+      </ul>
+    </div>
+    <div class="legal-section" id="s16">
+      <div class="section-num">Section 16</div>
       <h2>Children's Privacy</h2>
       <p>The App is not directed to children under 13 (U.S.) or under 16 (EEA/UK). We do not knowingly collect personal data from children. If you believe a child has provided us with personal data, contact us at <a href="mailto:support@guardian-apps.com">support@guardian-apps.com</a> and we will delete such information promptly.</p>
     </div>
-    <div class="legal-section" id="s21">
-      <div class="section-num">Section 21</div>
+    <div class="legal-section" id="s17">
+      <div class="section-num">Section 17</div>
       <h2>Changes to This Policy</h2>
       <p>When we make material changes, the updated policy will be posted on our website and within the App, and the "Last Updated" date will be revised. Your continued use of the Services after changes are posted constitutes acceptance, except where additional consent is required by law.</p>
     </div>
-    <div class="legal-section" id="s24">
-      <div class="section-num">Section 24</div>
+    <div class="legal-section" id="s18">
+      <div class="section-num">Section 18</div>
       <h2>Contact Us</h2>
       <div class="contact-box">
         <h3>Guardian Apps LLC</h3>
