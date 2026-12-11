@@ -213,3 +213,16 @@ select.sel.sm{height:30px;font-size:12px;padding:0 6px}
 .ap-sec{padding:12px 18px;border-bottom:1px solid #F3F4F6}
 .ap-p{border-left:3px solid var(--c);color:var(--c);font-size:10px;font-weight:800;letter-spacing:1px;padding-left:8px;margin-bottom:6px}
 .ap-i{font-size:13.5px;padding:4px 0 4px 11px}.ap-i small{display:block;color:#9CA3AF;font-size:11px}
+
+/* Briefing band: dark header with gold wave, same as the app's main tabs (Dec 2026) */
+.topbar.band{margin:0 -28px;padding:26px 28px 24px;background:#121212 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70 C150 20 300 110 450 62 S750 10 900 58 S1100 100 1200 40' fill='none' stroke='%23D4A84A' stroke-opacity='.55' stroke-width='2'/%3E%3Cpath d='M0 84 C200 40 350 112 520 74 S820 30 980 72 S1140 96 1200 62' fill='none' stroke='%23D4A84A' stroke-opacity='.25' stroke-width='1.5'/%3E%3C/svg%3E") right bottom/100% 70% no-repeat;color:#F5F4F0;align-items:flex-end}
+.band .band-t{display:flex;flex-direction:column;gap:4px}
+.band .kicker{color:var(--gold);font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.band h1{color:#F5F4F0}
+.band .muted{color:#A1A09B}
+.band .btn{background:#2C2C2E;border-color:#3A3A3C;color:#F5F4F0}.band .btn:hover{background:#3A3A3C}
+.band .btn.primary{background:var(--gold);border-color:var(--gold);color:#121212}.band .btn.primary:hover{background:#E0B85E}
+.band .search,.band .sel{background:#1C1C1E;border-color:#3A3A3C;color:#F5F4F0}
+.band .search input{color:#F5F4F0}.band .search input::placeholder{color:#8E8D88}
+.main>.topbar.band:first-child{margin-top:-24px}
+@media (max-width:760px){.topbar.band{margin:0 -14px;padding:20px 14px 18px}.main>.topbar.band:first-child{margin-top:-18px}}

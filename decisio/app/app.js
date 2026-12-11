@@ -794,7 +794,7 @@
     const hello = new Date().getHours() < 12 ? "Good morning" : new Date().getHours() < 17 ? "Good afternoon" : "Good evening";
     const first = (S.user || "").split(" ")[0];
     return `
-      <div class="topbar"><h1>${esc(hello)}${first && first !== "Signed" && !S.demo ? ", " + esc(first) : ""}</h1><span class="muted">${esc(new Date().toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }))}</span></div>
+      <div class="topbar band"><div class="band-t"><small class="kicker">${esc(new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }))}</small><h1>${esc(hello)}${first && first !== "Signed" && !S.demo ? ", " + esc(first) : ""}</h1></div></div>
       <div class="stats">
         <a class="stat" href="#/actions/open"><b class="num">${S.actions.filter(isOpenOnly).length}</b><span>Open actions</span></a>
         <a class="stat ${over.length ? "alert" : ""}" href="#/actions/overdue"><b class="num">${over.length}</b><span>Overdue</span></a>
@@ -934,7 +934,7 @@
     const rows = actionsFiltered();
     const sel = S.actions.find((a) => a.rec === S.selectedAction) || (S.archived || []).find((a) => a.rec === S.selectedAction);
     return `
-      <div class="topbar"><h1>Actions</h1>
+      <div class="topbar band"><div class="band-t"><small class="kicker">Action register</small><h1>Actions</h1></div>
         <div class="right">${searchBox("Search actions")}
           <select class="sel" id="owner"><option value="">Everyone</option>${owners.map((o) => `<option ${o === S.owner ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>
           ${S.filter === "overdue" && counts.overdue && !S.review ? '<button class="btn" data-review>Review one by one</button>' : ""}
@@ -1163,7 +1163,7 @@
     const rows = meetings().filter((s) => has(q, s.title, s.participants, s.summary, s.themes));
     const s = S.selected && sess(S.selected);
     return `
-      <div class="topbar"><h1>Meetings</h1><div class="right">${refreshBtn()}${searchBox("Search meetings, people, topics")}</div></div>
+      <div class="topbar band"><div class="band-t"><small class="kicker">Sessions</small><h1>Meetings</h1></div><div class="right">${refreshBtn()}${searchBox("Search meetings, people, topics")}</div></div>
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.map(sessionRow).join("") : '<div class="empty">No meetings match.</div>'}</div></div>
         <div class="card">${s ? sessionDetail(s) : '<div class="empty">Pick a meeting to see the summary, actions and transcript.</div>'}</div>
@@ -1365,7 +1365,7 @@
     const rows = S.decisions.filter((d) => (S.filter === "all" || d.status === S.filter) && has(q, d.text, d.tags, d.notes, (sess(d.session) || {}).title));
     const sel = S.decisions.find((d) => d.rec === S.selectedDecision);
     return `
-      <div class="topbar"><h1>Decisions</h1><div class="right">${searchBox("Search decisions")}<button class="btn primary" data-new-decision>New decision</button></div></div>
+      <div class="topbar band"><div class="band-t"><small class="kicker">Decision log</small><h1>Decisions</h1></div><div class="right">${searchBox("Search decisions")}<button class="btn primary" data-new-decision>New decision</button></div></div>
       <div class="tabs">${tabs.map((k) => `<a href="#/decisions/${k}" class="${S.filter === k ? "on" : ""}">${k === "all" ? "All" : k}<i>${count(k)}</i></a>`).join("")}</div>
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map(decisionRow).join("") : '<div class="empty">No decisions here.</div>'}</div>
@@ -1670,7 +1670,7 @@
         ${x.custom != null ? `<button type="button" class="btn sm" data-prep-remove="${x.custom}" aria-label="Remove">×</button>` : ""}</div>`).join("")}</div>`;
     };
     return `
-      <div class="topbar"><h1>Meeting prep</h1><div class="right"><button class="btn" data-prep-reset>Start over</button></div></div>
+      <div class="topbar band"><div class="band-t"><small class="kicker">Meeting prep</small><h1>Plan a meeting</h1></div><div class="right"><button class="btn" data-prep-reset>Start over</button></div></div>
       <div class="split">
         <div class="card"><div class="detail">
           <div><h3>Who are you meeting?</h3>
