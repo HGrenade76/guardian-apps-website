@@ -57,6 +57,7 @@
 
   // IRS standard rates by effective date. Same table as the app (Compliance/IRSRates.swift).
   const RATES = [
+    { from: "2024-01-01", business: 0.67, medical: 0.21, charity: 0.14 },
     { from: "2025-01-01", business: 0.70, medical: 0.21, charity: 0.14 },
     { from: "2026-01-01", business: 0.725, medical: 0.205, charity: 0.14 },
     { from: "2026-07-01", business: 0.76, medical: 0.235, charity: 0.14 },
@@ -1326,9 +1327,10 @@
     const ex = S.expenses.filter((x) => inP(x.date) && (!R.vehicle || x.vehicleId === R.vehicle));
     const fu = S.fuel.filter((x) => inP(x.date) && (!R.vehicle || x.vehicleId === R.vehicle));
     const actualCosts = ex.reduce((a, x) => a + x.amount, 0) + fu.reduce((a, x) => a + x.cost, 0);
+    const loanInterest = ex.filter((x) => x.kind === "loanInterest").reduce((a, x) => a + x.amount, 0);
     const claimMileage = custom ? s.business * custom : s.deduction;
     const claim = claimMileage + s.tolls + s.parking + s.meals;
-    return { p, trips, listed, s, claimRate, claim, ex, fu, actualCosts, R, custom, claimMileage };
+    return { p, trips, listed, s, claimRate, claim, ex, fu, actualCosts, loanInterest, R, custom, claimMileage };
   }
 
   const amountFor = (t, D) => D.R.kind === "claim" && D.custom ? (t.meters / MI) * D.custom : amt(t);
@@ -1387,6 +1389,7 @@
           <tr><td>Business use</td><td>${num(s.pct)}%</td></tr>
           <tr><td>Standard mileage deduction</td><td>${money(s.deduction)}</td></tr>
           <tr><td>Business tolls and parking</td><td>${money(s.tolls + s.parking)}</td></tr>
+          ${D.loanInterest ? `<tr><td>Business share of car loan interest (allowed with either method)</td><td>${money(D.loanInterest * businessShare)}</td></tr>` : ""}
           <tr><td>Fuel and car costs logged</td><td>${money(D.actualCosts)}</td></tr>
           <tr><td>Business share of logged costs (actual method, before depreciation)</td><td>${money(D.actualCosts * businessShare)}</td></tr>
           <tr><td>Business meals (${s.mealCount}) · 50% deductible</td><td>${money(s.mealsDeductible)}</td></tr>
