@@ -404,7 +404,7 @@ One item, two blockers on 20261204.1 from TestFlight. Correction first: the pers
 Tests for each. Then archive the next build (new number, Review scheme, both containers), full suites, schema check (live) and release check; STOP in Organizer with the build number. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone.
 ```
 
-## ☐ M · Move TwoPlates out of iCloud Drive to ~/Developer/TwoPlates (asked 5 Dec; go 12 Dec, right after 20261206.2 is archived). Afterwards Hein shares ~/Developer/TwoPlates/twoplates-ios in Remote Control so the design session can connect
+## ☑ M · Moved to ~/Developer/TwoPlates on 12 Dec (a7476e20, HEAD 725240fb same as before, fsck OK, Core 1528/0, Debug sim build OK). Old iCloud folders renamed "(moved to Developer 12 Dec)", delete after 19 Dec. GitHub: scripts/push-backup.sh (filtered copy, fast-forward only, secret scan, redesign-2026 only; --push when Hein says push). Open: codesign on a no-xattr copy of 20261206.2, rerun HealthWrite, InviteFlow, SyncAndInvites, Update18Groups67 from the new folder
 ```
 One item: move all TwoPlates folders out of iCloud Drive so the repo can be backed up to GitHub properly and codesign stops breaking.
 1. Before anything: commit or stash nothing new; report git status, the current folder paths of twoplates-ios, Tools and Backups, and their sizes. Quit Xcode and the Simulator.
