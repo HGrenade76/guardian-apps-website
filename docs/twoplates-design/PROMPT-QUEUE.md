@@ -475,7 +475,7 @@ One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, fro
 Unit tests on a copy of my store's shape. Then archive the next build (untick Manage Version and Build Number; name the commit). One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 18 · Together sessions: each person finishes on their own (found 3 Dec)
+## ☑ 18 · Together sessions: each person finishes on their own — e9f4a0eb (same phone; tests on Fix A). Follow-ups 18-fix (Health only for the phone's owner) and 18b (two phones)
 ```
 One item. On 3 Dec I trained with Lenaigh, switching between us. When I finished mine, the whole session ended (hers shows "ended early") and the session didn't show as trained together. Fix:
 1. In a together session, Finish offers "Finish mine" (the other person carries on, their screen stays) and "Finish for both". The session ends when the last person finishes.
@@ -483,6 +483,16 @@ One item. On 3 Dec I trained with Lenaigh, switching between us. When I finished
 3. Switching between people keeps each person's current exercise, set and rest timer (H1's rule per entry, now per person).
 4. If the app is closed or the phone locks, both people's progress is kept and the session resumes for whoever isn't finished.
 Tests: two people, finish one then the other; finish for both; lock and resume. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 18-fix · Only the phone's owner goes to this phone's Apple Health and Strava (13 Dec)
+```
+One item. Ruling: a session goes to this phone's Apple Health and Strava only if it belongs to this phone's own person. When Lenaigh (or anyone else) finishes her own session on my phone, by her Finish or by Finish for both, nothing of hers is written to my Health or Strava: no workout, heart rate, energy or route. Her session still saves in TwoPlates and syncs to the household. Check every Health and Strava write path (finish, Finish mine, Finish for both, the 30-minute auto-save, cardio and runs, edits after saving) and route them through one check. Teens never go to anyone's Health. Tests for each path with two people on one phone. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 18b · Together across two phones: the host finishing doesn't end the other phone's view (13 Dec)
+```
+One item. Across two phones, when the host finishes, the other phone's shared live view closes while their own workout carries on. Make it match one phone: the other phone keeps its live view and shows "Hein finished · 58 min, 18 sets" in the strip; the shared session ends when the last person finishes on either phone; each person's summary says "Trained together with <name>" when both logged a set. If the host's phone goes offline, the other phone carries on and syncs when it's back. Tests with two simulators or the existing two-phone test setup. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
 ## ☐ 17 · Gym lookup is back (after H5)
