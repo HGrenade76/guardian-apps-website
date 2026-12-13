@@ -485,7 +485,7 @@ One item. On 3 Dec I trained with Lenaigh, switching between us. When I finished
 Tests: two people, finish one then the other; finish for both; lock and resume. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ 18-fix · Only the phone's owner goes to this phone's Apple Health and Strava — 2fa52337. Correction sent: keep the 15 Nov teen rule (own phone, limited fields); extend the check to water, nutrition and body writes; list and offer to remove other people's workouts already in this Health
+## ☑ 18-fix · Only the phone's owner goes to this phone's Apple Health and Strava — 2fa52337, add46f96. Done: keep the 15 Nov teen rule (own phone, limited fields); extend the check to water, nutrition and body writes; list and offer to remove other people's workouts already in this Health
 ```
 One item. Ruling: a session goes to this phone's Apple Health and Strava only if it belongs to this phone's own person. When Lenaigh (or anyone else) finishes her own session on my phone, by her Finish or by Finish for both, nothing of hers is written to my Health or Strava: no workout, heart rate, energy or route. Her session still saves in TwoPlates and syncs to the household. Check every Health and Strava write path (finish, Finish mine, Finish for both, the 30-minute auto-save, cardio and runs, edits after saving) and route them through one check. Teens never go to anyone's Health. Tests for each path with two people on one phone. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
@@ -584,6 +584,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 ## Questions for the review panel
 - Teens: the goals Get fitter and Train for a sport (§4 teen row; sets and reps from the teen table; power moves only bodyweight jump or bound, carry or swing). Held off for teens until signed off.
 - Teens: box jumps as a power move (pending).
+- Teens and Apple Health (13 Dec): the 15 Nov rule (own phone; time, effort and heart rate only) is still pending. New and stricter, for the panel to note: a teen's meals write no nutrition to Health even on their own phone; a teen's watch doesn't start its own Health workout (it would add energy and distance).
 - Teens: show "vs last time: +2 reps" (reps only, never load or 1RM) on the session overview? Currently off for teens.
 
 ## Hein's own tasks
