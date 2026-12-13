@@ -485,7 +485,7 @@ One item. On 3 Dec I trained with Lenaigh, switching between us. When I finished
 Tests: two people, finish one then the other; finish for both; lock and resume. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 18-fix · Only the phone's owner goes to this phone's Apple Health and Strava (13 Dec)
+## ◐ 18-fix · Only the phone's owner goes to this phone's Apple Health and Strava — 2fa52337. Correction sent: keep the 15 Nov teen rule (own phone, limited fields); extend the check to water, nutrition and body writes; list and offer to remove other people's workouts already in this Health
 ```
 One item. Ruling: a session goes to this phone's Apple Health and Strava only if it belongs to this phone's own person. When Lenaigh (or anyone else) finishes her own session on my phone, by her Finish or by Finish for both, nothing of hers is written to my Health or Strava: no workout, heart rate, energy or route. Her session still saves in TwoPlates and syncs to the household. Check every Health and Strava write path (finish, Finish mine, Finish for both, the 30-minute auto-save, cardio and runs, edits after saving) and route them through one check. Teens never go to anyone's Health. Tests for each path with two people on one phone. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
