@@ -495,7 +495,7 @@ One item. Ruling: a session goes to this phone's Apple Health and Strava only if
 One item. Across two phones, when the host finishes, the other phone's shared live view closes while their own workout carries on. Make it match one phone: the other phone keeps its live view and shows "Hein finished · 58 min, 18 sets" in the strip; the shared session ends when the last person finishes on either phone; each person's summary says "Trained together with <name>" when both logged a set. If the host's phone goes offline, the other phone carries on and syncs when it's back. Tests with two simulators or the existing two-phone test setup. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☑ 17 · Gym lookup is back — 83d844f7 (lost in 7ce3e8d5's three-card onboarding, 25 Oct; household only, not circles, decided 14 Dec). 17-fix ae2d9741: first-run kit from the found gym, captures in Tools/agent-shots/gym, button outline 5.45:1. Next: all first-run chip outlines to ≥ 3:1 (were 1.84:1)
+## ☑ 17 · Gym lookup is back — 83d844f7 (lost in 7ce3e8d5's three-card onboarding, 25 Oct; household only, not circles, decided 14 Dec). 17-fix ae2d9741: first-run kit from the found gym, captures in Tools/agent-shots/gym, button outline 5.45:1. First-run outlines 7e0427de: one shared token, lowest 1.13:1 → 4.58:1; OnboardingCheckRenders removed
 ```
 One item: people could look up their gym by name and it's gone. Find in git history where gym lookup lived (search, the commit that removed or hid it, and why), then bring it back:
 1. Me › My gym and the set-up screen "Where you train" (Gym) get "Find your gym": a search by name or address with Apple Maps search (MapKit local search, no API key, no partner approval), nearest first when location is allowed (When In Use only, asked at that moment, works without it by typing a town).
@@ -503,6 +503,49 @@ One item: people could look up their gym by name and it's gone. Find in git hist
 3. Buddies who pick the same gym see "Also trains here: Landi" only inside the household or circle, never public.
 4. No gym names in exercise names. Teens: location never shown to anyone outside their household.
 Tests: search with no location, pick and save, same-gym line. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ W1 · Set-up: one question per screen, everywhere (workout issue 6)
+```
+One item. "Your training · Step 2 of 4" (the older set-up, from Me › More settings › Start set-up again, and anywhere else it still shows) asks five things on one screen. Spec 35 decided one question per screen. Make every set-up path use the first-run cards (with the 7e0427de outlines and gym lookup), in this order: Level; Where you train (Gym preselects a full gym, "Find your gym", kit behind "Change kit"; Home and Both show the kit chips); Training days; What you wear (Apple Watch only if the watch app ships, "Heart-rate strap", "Just my phone"). Keep "Fine-tune later in Me › My gym". Answers already given are kept and shown selected; re-running set-up never resets logged data, programs or the household. Remove the old multi-question screen and its code once nothing reaches it. Teens: same cards, teen rules unchanged. Tests: every entry point opens the cards; answers kept; nothing reset. Captures Light and Dark to Tools/agent-shots/setup/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ W2 · Skip or change today's day (workout issue 3)
+```
+One item. Home's "Next in your program" card and each day on Train get "Change" with:
+1. Swap with another day this week (lists the remaining days with their minutes).
+2. Something easier instead (same minutes and zone on another machine or a walk for cardio; same muscles at lighter load for lifting).
+3. Shorter version (20, 30 or 45 min with the single time estimator).
+4. Skip today (marked skipped, not missed; no guilt copy).
+Rules: a swap reorders within the week and never puts two hard leg days or two long runs back to back; a skipped day is not carried into next week (no doubling up); after 2 skips in one week offer "Move the rest of the week" (the program's extra-weeks setting), never automatically. Store it in the planned week's existing data if possible; if it needs a new stored field, STOP and say so first (CloudKit deploy). Same for teens. Add the rule to docs/periodisation-engine-spec.md (I'll mirror it to the website copy). Tests for each choice and each rule. Captures Light and Dark to Tools/agent-shots/change-day/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ W3 · Built and Quick start workouts count (workout issue 4)
+```
+One item. Every built or Quick start session always counts toward the week: sessions this week, streak, week balance and muscle sets. It also counts as a program day when it covers that day: at least about 70 % of the planned day's hard sets land on the same muscle groups (lifting), or the same minutes and zone (cardio).
+1. Matches today's day: mark it "Done your way".
+2. Matches another day this week: ask once at the end "Count it as Thursday's Legs?" (uses W2's swap).
+3. Matches nothing: it's an extra and the next program day stays next; if it hit muscles planned in the next 48 h, suggest the lighter version of that day.
+Lifting never counts as a run day and the other way round. Program lifts only progress when that lift was actually done (done-set rule). Copy: replace "Today's program stays untouched" with "It counts toward your week, and as a program day if it covers one." The finish summary says what it counted as, with Undo. No new stored field if possible; else STOP first. Add the rule to docs/periodisation-engine-spec.md. Tests for the 70 % match, each case and Undo. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ W4 · Quick start: per-person panels and a proper lineup (workout issue 1)
+```
+One item. Quick start's preview (Pull, 45 min, two people) is a plain text list, and the lineup is wrong: my Pull had two curls (Kettlebell Curl and Barbell Curl) and no vertical pull; Lenaigh's had two curls and Dumbbell Upright Row (a shoulder move).
+1. Lineup rules in Core, for Quick start and any generated day: Pull = a vertical pull, a row, a rear-delt move, then at most one biceps move per 45 min; Push = a horizontal press, a vertical press, a chest or shoulder accessory, at most one triceps move per 45 min; Legs = a squat or leg-press pattern, a hinge, a single-leg move, then hamstring or calf. Never two from one swap group (8c-fix). Upright rows never in Pull. Teens: teen table and teen-safe moves only.
+2. Layout: one panel per person (Spec 37 panel, or the current card until item 15), each with exercise thumbnails, sets × reps right-aligned, and that person's minutes.
+Tests: lineups for Pull, Push and Legs at 30, 45 and 60 min for adult and teen, no duplicates, rules hold. Captures to Tools/agent-shots/quick-start/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ W5 · Connections: launch only what can ship now (workout issue 2)
+```
+One item. Me › Connections lists things that need partner approval. Launch list:
+1. Keep Apple Health.
+2. Bluetooth heart-rate sensor (the standard BLE Heart Rate profile: Polar, Wahoo, Garmin, Coros and WHOOP broadcast; no API approval).
+3. Apple Watch only if the watch app ships in this version; otherwise hide it (Watch heart rate still arrives through Health).
+4. Remove the "Soon" list (Strava, Garmin Connect, Polar Flow, WHOOP, Oura, Withings, Coros, Suunto). Replace it with one line: "Use Garmin, Polar, WHOOP, Oura, Withings, Coros or Suunto? Turn on their Apple Health sync and TwoPlates reads it from there."
+5. Strava stays behind the review switch until Strava approves the app; never shown in Release builds.
+Match NARRATIVE §4: no Garmin, Strava or Watch promises. Check website copy, App Store text drafts and in-app copy for promises and list them. Tests: Release build shows only the launch list. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
 ## ◐ 11b · Earlier household a45e998b — rewritten by id 14 Dec and built in 20261213.2 (676f271e): moves Hein's own entries to real Hein, removes a45e998b and the share strays, behind one confirm on the phone. Waits on Hein running it after the session clean-up
