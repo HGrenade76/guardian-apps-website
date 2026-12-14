@@ -520,7 +520,7 @@ One item. Home's "Next in your program" card and each day on Train get "Change" 
 Rules: a swap reorders within the week and never puts two hard leg days or two long runs back to back; a skipped day is not carried into next week (no doubling up); after 2 skips in one week offer "Move the rest of the week" (the program's extra-weeks setting), never automatically. Store it in the planned week's existing data if possible; if it needs a new stored field, STOP and say so first (CloudKit deploy). Same for teens. Add the rule to docs/periodisation-engine-spec.md (I'll mirror it to the website copy). Tests for each choice and each rule. Captures Light and Dark to Tools/agent-shots/change-day/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ W3 · Built and Quick start workouts count (workout issue 4)
+## ☑ W3 · Built and Quick start workouts count (workout issue 4) — 37a61a8a (3-set threshold for the 48 h suggestion accepted); spec mirrored
 ```
 One item. Every built or Quick start session always counts toward the week: sessions this week, streak, week balance and muscle sets. It also counts as a program day when it covers that day: at least about 70 % of the planned day's hard sets land on the same muscle groups (lifting), or the same minutes and zone (cardio).
 1. Matches today's day: mark it "Done your way".

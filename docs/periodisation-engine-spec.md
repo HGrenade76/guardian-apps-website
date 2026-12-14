@@ -282,3 +282,18 @@ Home's "Next in your program" card and every day on Train have Change, with four
 After two skips in one week the app offers **Repeat this week next week** ("Your program ends one week later, on <date>."); it is never applied automatically. If tapped, the days still to do this week are set aside (not missed) and the program's start moves one week later, so next week repeats this week of the program and the program ends one week later. If a target date is set and the extra week would end the program after it, or make the added week its taper week, the repeat is not offered: the sheet says why and offers only "Keep the week as it is", swapping a day still to do, or making one shorter. A target date already past changes nothing.
 
 Teens get the same four choices; teen caps and sets are unchanged (an easier day is lighter and keeps at least 2 reps in reserve, a shorter day only has fewer exercises, and teen cardio keeps no zone). Review panel sign-off is not required because nothing in this loosens a teen rule.
+
+## Built and Quick start sessions count toward the week (14 Dec 2026, Hein; mirrors the twoplates-ios copy)
+Every built or Quick start session that is finished and trained (lifting: at least one done set) always counts toward the week: sessions this week, streak, week balance and muscle sets. "Sessions this week" is the program days done plus these sessions when they cover no day (the program's days stay the total; stats cap a week at its planned days).
+
+It also counts as a program day when it covers that day:
+- **Lifting:** at least about 70 % of the planned day's hard sets land on the same muscle groups. Each exercise's sets count on each of its primary muscle groups; per group the done sets count up to the sets planned there, so extra sets on one group never make up for another.
+- **Cardio:** at least about 70 % of the planned minutes in the same zone (steady for easy and long runs, hard for intervals).
+- Lifting never covers a cardio day and cardio never covers a lifting day. Conditioning covers nothing. Done, skipped and already-covered days are never covered again.
+
+Then:
+1. It covers today's day: that day is marked "Done your way".
+2. It covers another day still to come this week: asked once, at the end, "Count it as Thursday's Legs?". Yes moves that day onto today with Change's swap (today's day takes its date) and marks it done your way; a move that would put two hard leg days or two long runs back to back is never offered. No keeps it as an extra.
+3. It covers nothing: an extra; the next program day stays next. If it did at least 3 hard sets on a muscle group that a lifting day in the next 48 hours trains, the finish summary suggests that day's lighter version (Change's Something easier); it is never applied unasked.
+
+A covered day is only marked done: a program lift progresses only from its own done sets (the done-set rule), so a lift that was not done does not move. The finish summary says what the session counted as, with Undo; Undo un-marks the day and puts a moved day back on its date. The link is kept on the covered day in the week's existing plan data (no new stored field); "asked once" is remembered on the phone. The start screen reads "It counts toward your week, and as a program day if it covers one." Teens: the same rules; nothing here changes a teen load, set or limit.
