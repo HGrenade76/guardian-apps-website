@@ -529,6 +529,8 @@ One item. Every built or Quick start session always counts toward the week: sess
 Lifting never counts as a run day and the other way round. Program lifts only progress when that lift was actually done (done-set rule). Copy: replace "Today's program stays untouched" with "It counts toward your week, and as a program day if it covers one." The finish summary says what it counted as, with Undo. No new stored field if possible; else STOP first. Add the rule to docs/periodisation-engine-spec.md. Tests for the 70 % match, each case and Undo. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☑ B · Build 20261214.1 from 8ac27eaa (Review scheme) — Core 1585 (trademark word in gym search fixed, c2d61e77), app unit 699/0, UI 408 + 1 (DeleteEverything share-sheet wait, fixed 20ac63a1); codesign strict OK, app groups match, share 116/116 live, store: only addGym helper removed, no deploy (recorded 8ac27eaa); release check OK; captures in Tools/agent-shots/day-cover; pushed redesign-2026 at cd2ae9ce. Next: Hein uploads (untick Manage Version and Build Number) and runs H6, 18-fix list, 11b on the phone
+
 ## ☐ W4 · Quick start: per-person panels and a proper lineup (workout issue 1)
 ```
 One item. Quick start's preview (Pull, 45 min, two people) is a plain text list, and the lineup is wrong: my Pull had two curls (Kettlebell Curl and Barbell Curl) and no vertical pull; Lenaigh's had two curls and Dumbbell Upright Row (a shoulder move).
