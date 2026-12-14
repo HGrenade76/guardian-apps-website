@@ -505,7 +505,7 @@ One item: people could look up their gym by name and it's gone. Find in git hist
 Tests: search with no location, pick and save, same-gym line. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ W1 · Set-up: one question per screen, everywhere (workout issue 6)
+## ☑ W1 · Set-up: one question per screen, everywhere (workout issue 6) — 68f4dddd. W1b: first run's wear question uses the same card; Home keeps the saved gym
 ```
 One item. "Your training · Step 2 of 4" (the older set-up, from Me › More settings › Start set-up again, and anywhere else it still shows) asks five things on one screen. Spec 35 decided one question per screen. Make every set-up path use the first-run cards (with the 7e0427de outlines and gym lookup), in this order: Level; Where you train (Gym preselects a full gym, "Find your gym", kit behind "Change kit"; Home and Both show the kit chips); Training days; What you wear (Apple Watch only if the watch app ships, "Heart-rate strap", "Just my phone"). Keep "Fine-tune later in Me › My gym". Answers already given are kept and shown selected; re-running set-up never resets logged data, programs or the household. Remove the old multi-question screen and its code once nothing reaches it. Teens: same cards, teen rules unchanged. Tests: every entry point opens the cards; answers kept; nothing reset. Captures Light and Dark to Tools/agent-shots/setup/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
