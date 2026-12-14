@@ -505,7 +505,7 @@ One item: people could look up their gym by name and it's gone. Find in git hist
 Tests: search with no location, pick and save, same-gym line. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ⛔ 11b · Remove Household 2 and the earlier Lenaigh — ON HOLD: on 20261205.1 "Household 2" is the real household (62 sessions). Rewrite after H5 by household id, not number
+## ◐ 11b · Earlier household a45e998b — rewritten by id 14 Dec and built in 20261213.2 (676f271e): moves Hein's own entries to real Hein, removes a45e998b and the share strays, behind one confirm on the phone. Waits on Hein running it after the session clean-up
 ```
 One item: the last step of the earlier-profile merge. The 5 Dec Copy check (20261204.1, Production, backlog 0) says the earlier Lenaigh is "no (same first name, different full name (Lenaigh now, role adult))", so she is in the current household under her full name. Approved: run this only after "Earlier profile merge: done" shows in Copy check.
 1. Behind a confirm in Me › Settings › iCloud sync › Earlier profile, after a fresh backup copy and only with nothing waiting to upload: remove Household 2 with the earlier Hein and earlier Lenaigh profiles, their 7 old planned weeks, 3 meal plans, 68 shopping items, the buddy pair and its gyms.
