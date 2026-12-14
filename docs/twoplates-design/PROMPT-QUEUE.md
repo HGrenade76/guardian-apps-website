@@ -495,7 +495,7 @@ One item. Ruling: a session goes to this phone's Apple Health and Strava only if
 One item. Across two phones, when the host finishes, the other phone's shared live view closes while their own workout carries on. Make it match one phone: the other phone keeps its live view and shows "Hein finished · 58 min, 18 sets" in the strip; the shared session ends when the last person finishes on either phone; each person's summary says "Trained together with <name>" when both logged a set. If the host's phone goes offline, the other phone carries on and syncs when it's back. Tests with two simulators or the existing two-phone test setup. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 17 · Gym lookup is back (after H5)
+## ☑ 17 · Gym lookup is back — 83d844f7 (lost in 7ce3e8d5's three-card onboarding, 25 Oct; household only, not circles, decided 14 Dec). Follow-up 17-fix: first-run kit from the found gym, captures
 ```
 One item: people could look up their gym by name and it's gone. Find in git history where gym lookup lived (search, the commit that removed or hid it, and why), then bring it back:
 1. Me › My gym and the set-up screen "Where you train" (Gym) get "Find your gym": a search by name or address with Apple Maps search (MapKit local search, no API key, no partner approval), nearest first when location is allowed (When In Use only, asked at that moment, works without it by typing a town).
