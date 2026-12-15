@@ -461,7 +461,7 @@ One item. Copy check on my phone, 6 Dec, after installing 20261205.2. Change and
 Unit tests on a copy of my store as it is now. Then archive the next build with the full suites, schema check (live) and release check. One agent session only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H6 · Clean up the 62 sessions by Hein's decisions (SESSION-AUDIT-5DEC.md), on 20261206.1 or later
+## ◐ H6 · Clean up the 62 sessions — ran 14 Dec 19:50 on 20261214.1 (60 → 17), fix in H6b by Hein's decisions (SESSION-AUDIT-5DEC.md), on 20261206.1 or later
 REPLACED 6 Dec by a rule (Hein): remove lifting sessions under 45 min and runs under 19 min. Lifting length = first to last done set (so runaway timers don't keep junk; kept ones get trimmed). Shared Core "done set" rule (ticked with reps; PRs need load) fixes the prefilled flaw (HomeHousehold.swift:133). Confirm screen lists every session with a per-session Keep switch. 20261206.1 (af583c70) has the clean-up but shows the row on every household and may miss the 5 Dec Keep preset and the 3 Dec match; fixed after it, so run the clean-up only on 20261206.2. ONE-TIME ONLY (Hein, 6 Dec): the 45/19-minute rule is never a product rule; short workouts always count. The button shows only for household 62b2cb27 until done, never runs by itself, and the code goes in item 14's dead-code removal afterwards. Edge cases decided: 54 (20 Nov Legs) and 57 (2 Dec Legs) remove; 62 (5 Dec Long run, 13 min) is real, keep (switch preset to Keep); 17 and 49 remove.
 ```
 One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, from my decisions in docs/design/SESSION-AUDIT-5DEC.md (copy it from design-drop). Session numbers are the rows of the audit I sent from 20261205.2; match each by start time, profile and title, and if any doesn't match exactly one session, change nothing and report.
@@ -474,6 +474,8 @@ One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, fro
 7. Copy check: before and after (sessions 62 → 19, sets, real sets), "Session clean-up: done", and the session audit again.
 Unit tests on a copy of my store's shape. Then archive the next build (untick Manage Version and Build Number; name the commit). One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
+
+## ☐ H6b · Restore from the clean-up backup (14 Dec clean-up removed 4 real sessions, trimmed none, kept 19 Oct Conditioning, 3 Dec not merged; see SESSION-AUDIT-5DEC.md "Result on 20261214.1"). 11b done the same evening
 
 ## ☑ 18 · Together sessions: each person finishes on their own — e9f4a0eb (same phone; tests on Fix A). Follow-ups 18-fix (Health only for the phone's owner) and 18b (two phones)
 ```
@@ -557,7 +559,7 @@ One item. Me › Connections lists things that need partner approval. Launch lis
 Match NARRATIVE §4: no Garmin, Strava or Watch promises. Check website copy, App Store text drafts and in-app copy for promises and list them. Tests: Release build shows only the launch list. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ 11b · Earlier household a45e998b — rewritten by id 14 Dec and built in 20261213.2 (676f271e): moves Hein's own entries to real Hein, removes a45e998b and the share strays, behind one confirm on the phone. Waits on Hein running it after the session clean-up
+## ☑ 11b · Earlier household a45e998b — ran 14 Dec 19:52 on 20261214.1: removed, 15 items moved to Hein, 8 share records deleted; rewritten by id 14 Dec and built in 20261213.2 (676f271e): moves Hein's own entries to real Hein, removes a45e998b and the share strays, behind one confirm on the phone. Waits on Hein running it after the session clean-up
 ```
 One item: the last step of the earlier-profile merge. The 5 Dec Copy check (20261204.1, Production, backlog 0) says the earlier Lenaigh is "no (same first name, different full name (Lenaigh now, role adult))", so she is in the current household under her full name. Approved: run this only after "Earlier profile merge: done" shows in Copy check.
 1. Behind a confirm in Me › Settings › iCloud sync › Earlier profile, after a fresh backup copy and only with nothing waiting to upload: remove Household 2 with the earlier Hein and earlier Lenaigh profiles, their 7 old planned weeks, 3 meal plans, 68 shopping items, the buddy pair and its gyms.

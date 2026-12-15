@@ -24,3 +24,13 @@ Rules for the cleanup tool: backup copy first, nothing waiting to upload, confir
 - 60 sessions, 1222 sets (62 − 3 empty removed by the 8 Dec session check + 10 Dec Upper). 616 done (420 typed, 196 at the suggestion), 606 not done. Apple Health: nothing of anyone else's. Server not counted yet; clean-up and earlier household not run yet.
 - Expected after the one-time rule: 20 kept (rows 1, 3, 6, 7, 9, 13, 17, 28, 30, 39, 40, 41, 42, 46, 52, 53, 57, 58, 59, 60), 40 removed. Five timer-left-running rows to trim: 3 (557 min), 7 (3708), 9 (1187), 13 (1945), 17 (293).
 - Changed by the done-set fix: row 46, Pull 15 Nov, 81 min, now shows 17 sets ticked at the suggestion (it was "0 real of 20" on 6 Dec and Hein removed it then). Ask Hein again on the confirm screen. Row 14, Conditioning 19 Oct, 76 min, no sets: still remove.
+
+## Result on 20261214.1 (14 Dec 19:50 and 19:52)
+- Clean-up: 60 → 17 sessions, 1222 → 421 sets (backup SyncRepair-20261214-195020, 13.4 MB). Server matches (17/421).
+- Wrong against the expected 20:
+  - Removed but real: Oct 6 18:30 Full body A (56 min), Oct 13 04:59 Lower 1 (timer left running), Oct 17 21:15 Upper 1 (22 sets, timer left running), Dec 10 16:18 Upper (46 min, together). The 45-min test used first-to-last done set, not the session.
+  - Kept but decided remove: Oct 19 Conditioning (76 min, no sets).
+  - Trimmed 0: the three kept timer-left-running sessions (Oct 6 20:51, Oct 18 20:47, Oct 25 Chest and arms) still show 557, 1945 and 293 min.
+  - 3 Dec not merged: the code looked for a teen at 17:15, but it's Lenaigh (adult). Hein's 17:04 sets were removed, not moved; 17:15 Hein and Lenaigh not marked together.
+- Earlier household finish: done (backup SyncRepair-20261214-195203). a45e998b removed, 15 items moved to the current Hein, 8 share records deleted.
+- Fix queued as H6b: restore chosen sessions from the clean-up backup, trim, remove 19 Oct Conditioning, mark 3 Dec together.
