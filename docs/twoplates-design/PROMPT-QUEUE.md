@@ -475,7 +475,7 @@ One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, fro
 Unit tests on a copy of my store's shape. Then archive the next build (untick Manage Version and Build Number; name the commit). One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ H6b · Restore from the clean-up backup (14 Dec clean-up removed 4 real sessions, trimmed none, kept 19 Oct Conditioning, 3 Dec not merged; see SESSION-AUDIT-5DEC.md "Result on 20261214.1"). 11b done the same evening
+## ◐ H6b · Restore from the clean-up backup — built 20261214.2 (archive from 87fd699d; restore 2efec79f, schema note 1de9d6e8; no schema change; Core 6, app 17 pass). Expected 17 → 20 (my 21 was wrong). Root causes: (a) span first-to-last done set; (b) trim only when end > last set + 30 min; (c) remove decisions never coded, non-lifting used elapsed time; (d) test data made Lenaigh a teen. Next: Hein uploads, runs Restore, sends Copy check (14 Dec clean-up removed 4 real sessions, trimmed none, kept 19 Oct Conditioning, 3 Dec not merged; see SESSION-AUDIT-5DEC.md "Result on 20261214.1"). 11b done the same evening
 
 ## ☑ 18 · Together sessions: each person finishes on their own — e9f4a0eb (same phone; tests on Fix A). Follow-ups 18-fix (Health only for the phone's owner) and 18b (two phones)
 ```
@@ -629,6 +629,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- Before item 16 (timer trim): editing a set later re-stamps its done time (SessionLogView:371). Keep the first done time; an edit changes load and reps only.
 - UI run setup: grant Reminders access (simctl privacy grant) after erasing the simulator, so the 2 Reminders classes don't fail.
 - The agent didn't say whether it installed the Debug build seen on Hein's phone on 3 Dec; ask once.
 - Stats seed: make its loads rise realistically (a few % a week) so captures don't show +390 %.
