@@ -350,7 +350,7 @@ Share container follow-up. Streak (memberID String, current Int64, best Int64) i
 One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ 11 · Merge the earlier profiles (SYNC-REPAIR-PLAN §9), approved 1 Dec — Hein merge built 65a65769 (runs on the phone from the next build); Lenaigh reason line added; Household 2 removal waits on Hein's answer
+## ☑ 11 · Merge the earlier profiles — done with 11b's finish on 14 Dec. (SYNC-REPAIR-PLAN §9), approved 1 Dec — Hein merge built 65a65769 (runs on the phone from the next build); Lenaigh reason line added; Household 2 removal waits on Hein's answer
 ```
 One item: the earlier-profile merge, approved from the 1 Dec Copy check (build 20261130.1, Production, backlog 0). Make a fresh backup copy first, as on 21 Nov.
 1. Earlier Hein (Household 2) → current Hein: move 2 weight readings, 2 habits, 6 meal logs, 4 water entries, 1 fitness day, 1 program draft and 1 own day. Skip anything that already exists for the same date (and same value) on current Hein. Don't move his 4 old planned weeks; they're stale.
@@ -429,7 +429,7 @@ One item. Ruling: Landi belongs in my household; change the rule safely, reusing
 Unit tests on copies of both stores, plus a join test with an existing household. If it needs a new stored field, STOP and say so first (CloudKit deploy). Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ H5 · STOP-SHIP: 20261205.1 shows the empty household — fixed ace5f7c4, 1502cb75, UI test fixes 584d3adb; build 20261205.2 (TwoPlates-20261205.2-h5.xcarchive, from 584d3adb): UI 392 + 5 fixed, app unit 641/0, schema OK live, release OK, appex only in Extensions, codesign strict OK. Open: Organizer Validate, Hein switches back on the phone, session audit text → docs/SESSION-AUDIT-5DEC.md. A second agent session also archived a 20261205.2 at 21:35: never upload that one
+## ☑ H5 · STOP-SHIP (closed 15 Dec: right household shown since 20261205.2): 20261205.1 shows the empty household — fixed ace5f7c4, 1502cb75, UI test fixes 584d3adb; build 20261205.2 (TwoPlates-20261205.2-h5.xcarchive, from 584d3adb): UI 392 + 5 fixed, app unit 641/0, schema OK live, release OK, appex only in Extensions, codesign strict OK. Open: Organizer Validate, Hein switches back on the phone, session audit text → docs/SESSION-AUDIT-5DEC.md. A second agent session also archived a 20261205.2 at 21:35: never upload that one
 Agent found (5 Dec): no household-picking code changed; the stored "this phone's person" id now points at the earlier Hein (0 sessions). Writers: Use on this phone, end of first-run setup (first household in record order), join from first run, the re-point repair. "Earlier household" repair runs at launch (Copy check: not run yet). Ruling: show the household of the profile the phone was on until 20261205.1 (real Hein, latest session 5 Dec), not "most sessions"; never auto-switch, ask; launch-time Earlier household repair off, only behind a confirm; first-run setup never picks by order; add the read-only "Copy session audit" export. Go given.
 ```
 HOTFIX, one item. Change and delete nothing in my data while you investigate.
@@ -447,7 +447,7 @@ On 20261204.1 it was the other way round: the shown household had the 61 session
 Unit tests on a copy of my store with both households exactly as above: the household with 62 sessions is shown; every repair refuses to touch it. Then archive the next build with the full suites, schema check (live) and release check. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ H5b · Phone ran 20261206 = 20261205.1 renumbered by Xcode (15:02, 8456f6c2, no H5); H5 went up as 20261205.2 at 07:41 and sorts below it. Plan gate 50a10d53 (no new weeks/meals/shopping in a session-less household until chosen); Fresh start writes only the shown household. Stray in share: earlier Hein and Lenaigh member + 2 streak + 1 plan record (remove later, behind confirm). Standing rule: untick "Manage Version and Build Number"; every archive report names its commit. Next: Hein installs 20261205.2 from TestFlight Previous Builds; agent archives 20261206.1
+## ☑ H5b (closed 15 Dec) · Phone ran 20261206 = 20261205.1 renumbered by Xcode (15:02, 8456f6c2, no H5); H5 went up as 20261205.2 at 07:41 and sorts below it. Plan gate 50a10d53 (no new weeks/meals/shopping in a session-less household until chosen); Fresh start writes only the shown household. Stray in share: earlier Hein and Lenaigh member + 2 streak + 1 plan record (remove later, behind confirm). Standing rule: untick "Manage Version and Build Number"; every archive report names its commit. Next: Hein installs 20261205.2 from TestFlight Previous Builds; agent archives 20261206.1
 (original prompt below)
 ```
 One item. Copy check on my phone, 6 Dec, after installing 20261205.2. Change and delete nothing in my data.
