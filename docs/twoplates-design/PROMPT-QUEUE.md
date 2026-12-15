@@ -558,7 +558,12 @@ One item. Quick start's preview (Pull, 45 min, two people) is a plain text list,
 Tests: lineups for Pull, Push and Legs at 30, 45 and 60 min for adult and teen, no duplicates, rules hold. Captures to Tools/agent-shots/quick-start/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ W5 · Connections: launch only what can ship now (workout issue 2)
+## ☑ W5 · Connections: launch only what can ship now (workout issue 2) — f86c8bb4 (BLE strap kept, built; Watch row only when the build has the watch app; Strava behind a new review switch, absent in Release; release check guards the old list). Website FAQ (main twoplates.html:371) reworded in the prototype copy; Hein's website agent copies it to main
+
+## ☐ W5b · Garmin CSV import row: no brand logo
+```
+W5b · The "Garmin Connect export" row under Files: keep the working CSV import, but move it into "Bring your data in", name it "Import a Garmin Connect CSV export" (naming the source is fine), and use our generic file icon instead of the blue "G" square. No other change. Capture Light and Dark to Tools/agent-shots/connections/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
 ```
 One item. Me › Connections lists things that need partner approval. Launch list:
 1. Keep Apple Health.
