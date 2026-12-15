@@ -297,3 +297,15 @@ Then:
 3. It covers nothing: an extra; the next program day stays next. If it did at least 3 hard sets on a muscle group that a lifting day in the next 48 hours trains, the finish summary suggests that day's lighter version (Change's Something easier); it is never applied unasked.
 
 A covered day is only marked done: a program lift progresses only from its own done sets (the done-set rule), so a lift that was not done does not move. The finish summary says what the session counted as, with Undo; Undo un-marks the day and puts a moved day back on its date. The link is kept on the covered day in the week's existing plan data (no new stored field); "asked once" is remembered on the phone. The start screen reads "It counts toward your week, and as a program day if it covers one." Teens: the same rules; nothing here changes a teen load, set or limit.
+
+## Quick start lineups (15 Dec 2026, Hein; mirrors the twoplates-ios copy)
+- Every Quick start day: never two exercises from one swap group; main lifts first, then other compounds, then isolation. Only moves the person's kit allows. Teens: teen-permitted moves, the teen table, at least 2 reps in reserve.
+- Pull: a vertical pull (never a pullover), a compound row, a rear-delt move (face pull, reverse fly, rear-delt row), then one biceps move per 45 min. Never an upright row, high pull or shrug.
+- Push: a horizontal press, an overhead press, a lateral raise (a fly shares the bench press's swap group), then one triceps move per 45 min.
+- Legs: a two-leg squat or leg press, a deadlift or good morning, a single-leg move, then a hamstring curl or calf raise. No leg extension.
+- Short days use the longest start of the lineup that fits, so the overhead press comes before the lateral raise and the hinge before the lunge. A short day may end up to 5 min past the chosen time.
+- Teen at home: the hinge is the Hip Hinge Drill (no teen-safe deadlift at home).
+- Partners: a partner's move on other kit stays the same move; if pairing would break a rule, the partner keeps their own plan. A teen beside an adult may finish up to about 12 min earlier at 60 min (less volume, by design).
+- 75+ min, adults only: one more set on each accessory and isolation move (never the main lifts), 3 min rest on the first main lift, no extra exercise. Teens get the 60-min day.
+- Per-muscle session cap: at most 10 hard sets per muscle group in one session, counting each exercise's sets on each of its main muscles. An extra set that would pass 10 is skipped. A teen cap is a panel question, not set here.
+- Program days don't follow these lineups yet (W6: required patterns from each person's next block).

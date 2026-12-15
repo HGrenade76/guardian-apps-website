@@ -542,7 +542,7 @@ Lifting never counts as a run day and the other way round. Program lifts only pr
 
 ## ☑ W4 · Quick start: per-person panels and a proper lineup (workout issue 1) — ca9f0902 (Core 1592/0; Lineup checker; spec "Quick start lineups"; captures quick-start/). Decided 15 Dec: teen up to ~12 min shorter beside an adult is fine (test allowance 15 min stays)
 
-## ☐ W4b · Quick start 75+ min (after H6b)
+## ☑ W4b · Quick start 75+ min — 32d0508c (adult 60 → 75+: Push 53 → 60, Pull 51 → 57, Legs 59 → 75; teens unchanged). Per-muscle cap 10 hard sets per session, accepted 15 Dec; spec mirrored
 ```
 W4b · Quick start 75+ min. Push, Pull and Legs top out at about 53, 51 and 68 min, so 75+ builds the same day as 60. For adults only on 75+: one more set on each accessory and isolation move (never the main lifts), and 3 min rest on the first main lift; still one exercise per swap group, still the per-muscle session cap. Show the honest "about N min", never pad with a duplicate pattern. Teens: 75+ builds the 60 day. Tests: 75+ adult longer than 60, teen equal, caps hold. Captures to Tools/agent-shots/quick-start/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
