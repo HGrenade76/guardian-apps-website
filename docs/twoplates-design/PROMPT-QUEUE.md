@@ -531,6 +531,13 @@ Lifting never counts as a run day and the other way round. Program lifts only pr
 
 ## ☑ B · Build 20261214.1 from 8ac27eaa (Review scheme) — Core 1585 (trademark word in gym search fixed, c2d61e77), app unit 699/0, UI 408 + 1 (DeleteEverything share-sheet wait, fixed 20ac63a1); codesign strict OK, app groups match, share 116/116 live, store: only addGym helper removed, no deploy (recorded 8ac27eaa); release check OK; captures in Tools/agent-shots/day-cover; pushed redesign-2026 at cd2ae9ce. Next: Hein uploads (untick Manage Version and Build Number) and runs H6, 18-fix list, 11b on the phone
 
+## ☐ W3b · Finish card polish (from the day-cover captures, 15 Dec)
+1. Actions sit left-aligned under their line, one row, 24 pt apart. Count it as a filled accent capsule (the main choice), Keep it as an extra as text. Undo stays text.
+2. Easier suggestion: "Make Tuesday lighter" (does what Something easier instead did) and "Keep Tuesday as is" (closes the line). Names the actual day.
+3. After Undo: the extra line plus "Count it as today's Upper · press" so it can be redone.
+4. Time tile: hidden under 1 min (three tiles become two). Captures seed a real duration (52 min).
+5. Re-capture the 8 states plus the after-Undo redo to Tools/agent-shots/day-cover/.
+
 ## ☐ W4 · Quick start: per-person panels and a proper lineup (workout issue 1)
 ```
 One item. Quick start's preview (Pull, 45 min, two people) is a plain text list, and the lineup is wrong: my Pull had two curls (Kettlebell Curl and Barbell Curl) and no vertical pull; Lenaigh's had two curls and Dumbbell Upright Row (a shoulder move).
