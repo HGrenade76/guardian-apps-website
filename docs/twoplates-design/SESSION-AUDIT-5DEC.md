@@ -19,3 +19,8 @@ Rules for the cleanup tool: backup copy first, nothing waiting to upload, confir
 - Group 6: remove.
 - Result: keep 19 (group 1 + 61; group 2 trimmed), remove 43 (group 4: 17, group 5: 22, group 6: 2, plus 58 and 59).
 - Bug found: in a together session he couldn't finish his own and then Lenaigh's; finishing his ended the whole session (61 "ended early"), and it showed as not together. Queued as item 18.
+
+## Copy check on 20261214.1 (15 Dec), before the clean-up
+- 60 sessions, 1222 sets (62 − 3 empty removed by the 8 Dec session check + 10 Dec Upper). 616 done (420 typed, 196 at the suggestion), 606 not done. Apple Health: nothing of anyone else's. Server not counted yet; clean-up and earlier household not run yet.
+- Expected after the one-time rule: 20 kept (rows 1, 3, 6, 7, 9, 13, 17, 28, 30, 39, 40, 41, 42, 46, 52, 53, 57, 58, 59, 60), 40 removed. Five timer-left-running rows to trim: 3 (557 min), 7 (3708), 9 (1187), 13 (1945), 17 (293).
+- Changed by the done-set fix: row 46, Pull 15 Nov, 81 min, now shows 17 sets ticked at the suggestion (it was "0 real of 20" on 6 Dec and Hein removed it then). Ask Hein again on the confirm screen. Row 14, Conditioning 19 Oct, 76 min, no sets: still remove.
