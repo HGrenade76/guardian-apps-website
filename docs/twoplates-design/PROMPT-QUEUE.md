@@ -540,7 +540,17 @@ Lifting never counts as a run day and the other way round. Program lifts only pr
 4. Time tile: hidden under 1 min (three tiles become two). Captures seed a real duration (52 min).
 5. Re-capture the 8 states plus the after-Undo redo to Tools/agent-shots/day-cover/.
 
-## ☐ W4 · Quick start: per-person panels and a proper lineup (workout issue 1)
+## ☑ W4 · Quick start: per-person panels and a proper lineup (workout issue 1) — ca9f0902 (Core 1592/0; Lineup checker; spec "Quick start lineups"; captures quick-start/). Decided 15 Dec: teen up to ~12 min shorter beside an adult is fine (test allowance 15 min stays)
+
+## ☐ W4b · Quick start 75+ min (after H6b)
+```
+W4b · Quick start 75+ min. Push, Pull and Legs top out at about 53, 51 and 68 min, so 75+ builds the same day as 60. For adults only on 75+: one more set on each accessory and isolation move (never the main lifts), and 3 min rest on the first main lift; still one exercise per swap group, still the per-muscle session cap. Show the honest "about N min", never pad with a duplicate pattern. Teens: 75+ builds the 60 day. Tests: 75+ adult longer than 60, teen equal, caps hold. Captures to Tools/agent-shots/quick-start/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ W6 · Program days cover the required patterns, from each person's next block (after W4b)
+```
+W6 · Program days cover the required patterns. Generated weeks fail the lineup checker: Pull has two rows or two pullovers, Legs has a leg press plus a second squat and a leg extension with no hinge or single-leg move. Programs are not Quick start, so a second move of one pattern is allowed (bench plus fly, a second row) as long as the required patterns are there. Rule: Pull = a vertical pull (never a pullover as the only one), a row, a rear-delt move; Push = a horizontal press and an overhead press; Legs = a squat or leg press, a hinge, a single-leg move. Never the same exercise twice in a day. Main lifts first, isolation last. Teens: teen table, teen-safe moves, 2 reps in reserve. Apply only when a person's next block is built; current blocks and their progressions stay as they are. Spec section in docs/periodisation-engine-spec.md. Tests: every generated program day for each goal, adult and teen, gym and home, passes; a current block is untouched. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
 ```
 One item. Quick start's preview (Pull, 45 min, two people) is a plain text list, and the lineup is wrong: my Pull had two curls (Kettlebell Curl and Barbell Curl) and no vertical pull; Lenaigh's had two curls and Dumbbell Upright Row (a shoulder move).
 1. Lineup rules in Core, for Quick start and any generated day: Pull = a vertical pull, a row, a rear-delt move, then at most one biceps move per 45 min; Push = a horizontal press, a vertical press, a chest or shoulder accessory, at most one triceps move per 45 min; Legs = a squat or leg-press pattern, a hinge, a single-leg move, then hamstring or calf. Never two from one swap group (8c-fix). Upright rows never in Pull. Teens: teen table and teen-safe moves only.
