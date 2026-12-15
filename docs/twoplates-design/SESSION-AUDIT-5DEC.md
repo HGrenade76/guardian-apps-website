@@ -34,3 +34,9 @@ Rules for the cleanup tool: backup copy first, nothing waiting to upload, confir
   - 3 Dec not merged: the code looked for a teen at 17:15, but it's Lenaigh (adult). Hein's 17:04 sets were removed, not moved; 17:15 Hein and Lenaigh not marked together.
 - Earlier household finish: done (backup SyncRepair-20261214-195203). a45e998b removed, 15 items moved to the current Hein, 8 share records deleted.
 - Fix queued as H6b: restore chosen sessions from the clean-up backup, trim, remove 19 Oct Conditioning, mark 3 Dec together.
+
+## Restore on 20261214.2 (14 Dec 21:19)
+- 17 → 20 sessions, 421 → 535 sets, done 251 → 305 (4 back: 51 done sets, plus 3 from 3 Dec 17:04). Backup first: SyncRepair-20261214-211915.
+- Trimmed: Oct 13 Lower 1 3708 → 5 min and Oct 17 Upper 1 1187 → 10 min (sets back-filled in 0–4 min); Oct 18 Lower 1945 → 1875 min.
+- Still impossible lengths, because their done sets themselves are spread over hours: Oct 6 20:51 Extra · catch-up (557 min), Oct 18 20:47 Lower (1875), Oct 25 11:29 Chest and arms (293). Fix by hand with item 16's "Trim time", no more one-time code.
+- 3 Dec merged and marked together. Oct 19 Conditioning removed. Upload was pending at the time of the check (6 store records, 13 share records).

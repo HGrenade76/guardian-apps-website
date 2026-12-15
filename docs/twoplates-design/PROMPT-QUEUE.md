@@ -461,7 +461,7 @@ One item. Copy check on my phone, 6 Dec, after installing 20261205.2. Change and
 Unit tests on a copy of my store as it is now. Then archive the next build with the full suites, schema check (live) and release check. One agent session only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ H6 · Clean up the 62 sessions — ran 14 Dec 19:50 on 20261214.1 (60 → 17), fix in H6b by Hein's decisions (SESSION-AUDIT-5DEC.md), on 20261206.1 or later
+## ☑ H6 · Clean up the 62 sessions — ran 14 Dec 19:50 on 20261214.1 (60 → 17), fix in H6b by Hein's decisions (SESSION-AUDIT-5DEC.md), on 20261206.1 or later
 REPLACED 6 Dec by a rule (Hein): remove lifting sessions under 45 min and runs under 19 min. Lifting length = first to last done set (so runaway timers don't keep junk; kept ones get trimmed). Shared Core "done set" rule (ticked with reps; PRs need load) fixes the prefilled flaw (HomeHousehold.swift:133). Confirm screen lists every session with a per-session Keep switch. 20261206.1 (af583c70) has the clean-up but shows the row on every household and may miss the 5 Dec Keep preset and the 3 Dec match; fixed after it, so run the clean-up only on 20261206.2. ONE-TIME ONLY (Hein, 6 Dec): the 45/19-minute rule is never a product rule; short workouts always count. The button shows only for household 62b2cb27 until done, never runs by itself, and the code goes in item 14's dead-code removal afterwards. Edge cases decided: 54 (20 Nov Legs) and 57 (2 Dec Legs) remove; 62 (5 Dec Long run, 13 min) is real, keep (switch preset to Keep); 17 and 49 remove.
 ```
 One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, from my decisions in docs/design/SESSION-AUDIT-5DEC.md (copy it from design-drop). Session numbers are the rows of the audit I sent from 20261205.2; match each by start time, profile and title, and if any doesn't match exactly one session, change nothing and report.
@@ -475,7 +475,7 @@ One item: a one-time "Clean up sessions" in Me › Settings › iCloud sync, fro
 Unit tests on a copy of my store's shape. Then archive the next build (untick Manage Version and Build Number; name the commit). One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ◐ H6b · Restore from the clean-up backup — built 20261214.2 (archive from 87fd699d; restore 2efec79f, schema note 1de9d6e8; no schema change; Core 6, app 17 pass). Expected 17 → 20 (my 21 was wrong). Root causes: (a) span first-to-last done set; (b) trim only when end > last set + 30 min; (c) remove decisions never coded, non-lifting used elapsed time; (d) test data made Lenaigh a teen. Next: Hein uploads, runs Restore, sends Copy check (14 Dec clean-up removed 4 real sessions, trimmed none, kept 19 Oct Conditioning, 3 Dec not merged; see SESSION-AUDIT-5DEC.md "Result on 20261214.1"). 11b done the same evening
+## ☑ H6b · Restore from the clean-up backup — ran 14 Dec 21:19 (17 → 20, 535 sets; 3 still too long, trim by hand in item 16) — built 20261214.2 (archive from 87fd699d; restore 2efec79f, schema note 1de9d6e8; no schema change; Core 6, app 17 pass). Expected 17 → 20 (my 21 was wrong). Root causes: (a) span first-to-last done set; (b) trim only when end > last set + 30 min; (c) remove decisions never coded, non-lifting used elapsed time; (d) test data made Lenaigh a teen. Next: Hein uploads, runs Restore, sends Copy check (14 Dec clean-up removed 4 real sessions, trimmed none, kept 19 Oct Conditioning, 3 Dec not merged; see SESSION-AUDIT-5DEC.md "Result on 20261214.1"). 11b done the same evening
 
 ## ☑ 18 · Together sessions: each person finishes on their own — e9f4a0eb (same phone; tests on Fix A). Follow-ups 18-fix (Health only for the phone's owner) and 18b (two phones)
 ```
@@ -629,6 +629,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- Item 16: Hein trims by hand Oct 6 20:51 Extra · catch-up (557 min), Oct 18 20:47 Lower (1875), Oct 25 11:29 Chest and arms (293).
 - Before item 16 (timer trim): editing a set later re-stamps its done time (SessionLogView:371). Keep the first done time; an edit changes load and reps only.
 - UI run setup: grant Reminders access (simctl privacy grant) after erasing the simulator, so the 2 Reminders classes don't fail.
 - The agent didn't say whether it installed the Debug build seen on Hein's phone on 3 Dec; ask once.
