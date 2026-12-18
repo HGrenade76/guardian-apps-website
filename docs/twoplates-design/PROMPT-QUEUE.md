@@ -585,6 +585,12 @@ One item: the last step of the earlier-profile merge. The 5 Dec Copy check (2026
 Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ W7 · Quick start "add as you go" opens a blank page with no way to add (Hein's phone, 18 Dec, two stations)
+```
+W7 · Quick start "add as you go" is a dead end. On my phone (two stations, Hein "Your turn") the workout page is blank apart from a cut-off "Swap in exercises from… in." line, and the ⋯ menu has Finish early, Add a finisher, Notes, Restart, Move or skip day, but no Add exercise. First find the root cause and say which build it started in and why no test caught it.
+Fix: 1) an empty workout shows a clear empty state per person: "Add your first exercise" as the main button, plus "Pick from your program" if there is one; 2) "Add exercise" is always in the ⋯ menu (top of the list, not under More) for every session type; 3) "Move or skip day" is hidden for Quick start and built sessions (they aren't a program day); 4) the cut-off line is replaced by the empty state. Two stations: each person adds their own; one bar: one shared list. Tests: a UI test that starts Quick start with add as you go, alone and two stations, adds an exercise for each person, logs a set and finishes. Captures Light and Dark to Tools/agent-shots/quick-start/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ 15 · Solid panels (SPEC-UPDATE-37, option B), after H3 and 11b
 ```
 One item: apply SPEC-UPDATE-37 "Solid panels". git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups 40-compare.png and 41-b-set-and-meals.png into docs/design.
