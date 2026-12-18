@@ -970,11 +970,13 @@
   function actionDetail(a) {
     const s = sess(a.session);
     const st = ["Open", "In Progress", "Blocked", "Done", "Cancelled"], pr = ["Low", "Medium", "High", "Urgent"];
+    // Rows for the edit box: the whole action visible without a giant heading above it.
+    const textRows = Math.max(2, Math.min(6, Math.ceil(a.text.length / 58)));
     return `<div class="detail">
-      <div class="head"><h2>${esc(a.text)}</h2>
+      <div class="head"><small class="ctx">${esc(s && !isHolder(s) ? `${s.title} · ${fmtDate(s.date)}` : "Quick capture")}</small><h2 class="act-t" title="${esc(a.text)}">${esc(a.text)}</h2>
         <div class="m">${statusChip(a.status)}${prioChip(a.priority)}${a.due ? `<span class="${isOverdue(a) ? "chip red" : ""}">${esc(isOpen(a) ? relDue(a.due) : "Due " + fmtDate(a.due))}</span>` : ""}</div></div>
       <form id="action-form" class="kv">
-        <label for="f-text">Action</label><textarea id="f-text" rows="2" required>${esc(a.text)}</textarea>
+        <label for="f-text">Action</label><textarea id="f-text" rows="${textRows}" required>${esc(a.text)}</textarea>
         <label for="f-owner">Owner</label><div class="combo"><input id="f-owner" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="owner-list" value="${esc(a.owner)}" placeholder="Who is responsible?"><ul id="owner-list" class="combo-list" role="listbox" hidden></ul></div>
         <label for="f-email">Owner email</label><input id="f-email" type="email" value="${esc(a.ownerEmail)}" placeholder="Optional">
         <label for="f-status">Status</label><select id="f-status">${st.map((x) => `<option ${x === a.status ? "selected" : ""}>${x}</option>`).join("")}</select>
@@ -1082,7 +1084,7 @@
     const s = sess(a.session);
     return `<div class="detail review">
       <div class="fine">${r.i + 1} of ${r.queue.length} overdue</div>
-      <div class="head"><h2>${esc(a.text)}</h2>
+      <div class="head"><h2 class="act-t long">${esc(a.text)}</h2>
         <div class="m">${a.owner ? `<span>${esc(a.owner)}</span>` : ""}<span class="chip red">${esc(relDue(a.due))}</span>${s ? `<span>${esc(s.title)}</span>` : ""}</div></div>
       <div class="row-btns" style="flex-wrap:wrap">
         <button class="btn primary" data-rv="done">Done</button>
