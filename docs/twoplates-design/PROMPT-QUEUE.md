@@ -585,6 +585,24 @@ One item: the last step of the earlier-profile merge. The 5 Dec Copy check (2026
 Unit tests on a copy of the store. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☑ B2 · Build 20261218.1 from 2e400b48 (Review scheme; schema note 41484b4e) — Time tile test a102a102; 75+ capped at 90 min (406054e7); Core 1604/0, app unit 2243 + 5 stale (pass alone), UI 416 + 1 (SupersetUITests: W6's cap cuts Leg day's A1 to 1 set); codesign OK, no deploy; release check FAILs on the Review archive as expected (App Store needs the Release scheme); pushed redesign-2026 at 80555a90. Not uploaded: wait for W7's build. Pick a goal week check: all 52 miss a pattern (Tools/logs/w6-goal-weeks.txt) → W8
+
+## ☐ W6b · A superset half cut to 1 set (after W7)
+```
+W6b · When W6's 10-set cap leaves any move with fewer than 2 sets, drop that move. If it was half of a superset, the other half becomes a straight set with its rest. Never show a 1-set accessory. Update SupersetUITests to a day where both halves keep their sets, and add a Core test for the drop. Program days and Quick start alike. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ W8 · Pick a goal programs: balanced weeks (after W6b)
+```
+W8 · Pick a goal programs: balanced weeks. Your week check (Tools/logs/w6-goal-weeks.txt) shows every program misses a pattern. Rules, for each person's next block only (a program already running keeps its days):
+1) General programs (back-to-it, full-body-45, lean-and-strong, move-together, bodyweight-strength, service-ready): the week covers all 8 patterns. Add the missing ones to the day that already trains that area (lean-and-strong "Upper · press" gets a vertical pull or it moves to "Upper · pull"; bodyweight-strength "Pull" gets a rear-delt move).
+2) Focus programs (bigger-arms, strong-shoulders, glutes-and-hinge, core-that-holds, first-pull-up): keep their focus, but every week also holds maintenance for the rest: a squat or leg press and a hinge once each, and a row or vertical pull for any week that presses.
+3) Every program that presses has a rear-delt move in the week.
+4) move-freely (mobility) is exempt. short-and-sharp: check first whether its moves are untagged (all 8 missing looks like tagging, not design); fix the tags, then apply rule 1.
+5) Teen and home rows: fill from the teen-safe and home kit lists; where the library has no teen-safe home hinge, use the Hip Hinge Drill.
+Keep day names and lengths; if a day runs over its length, drop the lowest accessory first. 10-set cap stays. Re-run the week check: all pass except move-freely. Spec note in docs/periodisation-engine-spec.md. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ W7 · Quick start "add as you go" opens a blank page with no way to add (Hein's phone, 18 Dec, two stations)
 ```
 W7 · Quick start "add as you go" is a dead end. On my phone (two stations, Hein "Your turn") the workout page is blank apart from a cut-off "Swap in exercises from… in." line, and the ⋯ menu has Finish early, Add a finisher, Notes, Restart, Move or skip day, but no Add exercise. First find the root cause and say which build it started in and why no test caught it.
