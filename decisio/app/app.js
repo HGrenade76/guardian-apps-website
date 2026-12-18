@@ -746,7 +746,7 @@
     return `<div class="row ${done ? "done" : ""} ${S.view === "actions" && S.selectedAction === a.rec ? "sel" : ""}" data-action="${esc(a.rec)}">
       <button class="check ${done ? "on" : ""}" data-toggle="${esc(a.rec)}" title="${done ? "Mark as open" : "Mark as done"}" aria-label="${done ? "Mark as open" : "Mark as done"}"></button>
       <div class="body"><div class="t">${esc(a.text)}</div>
-        <div class="m">${a.owner ? `<span>${esc(a.owner)}</span>` : ""}${due}${s && !(opts && opts.noMeeting) ? `<span>${esc(s.title)}</span>` : ""}</div></div>
+        <div class="m">${a.owner ? (S.view === "actions" ? `<a href="#" class="who-link" data-person="${esc(a.owner)}" title="Show only this person's actions">${esc(a.owner)}</a>` : `<span>${esc(a.owner)}</span>`) : ""}${due}${s && !(opts && opts.noMeeting) ? `<span>${esc(s.title)}</span>` : ""}</div></div>
       <div class="end">${a.status !== "Open" && a.status !== "Done" ? statusChip(a.status) : ""}${prioChip(a.priority)}</div>
     </div>`;
   }
@@ -925,23 +925,41 @@
       done: S.actions.filter((a) => a.status === "Done").sort((a, b) => (b.completed || 0) - (a.completed || 0)), all: S.actions,
       archived: S.archived || [],
     }[S.filter] || [];
-    return base.filter((a) => (!S.owner || a.owner === S.owner) && has(q, a.text, a.owner, a.notes, (sess(a.session) || {}).title));
+    return base.filter((a) => (!S.owner || (S.owner === "__none" ? !a.owner : a.owner === S.owner)) && has(q, a.text, a.owner, a.notes, (sess(a.session) || {}).title));
+  }
+
+  // Person filter: chips under the status tabs, busiest first, counted within the current tab.
+  const PERSON_CHIPS = 10;
+  function personBar() {
+    const saved = S.owner; S.owner = "";
+    const inTab = actionsFiltered(); S.owner = saved;
+    const tally = new Map();
+    inTab.forEach((a) => { const k = a.owner || ""; tally.set(k, (tally.get(k) || 0) + 1); });
+    const people = [...tally].filter(([k]) => k).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+    if (S.owner && S.owner !== "__none" && !tally.has(S.owner)) people.unshift([S.owner, 0]);
+    const shown = people.slice(0, PERSON_CHIPS), rest = people.slice(PERSON_CHIPS);
+    const i = rest.findIndex(([k]) => k === S.owner);
+    if (i >= 0) shown.push(rest.splice(i, 1)[0]);
+    const chip = (k, label, n) => `<a href="#" data-person="${esc(k)}" class="${S.owner === k ? "on" : ""}">${esc(label)}<i>${n}</i></a>`;
+    return `<div class="people-bar"><span class="pb-l">Person</span><div class="tabs sm">${chip("", "Everyone", inTab.length)}${shown.map(([k, n]) => chip(k, k, n)).join("")}${tally.has("") ? chip("__none", "Unassigned", tally.get("")) : ""}</div>
+      ${rest.length ? `<select class="sel sm" id="owner"><option value="">More people (${rest.length})</option>${rest.map(([k, n]) => `<option value="${esc(k)}">${esc(k)} · ${n}</option>`).join("")}</select>` : ""}</div>`;
   }
 
   function renderActions() {
-    const counts = { open: S.actions.filter(isOpenOnly).length, progress: S.actions.filter((a) => a.status === "In Progress").length, blocked: S.actions.filter((a) => a.status === "Blocked").length,
-      overdue: S.actions.filter(isOverdue).length, week: S.actions.filter(dueThisWeek).length, done: S.actions.filter((a) => a.status === "Done").length, confirm: needsConfirm().length, all: S.actions.length, archived: (S.archived || []).length };
+    const mine = (a) => !S.owner || (S.owner === "__none" ? !a.owner : a.owner === S.owner);
+    const A = S.actions.filter(mine);
+    const counts = { open: A.filter(isOpenOnly).length, progress: A.filter((a) => a.status === "In Progress").length, blocked: A.filter((a) => a.status === "Blocked").length,
+      overdue: A.filter(isOverdue).length, week: A.filter(dueThisWeek).length, done: A.filter((a) => a.status === "Done").length, confirm: needsConfirm().filter(mine).length, all: A.length, archived: (S.archived || []).filter(mine).length };
     const names = { open: "Open", progress: "In progress", blocked: "Blocked", overdue: "Overdue", week: "Next 7 days", done: "Done", confirm: "Needs date", all: "All", archived: "Archived" };
-    const owners = [...new Set(S.actions.map((a) => a.owner).filter(Boolean))].sort();
     const rows = actionsFiltered();
     const sel = S.actions.find((a) => a.rec === S.selectedAction) || (S.archived || []).find((a) => a.rec === S.selectedAction);
     return `
       <div class="topbar band"><div class="band-t"><small class="kicker">Action register</small><h1>Actions</h1></div>
         <div class="right">${searchBox("Search actions")}
-          <select class="sel" id="owner"><option value="">Everyone</option>${owners.map((o) => `<option ${o === S.owner ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>
           ${S.filter === "overdue" && counts.overdue && !S.review ? '<button class="btn" data-review>Review one by one</button>' : ""}
           <button class="btn" data-to-report title="Open this list as a report: PDF or CSV">${icon(I.dl)}Report</button><button class="btn primary" data-new-action>New action</button></div></div>
       <div class="tabs">${Object.keys(names).filter((k) => (k !== "confirm" || counts.confirm || S.filter === "confirm") && (k !== "archived" || counts.archived || S.filter === "archived")).map((k) => `<a href="#/actions/${k}" class="${S.filter === k ? "on" : ""}">${names[k]}<i>${counts[k]}</i></a>`).join("")}</div>
+      ${personBar()}
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map((a) => actionRow(a)).join("") : '<div class="empty">No actions here.</div>'}</div>
           ${rows.length > S.limit ? `<button class="btn block" data-more>Show ${Math.min(PAGE, rows.length - S.limit)} more of ${rows.length - S.limit}</button>` : ""}</div>
@@ -1988,6 +2006,8 @@
     if (t.closest("[data-review]")) { startReview(); return; }
     const rv = t.closest("[data-rv]");
     if (rv) { if (rv.dataset.rv !== "chase") e.preventDefault(); reviewDo(rv.dataset.rv); return; }
+    const pb = t.closest("[data-person]");
+    if (pb) { e.preventDefault(); e.stopPropagation(); const k = pb.dataset.person; S.owner = pb.classList.contains("who-link") && S.owner === k ? "" : k; S.limit = PAGE; render(); return; }
     const tg = t.closest("[data-toggle]");
     if (tg) {
       e.preventDefault(); e.stopPropagation();
@@ -2090,7 +2110,7 @@
     if (tx) { e.preventDefault(); S.txMode = tx.dataset.tx; render(); return; }
     if (t.closest("[data-to-report]")) {
       const scope = { overdue: "overdue", done: "done", all: "all" }[S.filter] || "open";
-      Object.assign(S.rep, { type: S.filter === "overdue" ? "overdue" : "register", person: S.owner || "", scope });
+      Object.assign(S.rep, { type: S.filter === "overdue" ? "overdue" : "register", person: S.owner === "__none" ? "Unassigned" : (S.owner || ""), scope });
       location.hash = `#/reports/${S.rep.type}`; return;
     }
     const rdo = t.closest("[data-rep-do]");

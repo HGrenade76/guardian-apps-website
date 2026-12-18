@@ -274,3 +274,14 @@ select.sel.sm{height:30px;font-size:12px;padding:0 6px}
 .rp-foot{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:10px;font-size:11px;color:var(--sub);letter-spacing:.08em;text-transform:uppercase}
 .rp-foot b{color:#1C1C1A;letter-spacing:.1em}.rp-foot i{font-style:normal;color:var(--gold-tx);text-transform:none}
 @media (max-width:760px){.rp-head{flex-direction:column;align-items:flex-start}.rp-who{text-align:left}.rp-body{padding:16px}}
+
+/* Person filter on Actions (Dec 2026) */
+.people-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:-8px}
+.pb-l{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.tabs.sm a{padding:5px 11px;font-size:12.5px;background:#fff;border:1px solid var(--line)}
+.tabs.sm a.on{background:var(--gold);border-color:var(--gold);color:#121212}
+.tabs.sm a.on i{opacity:.7}
+.who-link{color:inherit;text-decoration:none;font-weight:600}
+.who-link:hover{color:var(--gold-tx);text-decoration:underline}
+/* No blue: In progress reads graphite, like the app */
+.chip.blue{background:#ECEBE7;color:#3A3A3C}
