@@ -309,3 +309,14 @@ A covered day is only marked done: a program lift progresses only from its own d
 - 75+ min, adults only: one more set on each accessory and isolation move (never the main lifts), 3 min rest on the first main lift, no extra exercise. Teens get the 60-min day.
 - Per-muscle session cap: at most 10 hard sets per muscle group in one session, counting each exercise's sets on each of its main muscles. An extra set that would pass 10 is skipped. A teen cap is a panel question, not set here.
 - Program days don't follow these lineups yet (W6: required patterns from each person's next block).
+
+## Program day patterns (18 Dec 2026, Hein; mirrors the twoplates-ios copy)
+- Applies to every program built from 18 Dec on (first program, next program, goal or program change). A program already running, run again or resumed keeps its days and progressions. Pick a goal programs are hand-designed and keep their shape.
+- Required patterns per day: Push = a horizontal press and an overhead press. Pull = a vertical pull, a row and a rear-delt move. Legs = a squat or leg press, a hinge and a single-leg move. Upper = a horizontal press, a vertical pull, a row and an overhead press. Lower = a squat or leg press, a hinge and a single-leg move.
+- Full body: every day has a squat or leg press, a hinge, a horizontal press and a row; the overhead press, single-leg move and vertical pull take turns (two days: A gets the overhead press and single-leg move, B the vertical pull; three days: one each). The week covers all seven.
+- A pullover never counts as the vertical pull or the row; it may sit beside a real one. A hip thrust or glute bridge never counts as the hinge.
+- Programs may repeat a pattern (bench plus fly, a second row) once the required ones are there. Never the same exercise twice in a day.
+- A missing pattern is added from the person's kit and age; when Legs and Lower share a week, the added move avoids the other day's exercises if the kit allows.
+- Short days: the patterns stay, other accessories go first, then main lifts drop to 3 sets (2 at 30 min or less). The day is sized on its usual sets, so every week of a block has the same exercises.
+- Order: main lifts, other compounds, isolation, then core and a finisher; a sport day's power move stays first. A superset counts as one block, placed by its later half.
+- At most 10 hard sets per muscle group per session. Teens: teen table, teen-safe moves, at least 2 reps in reserve.
