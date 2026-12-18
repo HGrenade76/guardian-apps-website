@@ -545,6 +545,7 @@
     return [...by.values()];
   }
   function apply(data) {
+    S.ver = (S.ver || 0) + 1;
     S.bySession = {}; data.sessions.forEach((s) => (S.bySession[s.rec] = s));
     const live = (rec) => { const s = S.bySession[rec]; return !!s && !s.archived; };
     S.sessions = data.sessions.filter((s) => !s.archived).sort((a, b) => b.date - a.date);
@@ -700,9 +701,10 @@
   function route() {
     const [, view, arg] = (location.hash || "#/today").split("/");
     const prev = S.view;
-    S.view =["today", "actions", "sessions", "decisions", "prep"].includes(view) ? view : "today";
+    S.view = ["today", "actions", "sessions", "decisions", "prep", "reports"].includes(view) ? view : "today";
     if (S.view === "actions") S.filter = ["open", "progress", "blocked", "overdue", "week", "done", "confirm", "all", "archived"].includes(arg) ? arg : (S.filterA || "open");
     if (S.view === "decisions") S.filter = ["Active", "Resolved", "Reversed", "Superseded", "all"].includes(arg) ? arg : "Active";
+    if (S.view === "reports" && REPORTS[arg]) S.rep.type = arg;
     if (S.view === "sessions") S.selected = arg ? decodeURIComponent(arg) : (S.selectedSession || null);
     if (S.report && (S.view !== "sessions" || S.report.rec !== S.selected)) S.report = null;
     if (S.view === "actions") S.filterA = S.filter;
@@ -720,7 +722,7 @@
     const n = S.actions.filter(isOverdue).length;
     const b = $("#badge");
     b.hidden = !n; b.textContent = n;
-    const views = { today: renderToday, actions: renderActions, sessions: renderSessions, decisions: renderDecisions, prep: renderPrep };
+    const views = { today: renderToday, actions: renderActions, sessions: renderSessions, decisions: renderDecisions, prep: renderPrep, reports: renderReports };
     const typing = document.activeElement && document.activeElement.id === "q";
     $("#main").innerHTML = (S.demo ? '<div class="demo-bar">You\'re looking at sample data. Sign in to see your own meetings.</div>' : "") + views[S.view]();
     if (S.view === "sessions" && S.selected) { loadTranscript(); loadAudio(); }
@@ -938,7 +940,7 @@
         <div class="right">${searchBox("Search actions")}
           <select class="sel" id="owner"><option value="">Everyone</option>${owners.map((o) => `<option ${o === S.owner ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>
           ${S.filter === "overdue" && counts.overdue && !S.review ? '<button class="btn" data-review>Review one by one</button>' : ""}
-          <button class="btn" id="csv">${icon(I.dl)}Export CSV</button><button class="btn primary" data-new-action>New action</button></div></div>
+          <button class="btn" data-to-report title="Open this list as a report: PDF or CSV">${icon(I.dl)}Report</button><button class="btn primary" data-new-action>New action</button></div></div>
       <div class="tabs">${Object.keys(names).filter((k) => (k !== "confirm" || counts.confirm || S.filter === "confirm") && (k !== "archived" || counts.archived || S.filter === "archived")).map((k) => `<a href="#/actions/${k}" class="${S.filter === k ? "on" : ""}">${names[k]}<i>${counts[k]}</i></a>`).join("")}</div>
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map((a) => actionRow(a)).join("") : '<div class="empty">No actions here.</div>'}</div>
@@ -1141,20 +1143,253 @@
     } finally { S.dirty = false; render(); }
   }
 
-  function csv() {
-    const rows = actionsFiltered();
-    const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
-    const lines = [["Action", "Owner", "Owner email", "Status", "Priority", "Due", "Completed", "Meeting", "Meeting date", "Notes"].map(q).join(",")];
-    for (const a of rows) {
-      const s = sess(a.session) || {};
-      lines.push([a.text, a.owner, a.ownerEmail, a.status, a.priority, isoDay(a.due), isoDay(a.completed), s.title, isoDay(s.date), a.notes].map(q).join(","));
+  // ---------- Reports ----------
+  // Four action reports built from one model, shown as a preview here and rendered by reports.js as a
+  // landscape PDF in the Dec 2026 brand. CSV carries the same rows for Excel. Overdue means what it
+  // means everywhere else in the app: unfinished and past the due date in force. Closed late means
+  // marked Done after that due date.
+  const REPORTS = {
+    register: { name: "Action register", kicker: "Action register", desc: "Every action in one table, filtered by status, person and period." },
+    person: { name: "Actions by person", kicker: "Workload by person", desc: "Open, overdue and on-time rate for each owner, with their open actions." },
+    overdue: { name: "Overdue actions", kicker: "Overdue report", desc: "Open actions past their due date, oldest first, with ageing by person." },
+    history: { name: "Overdue history", kicker: "Overdue history", desc: "Every action that went overdue: still open, or closed late." },
+  };
+  const REP_PERIODS = { all: "All time", d30: "Last 30 days", d90: "Last 90 days", ytd: "This year", d365: "Last 12 months" };
+  const REP_SCOPES = { open: "Open actions", overdue: "Overdue only", done: "Done", all: "All statuses" };
+  S.rep = { type: "register", person: "", period: "all", scope: "open" };
+
+  const repDate = (d) => d ? FMT.mdy.format(d) : "";
+  const dayDiff = (a, b) => Math.round((startOfDay(a) - startOfDay(b)) / DAY);
+  const daysOver = (a) => dayDiff(new Date(), a.due);
+  const overText = (a) => { const d = daysOver(a); return d > 0 ? String(d) : "Today"; };
+  const closedLate = (a) => a.status === "Done" && a.completed && a.due && dayDiff(a.completed, a.due) > 0;
+  const onTime = (a) => a.status === "Done" && a.completed && a.due && dayDiff(a.completed, a.due) <= 0;
+  const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  const pct = (n, d) => d ? `${Math.round((n / d) * 100)}%` : "–";
+  const ownerOf = (a) => a.owner || "Unassigned";
+  function meetingLabel(a) {
+    const s = sess(a.session);
+    if (!s || isHolder(s)) return "Quick capture";
+    return `${s.title} · ${fmtDate(s.date)}`;
+  }
+  const actCell = (a) => ({ t: a.text, sub: meetingLabel(a) });
+  const dueCell = (a) => !a.due ? "" : isOverdue(a) ? { t: repDate(a.due), sub: daysOver(a) > 0 ? `${plural(daysOver(a), "day")} overdue` : "Due today", red: true } : { t: repDate(a.due) };
+
+  function repSince() {
+    const p = S.rep.period, now = new Date();
+    if (p === "d30") return new Date(now - 30 * DAY);
+    if (p === "d90") return new Date(now - 90 * DAY);
+    if (p === "d365") return new Date(now - 365 * DAY);
+    if (p === "ytd") return new Date(now.getFullYear(), 0, 1);
+    return null;
+  }
+  function repActions() {
+    const since = repSince(), who = S.rep.person;
+    return S.actions.filter((a) => a.status !== "Cancelled" || (S.rep.type === "register" && S.rep.scope === "all"))
+      .filter((a) => !who || ownerOf(a) === who)
+      .filter((a) => !since || ((sess(a.session) || {}).date || 0) >= since);
+  }
+  function repPeople() {
+    const set = new Set(S.actions.map(ownerOf));
+    return [...set].sort((a, b) => (a === "Unassigned") - (b === "Unassigned") || a.localeCompare(b));
+  }
+
+  function repModel() {
+    const r = S.rep, def = REPORTS[r.type], all = repActions();
+    const scope = [r.person || "Everyone", REP_PERIODS[r.period]];
+    if (r.type === "register") scope.push(REP_SCOPES[r.scope]);
+    const m = { type: r.type, title: def.name, kicker: def.kicker, scope: scope.join(" · "), generated: new Date(),
+      reporter: (S.profile && S.profile.name) || myName(), org: (S.profile && S.profile.org) || "", kpis: [], sections: [], csvRows: [] };
+    const actCols = (extra) => [{ key: "a", label: "Action", type: "action" }, ...extra];
+    const ownerCol = { key: "o", label: "Owner", type: "owner", w: 96 };
+    const dueCol = { key: "d", label: "Due", w: 92 };
+    const prioCol = { key: "p", label: "Priority", type: "pill", w: 54 };
+    const statCol = { key: "s", label: "Status", type: "pill", w: 66 };
+    const row = (a, cells) => ({ cells: Object.assign({ a: actCell(a), o: ownerOf(a), d: dueCell(a), p: a.priority, s: a.status }, cells), tone: isOverdue(a) ? "red" : "" });
+
+    if (r.type === "register") {
+      const pick = { open: isOpen, overdue: isOverdue, done: (a) => a.status === "Done", all: () => true }[r.scope];
+      const rows = all.filter(pick).sort(r.scope === "done" ? (a, b) => (b.completed || 0) - (a.completed || 0) : actionSort);
+      m.kpis = [
+        { n: rows.length, label: "In this report" }, { n: rows.filter(isOpen).length, label: "Open" },
+        { n: rows.filter(isOverdue).length, label: "Overdue", tone: "red" }, { n: rows.filter(dueThisWeek).length, label: "Due in 7 days" },
+        { n: rows.filter((a) => a.status === "Done").length, label: "Done" },
+      ];
+      m.sections.push({ title: REP_SCOPES[r.scope], sub: plural(rows.length, "action"), empty: "No actions match these filters.",
+        cols: actCols([ownerCol, dueCol, { key: "c", label: "Closed", w: 70 }, prioCol, statCol]),
+        rows: rows.map((a) => row(a, { c: a.status === "Done" ? repDate(a.completed) : "" })) });
+      m.csvRows = rows;
     }
-    const blob = new Blob(["﻿" + lines.join("\r\n")], { type: "text/csv" });
-    const url = URL.createObjectURL(blob);
-    const el = document.createElement("a");
-    el.href = url; el.download = `DECISIO actions ${isoDay(new Date())}.csv`;
-    document.body.appendChild(el); el.click(); el.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+    if (r.type === "person") {
+      const groups = new Map();
+      all.forEach((a) => { const k = ownerOf(a); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(a); });
+      const stats = [...groups].map(([name, list]) => {
+        const dated = list.filter((a) => a.status === "Done" && a.due && a.completed);
+        return { name, list, open: list.filter(isOpen), over: list.filter(isOverdue).length, prog: list.filter((a) => a.status === "In Progress").length,
+          blocked: list.filter((a) => a.status === "Blocked").length, done: list.filter((a) => a.status === "Done").length,
+          ontime: dated.filter(onTime).length, dated: dated.length };
+      }).sort((a, b) => b.over - a.over || b.open.length - a.open.length || a.name.localeCompare(b.name));
+      const tot = (k) => stats.reduce((n, s) => n + (Array.isArray(s[k]) ? s[k].length : s[k]), 0);
+      m.kpis = [
+        { n: stats.length, label: stats.length === 1 ? "Person" : "People" }, { n: tot("open"), label: "Open actions" },
+        { n: tot("over"), label: "Overdue", tone: "red" }, { n: tot("done"), label: "Done" }, { n: pct(tot("ontime"), tot("dated")), label: "Done on time" },
+      ];
+      const num = (n, red) => ({ t: String(n), red: red && n > 0 });
+      m.sections.push({ title: "Summary", sub: "On time = marked Done on or before the due date.",
+        cols: [{ key: "n", label: "Person", type: "owner" }, { key: "op", label: "Open", type: "num", w: 52 }, { key: "ip", label: "In progress", type: "num", w: 64 },
+          { key: "bl", label: "Blocked", type: "num", w: 54 }, { key: "ov", label: "Overdue", type: "num", w: 56 }, { key: "dn", label: "Done", type: "num", w: 52 },
+          { key: "ot", label: "On time", type: "num", w: 60 }],
+        rows: stats.map((s) => ({ tone: s.over ? "red" : "", cells: { n: s.name, op: num(s.open.length), ip: num(s.prog), bl: num(s.blocked, true), ov: num(s.over, true), dn: num(s.done), ot: { t: pct(s.ontime, s.dated) } } })) });
+      stats.filter((s) => s.open.length).forEach((s) => {
+        const list = s.open.slice().sort(actionSort);
+        m.sections.push({ title: s.name, sub: `${plural(list.length, "open action")}${s.over ? ` · ${s.over} overdue` : ""} · ${pct(s.ontime, s.dated)} on time`,
+          cols: actCols([dueCol, prioCol, statCol]), rows: list.map((a) => row(a, {})) });
+        m.csvRows.push(...list);
+      });
+    }
+
+    if (r.type === "overdue") {
+      const rows = all.filter(isOverdue).sort((a, b) => daysOver(b) - daysOver(a));
+      const band = (lo, hi) => rows.filter((a) => { const d = daysOver(a); return d >= lo && d <= hi; }).length;
+      m.kpis = [
+        { n: rows.length, label: "Overdue", tone: "red" }, { n: band(0, 7), label: "Up to 7 days" }, { n: band(8, 30), label: "8–30 days" },
+        { n: band(31, 90), label: "31–90 days", tone: "red" }, { n: band(91, 1e6), label: "Over 90 days", tone: "red" },
+      ];
+      const by = new Map();
+      rows.forEach((a) => { const k = ownerOf(a); if (!by.has(k)) by.set(k, []); by.get(k).push(a); });
+      const people = [...by].map(([n, l]) => ({ n, l, oldest: Math.max(...l.map(daysOver)), avg: Math.round(l.reduce((t, a) => t + daysOver(a), 0) / l.length) }))
+        .sort((a, b) => b.l.length - a.l.length || b.oldest - a.oldest);
+      m.sections.push({ title: "By person", empty: "Nothing is overdue.",
+        cols: [{ key: "n", label: "Person", type: "owner" }, { key: "c", label: "Overdue", type: "num", w: 60 }, { key: "u", label: "Urgent / High", type: "num", w: 80 },
+          { key: "o", label: "Oldest (days)", type: "num", w: 80 }, { key: "v", label: "Average (days)", type: "num", w: 84 }],
+        rows: people.map((p) => ({ cells: { n: p.n, c: { t: String(p.l.length), red: true }, u: { t: String(p.l.filter((a) => a.priority === "Urgent" || a.priority === "High").length) }, o: { t: String(p.oldest) }, v: { t: String(p.avg) } } })) });
+      m.sections.push({ title: "Overdue actions", sub: "Most overdue first.", empty: "Nothing is overdue.",
+        cols: actCols([ownerCol, { key: "d", label: "Due", w: 70 }, { key: "x", label: "Days over", type: "num", w: 58 }, prioCol, statCol]),
+        rows: rows.map((a) => row(a, { d: repDate(a.due), x: { t: overText(a), red: true } })) });
+      m.csvRows = rows;
+    }
+
+    if (r.type === "history") {
+      const open = all.filter(isOverdue).sort((a, b) => daysOver(b) - daysOver(a));
+      const late = all.filter(closedLate).sort((a, b) => (b.completed || 0) - (a.completed || 0));
+      const doneDated = all.filter((a) => a.status === "Done" && a.due && a.completed);
+      const avgLate = late.length ? Math.round(late.reduce((t, a) => t + dayDiff(a.completed, a.due), 0) / late.length) : 0;
+      m.kpis = [
+        { n: open.length + late.length, label: "Went overdue" }, { n: open.length, label: "Still open", tone: "red" },
+        { n: late.length, label: "Closed late" }, { n: late.length ? `${avgLate}d` : "–", label: "Avg. days late" },
+        { n: pct(doneDated.filter(onTime).length, doneDated.length), label: "Done on time" },
+      ];
+      m.note = "Closed late = marked Done after its due date. Actions with no due date are not included.";
+      m.sections.push({ title: "Still open", sub: `${plural(open.length, "action")} past due and not done`, empty: "Nothing overdue is still open.",
+        cols: actCols([ownerCol, { key: "d", label: "Due", w: 70 }, { key: "x", label: "Days over", type: "num", w: 58 }, prioCol, statCol]),
+        rows: open.map((a) => row(a, { d: repDate(a.due), x: { t: overText(a), red: true } })) });
+      m.sections.push({ title: "Closed late", sub: `${plural(late.length, "action")} done after the due date`, empty: "No actions were closed late.",
+        cols: actCols([ownerCol, { key: "d", label: "Due", w: 70 }, { key: "c", label: "Closed", w: 70 }, { key: "x", label: "Days late", type: "num", w: 58 }, prioCol]),
+        rows: late.map((a) => ({ cells: { a: actCell(a), o: ownerOf(a), d: repDate(a.due), c: repDate(a.completed), x: { t: String(dayDiff(a.completed, a.due)) }, p: a.priority } })) });
+      m.csvRows = [...open, ...late];
+    }
+    return m;
+  }
+
+  // Preview: the same model as the PDF, drawn as a page.
+  function repCellHTML(v, col) {
+    const o = v && typeof v === "object" ? v : { t: v };
+    if (o.t == null || o.t === "") return '<span class="rp-dash">–</span>';
+    if (col.type === "pill") {
+      const c = { Done: "green", Blocked: "red", Urgent: "red", High: "gold", Open: "gold", "In Progress": "" }[o.t] || "";
+      return `<span class="chip ${c}">${esc(o.t)}</span>`;
+    }
+    return `<span class="${o.red ? "rp-red" : ""}${col.type === "owner" ? " rp-b" : ""}">${esc(o.t)}</span>${o.sub ? `<small class="${o.red ? "rp-red" : ""}">${esc(o.sub)}</small>` : ""}`;
+  }
+  const REP_PREVIEW_ROWS = 150;
+  function repPreview(m) {
+    const who = m.reporter ? `Prepared by ${esc(m.reporter)}${m.org ? " · " + esc(m.org) : ""}` : "DECISIO.ai";
+    return `<div class="rp-paper">
+      <div class="rp-head"><div><small>${esc(m.kicker)}</small><b>${esc(m.title)}</b><span>${esc(m.scope)}</span></div>
+        <div class="rp-who">${who}<br>${esc(repDate(m.generated))}</div></div>
+      <div class="rp-body">
+        <div class="rp-kpis">${m.kpis.map((k) => `<div class="rp-kpi ${k.tone === "red" && k.n && k.n !== "–" ? "red" : ""}"><b>${esc(k.n)}</b><span>${esc(k.label)}</span></div>`).join("")}</div>
+        ${m.note ? `<p class="rp-note">${esc(m.note)}</p>` : ""}
+        ${m.sections.map((s) => `<section class="rp-sec"><h4>${esc(s.title)}</h4>${s.sub ? `<p class="rp-sub">${esc(s.sub)}</p>` : ""}
+          ${s.rows.length ? `<div class="rp-scroll"><table class="rp-t"><thead><tr>${s.cols.map((c) => `<th class="${c.type === "num" ? "r" : ""}">${esc(c.label)}</th>`).join("")}</tr></thead><tbody>
+            ${s.rows.slice(0, REP_PREVIEW_ROWS).map((r) => `<tr class="${r.tone === "red" ? "od" : ""}">${s.cols.map((c) => `<td class="${c.type === "num" ? "r" : ""} ${c.type === "action" ? "act" : ""}">${repCellHTML(r.cells[c.key], c)}</td>`).join("")}</tr>`).join("")}
+          </tbody></table></div>${s.rows.length > REP_PREVIEW_ROWS ? `<p class="rp-sub">+ ${s.rows.length - REP_PREVIEW_ROWS} more rows in the PDF and CSV.</p>` : ""}`
+          : `<p class="rp-empty">${esc(s.empty || "Nothing to report.")}</p>`}</section>`).join("")}
+        <div class="rp-foot"><span><b>DECISIO</b><i>.ai</i></span><span>Internal</span></div>
+      </div></div>`;
+  }
+
+  // PDF is built as soon as the options settle, so Share runs straight from the click (Safari needs that).
+  function repEnsurePDF(m) {
+    const sig = JSON.stringify([S.rep, S.ver, (S.profile || {}).name]);
+    if (S.repJob && S.repJob.sig === sig) return;
+    const job = S.repJob = { sig, state: "busy" };
+    (async () => {
+      const pm = await pdfMakeLib();
+      const blob = await new Promise((res, rej) => { try { pm.createPdf(window.DXActionReport.doc(m)).getBlob(res); } catch (e) { rej(e); } });
+      Object.assign(job, { state: "ready", blob, name: window.DXActionReport.fileName(m), subject: `${m.title}: ${m.scope}`, cover: window.DXActionReport.cover(m) });
+    })().catch((e) => { console.error("DECISIO action report error", e); job.state = "error"; })
+      .finally(() => { if (S.repJob === job && S.view === "reports") paintRepOut(); });
+  }
+  function repOutHTML() {
+    const j = S.repJob || { state: "busy" }, dis = j.state === "ready" ? "" : "disabled";
+    return `${canShareFiles ? `<button class="btn primary" data-rep-do="share" ${dis}>${icon(I.send)}Share…</button>` : ""}
+      <button class="btn ${canShareFiles ? "" : "primary"}" data-rep-do="pdf" ${dis}>${icon(I.dl)}Download PDF</button>
+      <button class="btn" data-rep-do="email" ${dis}>Email</button>
+      <button class="btn" data-rep-do="csv">${icon(I.dl)}CSV for Excel</button>
+      <span class="muted rp-state">${j.state === "busy" ? "Preparing PDF…" : j.state === "error" ? "Couldn't build the PDF. Try again." : ""}</span>`;
+  }
+  function paintRepOut() { const box = $("#rep-out"); if (box) box.innerHTML = repOutHTML(); }
+
+  function renderReports() {
+    const r = S.rep, m = repModel();
+    const sel = (id, opts, val) => `<select class="sel" id="${id}">${Object.entries(opts).map(([k, v]) => `<option value="${esc(k)}" ${k === val ? "selected" : ""}>${esc(v)}</option>`).join("")}</select>`;
+    const people = { "": "Everyone" }; repPeople().forEach((p) => (people[p] = p));
+    if (r.person && !(r.person in people)) people[r.person] = r.person;
+    setTimeout(() => repEnsurePDF(m), 0);
+    return `
+      <div class="topbar band"><div class="band-t"><small class="kicker">Reports</small><h1>Reports</h1></div></div>
+      <div class="rp-cards">${Object.entries(REPORTS).map(([k, d]) => `<a href="#/reports/${k}" class="rp-card ${r.type === k ? "on" : ""}"><b>${esc(d.name)}</b><span>${esc(d.desc)}</span></a>`).join("")}</div>
+      <div class="card rp-bar">
+        <div class="rp-opts">
+          <label>Person ${sel("rep-person", people, r.person)}</label>
+          <label>Meetings ${sel("rep-period", REP_PERIODS, r.period)}</label>
+          ${r.type === "register" ? `<label>Status ${sel("rep-scope", REP_SCOPES, r.scope)}</label>` : ""}
+        </div>
+        <div class="rp-out" id="rep-out">${repOutHTML()}</div>
+      </div>
+      ${repPreview(m)}`;
+  }
+
+  async function repDo(kind) {
+    if (kind === "csv") return repCSV(repModel());
+    const j = S.repJob; if (!j || j.state !== "ready") return;
+    if (kind === "share") {
+      const file = new File([j.blob], j.name, { type: "application/pdf" });
+      navigator.share({ files: [file], title: j.subject, text: j.cover }).catch((e) => { if (e && e.name !== "AbortError") toast("Couldn't open sharing. Use Download or Email instead."); });
+    } else if (kind === "pdf") { downloadBlob(j.blob, j.name); toast("PDF downloaded"); }
+    else if (kind === "email") {
+      downloadBlob(j.blob, j.name);
+      setTimeout(() => { location.href = `mailto:?subject=${encodeURIComponent(j.subject)}&body=${encodeURIComponent(j.cover)}`; }, 300);
+      toast("PDF downloaded. Attach it to the email.");
+    }
+  }
+
+  function repCSV(m) {
+    const q = (v) => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`;
+    const head = ["Action", "Owner", "Owner email", "Status", "Priority", "Due", "Days overdue", "Completed", "Days late", "Original due", "Times rescheduled", "Meeting", "Meeting date", "Notes"];
+    const seen = new Set(), lines = [[`DECISIO.ai · ${m.title}`].map(q).join(","), [m.scope].map(q).join(","), [`Generated ${repDate(m.generated)}`].map(q).join(","), "", head.map(q).join(",")];
+    m.csvRows.forEach((a) => {
+      if (seen.has(a.rec)) return; seen.add(a.rec);
+      const s = sess(a.session) || {};
+      lines.push([a.text, ownerOf(a), a.ownerEmail, a.status, a.priority, isoDay(a.due), isOverdue(a) ? daysOver(a) : "", isoDay(a.completed),
+        closedLate(a) ? dayDiff(a.completed, a.due) : "", a.originalDue && (!a.due || dayDiff(a.originalDue, a.due)) ? isoDay(a.originalDue) : "", a.reschedules || "",
+        isHolder(s) ? "Quick capture" : s.title, isHolder(s) ? "" : isoDay(s.date), a.notes].map(q).join(","));
+    });
+    const base = m.title.replace(/[^A-Za-z0-9 ]/g, "").trim().replace(/ +/g, "_");
+    downloadBlob(new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv" }), `DECISIO_${base}_${isoDay(m.generated)}.csv`);
+    toast("CSV downloaded");
   }
 
   // ---------- Meetings ----------
@@ -1853,7 +2088,13 @@
     if (dy) { deleteSession(dy.dataset.deleteYes, dy); return; }
     const tx = t.closest("[data-tx]");
     if (tx) { e.preventDefault(); S.txMode = tx.dataset.tx; render(); return; }
-    if (t.closest("#csv")) return csv();
+    if (t.closest("[data-to-report]")) {
+      const scope = { overdue: "overdue", done: "done", all: "all" }[S.filter] || "open";
+      Object.assign(S.rep, { type: S.filter === "overdue" ? "overdue" : "register", person: S.owner || "", scope });
+      location.hash = `#/reports/${S.rep.type}`; return;
+    }
+    const rdo = t.closest("[data-rep-do]");
+    if (rdo) { repDo(rdo.dataset.repDo); return; }
     if (t.closest("#sign-out")) {
       e.preventDefault();
       const box = $("#apple-sign-out-button");
@@ -1919,6 +2160,8 @@
   });
   document.addEventListener("change", (e) => {
     if (e.target.id === "owner") { S.owner = e.target.value; S.limit = PAGE; render(); }
+    const rk = { "rep-person": "person", "rep-period": "period", "rep-scope": "scope" }[e.target.id];
+    if (rk) { S.rep[rk] = e.target.value; render(); }
     const ps = e.target.dataset && e.target.dataset.prepSession;
     if (ps) { const L = S.prep.sessions; e.target.checked ? (L.includes(ps) || L.push(ps)) : L.splice(L.indexOf(ps), 1); render(); }
     const pi = e.target.dataset && e.target.dataset.prepItem;
