@@ -709,7 +709,7 @@
     if (S.report && (S.view !== "sessions" || S.report.rec !== S.selected)) S.report = null;
     if (S.view === "actions") S.filterA = S.filter;
     if (S.review && (S.view !== "actions" || S.filter !== "overdue")) S.review = null;
-    if (prev !== S.view) S.q = "";
+    if (prev !== S.view) { S.q = ""; S.pick = null; S.merging = false; }
     if ((S.creating === "action" && S.view !== "actions") || (S.creating === "decision" && S.view !== "decisions")) S.creating = null;
     S.limit = PAGE;
     document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.dataset.view === S.view));
@@ -743,8 +743,9 @@
     const s = sess(a.session);
     const done = a.status === "Done";
     const due = a.due ? `<span class="${isOverdue(a) ? "chip red" : ""}">${esc(isOpen(a) ? relDue(a.due) : fmtDate(a.due))}</span>` : "";
-    return `<div class="row ${done ? "done" : ""} ${S.view === "actions" && S.selectedAction === a.rec ? "sel" : ""}" data-action="${esc(a.rec)}">
-      <button class="check ${done ? "on" : ""}" data-toggle="${esc(a.rec)}" title="${done ? "Mark as open" : "Mark as done"}" aria-label="${done ? "Mark as open" : "Mark as done"}"></button>
+    const picking = S.view === "actions" && S.pick, on = picking && S.pick.has(a.rec);
+    return `<div class="row ${done ? "done" : ""} ${on || (!picking && S.view === "actions" && S.selectedAction === a.rec) ? "sel" : ""}" ${picking ? `data-pick="${esc(a.rec)}"` : `data-action="${esc(a.rec)}"`}>
+      ${picking ? `<span class="pickbox ${on ? "on" : ""}" role="checkbox" aria-checked="${on}"></span>` : `<button class="check ${done ? "on" : ""}" data-toggle="${esc(a.rec)}" title="${done ? "Mark as open" : "Mark as done"}" aria-label="${done ? "Mark as open" : "Mark as done"}"></button>`}
       <div class="body"><div class="t">${esc(a.text)}</div>
         <div class="m">${a.owner ? (S.view === "actions" ? `<a href="#" class="who-link" data-person="${esc(a.owner)}" title="Show only this person's actions">${esc(a.owner)}</a>` : `<span>${esc(a.owner)}</span>`) : ""}${due}${s && !(opts && opts.noMeeting) ? `<span>${esc(s.title)}</span>` : ""}</div></div>
       <div class="end">${a.status !== "Open" && a.status !== "Done" ? statusChip(a.status) : ""}${prioChip(a.priority)}</div>
@@ -928,6 +929,12 @@
     return base.filter((a) => (!S.owner || (S.owner === "__none" ? !a.owner : a.owner === S.owner)) && has(q, a.text, a.owner, a.notes, (sess(a.session) || {}).title));
   }
 
+  function chaseBtn() {
+    if (!S.owner || S.owner === "__none") return "";
+    const c = chaseAll(S.owner);
+    if (!c.n) return "";
+    return `<a class="btn sm gold" href="${c.href}" title="Email ${esc(S.owner)} a list of ${c.over ? "their overdue items" : "their open items"}">${icon(I.send)}Chase ${esc(S.owner.split(" ")[0])}${c.over ? ` · ${c.over} overdue` : ""}</a>`;
+  }
   // Person filter: chips under the status tabs, busiest first, counted within the current tab.
   const PERSON_CHIPS = 10;
   function personBar() {
@@ -942,7 +949,8 @@
     if (i >= 0) shown.push(rest.splice(i, 1)[0]);
     const chip = (k, label, n) => `<a href="#" data-person="${esc(k)}" class="${S.owner === k ? "on" : ""}">${esc(label)}<i>${n}</i></a>`;
     return `<div class="people-bar"><span class="pb-l">Person</span><div class="tabs sm">${chip("", "Everyone", inTab.length)}${shown.map(([k, n]) => chip(k, k, n)).join("")}${tally.has("") ? chip("__none", "Unassigned", tally.get("")) : ""}</div>
-      ${rest.length ? `<select class="sel sm" id="owner"><option value="">More people (${rest.length})</option>${rest.map(([k, n]) => `<option value="${esc(k)}">${esc(k)} · ${n}</option>`).join("")}</select>` : ""}</div>`;
+      ${rest.length ? `<select class="sel sm" id="owner"><option value="">More people (${rest.length})</option>${rest.map(([k, n]) => `<option value="${esc(k)}">${esc(k)} · ${n}</option>`).join("")}</select>` : ""}
+      <div class="pb-tools">${chaseBtn()}<button class="btn sm ${S.pick ? "on" : ""}" data-pick-mode>${S.pick ? "Done selecting" : "Select"}</button><button class="btn sm" data-merge-open title="Merge two spellings of the same person">Merge names</button></div></div>`;
   }
 
   function renderActions() {
@@ -963,7 +971,7 @@
       <div class="split">
         <div class="card"><div class="list">${rows.length ? rows.slice(0, S.limit).map((a) => actionRow(a)).join("") : '<div class="empty">No actions here.</div>'}</div>
           ${rows.length > S.limit ? `<button class="btn block" data-more>Show ${Math.min(PAGE, rows.length - S.limit)} more of ${rows.length - S.limit}</button>` : ""}</div>
-        <div class="card" id="detail">${S.review ? reviewCard() : S.creating === "action" ? newActionForm() : sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
+        <div class="card" id="detail">${S.merging ? mergePanel() : S.pick ? bulkPanel() : S.review ? reviewCard() : S.creating === "action" ? newActionForm() : sel ? actionDetail(sel) : '<div class="empty">Pick an action to see details and update it.</div>'}</div>
       </div>`;
   }
 
@@ -1003,8 +1011,9 @@
     </div>`;
   }
 
-  async function updateAction(a, want) {
-    // Same rules as AppState.updateAction in the app, so the follow-through score reads web edits correctly.
+  // Same rules as AppState.updateAction in the app, so the follow-through score reads web edits correctly.
+  // Returns the fields to write, or null if the edit would empty the action text.
+  function actionChanges(a, want) {
     const changes = {};
     const status = want.status !== undefined ? want.status : a.status;
     if (status !== a.status) changes.status = status;
@@ -1016,7 +1025,7 @@
     for (const k of ["text", "owner", "ownerEmail", "notes"]) {
       if (want[k] !== undefined && want[k].trim() !== (a[k] || "")) changes[k] = want[k].trim();
     }
-    if (changes.text === "") return toast("The action can't be empty");
+    if (changes.text === "") return null;
     if (want.confirm && !a.confirmed && (want.due !== undefined ? want.due : a.due)) changes.confirmed = true;
     if (want.due !== undefined && isoDay(want.due) !== isoDay(a.due)) {
       changes.due = want.due;
@@ -1027,6 +1036,12 @@
       }
       if (want.due && !a.confirmed) changes.confirmed = true;
     }
+    return changes;
+  }
+
+  async function updateAction(a, want) {
+    const changes = actionChanges(a, want);
+    if (!changes) return toast("The action can't be empty");
     if (!Object.keys(changes).length) return toast("Nothing new to save. Your changes are already synced.");
     S.dirty = true;
     // Remember where this action sat, so if the save takes it out of the list we can move on to the next one.
@@ -1056,6 +1071,144 @@
     } finally { S.dirty = false; render(); }
   }
 
+
+  // ---------- Bulk edit, chase, merge names (Dec 2026) ----------
+  // Select mode turns the list's done circles into tick boxes; the right-hand card becomes the bulk panel.
+  // Every change goes through actionChanges, so bulk edits follow the same follow-through rules as one-off edits.
+  const findAct = (rec) => S.actions.find((x) => x.rec === rec) || (S.archived || []).find((x) => x.rec === rec);
+  const peopleList = () => `<datalist id="people-list">${people().map((n) => `<option value="${esc(n)}">`).join("")}</datalist>`;
+
+  function bulkPanel() {
+    const n = S.pick.size, inView = actionsFiltered().length, dis = n && !S.bulkBusy ? "" : "disabled";
+    const due = [["tomorrow", "Tomorrow"], ["week", "Next week"], ["month", "Next month"]];
+    return `<div class="detail bulk">
+      <div class="head"><small class="ctx">Bulk edit</small><h2 class="act-t">${n ? `${n} action${n === 1 ? "" : "s"} selected` : "Tick the actions to change"}</h2>
+        <div class="m"><a href="#" data-bulk-all>Select all ${inView} in this view</a>${n ? '<a href="#" data-bulk-none>Clear</a>' : ""}</div></div>
+      ${S.bulkBusy ? `<div class="banner gold">${esc(S.bulkBusy)}</div>` : ""}
+      <div class="bk"><h3>Status</h3><div class="row-btns wrap">
+        <button class="btn primary" data-bulk="done" ${dis}>Mark done</button><button class="btn" data-bulk="progress" ${dis}>In progress</button>
+        <button class="btn" data-bulk="drop" ${dis} title="Sets the status to Cancelled">Drop</button><button class="btn" data-bulk="archive" ${dis}>Archive</button></div></div>
+      <div class="bk"><h3>New due date</h3><div class="row-btns wrap">${due.map(([k, v]) => `<button class="btn sm" data-bulk-due="${k}" ${dis}>${v}</button>`).join("")}
+        <input type="date" id="bk-due" class="inp sm"><button class="btn sm" data-bulk="date" ${dis}>Set date</button></div>
+        <div class="hint">The new date counts as confirmed. Pushing back a date you'd already confirmed counts as a reschedule, same as the app.</div></div>
+      <div class="bk"><h3>Owner</h3><div class="row-btns"><input id="bk-owner" class="inp" list="people-list" placeholder="Assign to…" autocomplete="off"><button class="btn" data-bulk="owner" ${dis}>Reassign</button></div>${peopleList()}</div>
+      <div class="bk"><button class="btn block" data-bulk-exit>Done selecting</button></div>
+    </div>`;
+  }
+
+  async function bulkRun(kind, arg) {
+    const list = [...S.pick].map(findAct).filter(Boolean);
+    if (!list.length || S.bulkBusy) return;
+    let want;
+    if (kind === "done") want = { status: "Done" };
+    else if (kind === "progress") want = { status: "In Progress" };
+    else if (kind === "drop") want = { status: "Cancelled" };
+    else if (kind === "archive") want = { archived: true };
+    else if (kind === "date") {
+      const v = arg || ($("#bk-due") || {}).value;
+      if (!v) return toast("Pick a date first");
+      want = { due: new Date(v + "T12:00:00"), confirm: true };
+    } else if (kind === "owner") {
+      const o = cleanName(arg != null ? arg : ($("#bk-owner") || {}).value || "");
+      if (!o) return toast("Type a name first");
+      want = { owner: o };
+    }
+    const undo = [], sessions = new Set();
+    let ok = 0, failed = 0;
+    S.dirty = true;
+    for (const a of list) {
+      S.bulkBusy = `Saving ${ok + failed + 1} of ${list.length}…`; render();
+      try {
+        const changes = want.archived ? { archived: true } : actionChanges(a, want);
+        if (!changes || !Object.keys(changes).length) { ok++; continue; }
+        const prev = { status: a.status, owner: a.owner, completed: a.completed };
+        Object.assign(a, await S.source.saveAction(a, changes));
+        if (want.archived) { a.archived = true; S.actions = S.actions.filter((x) => x.rec !== a.rec); (S.archived = S.archived || []).unshift(a); }
+        if (changes.status) { sessions.add(a.session); undo.push([a, { status: prev.status }]); }
+        else if (changes.owner !== undefined) undo.push([a, { owner: prev.owner || "" }]);
+        ok++;
+      } catch (e) {
+        console.error(e); failed++;
+        if (authErr(e)) { toast("Your sign-in expired. Reload and sign in again."); break; }
+      }
+    }
+    S.actions.sort(actionSort);
+    for (const rec of sessions) { try { await autoResolve(rec); } catch (e) { console.error(e); } }
+    S.bulkBusy = null; S.dirty = false; S.pick = new Set();
+    const msg = failed ? `Updated ${ok}. ${failed} couldn't be saved. Try those again.` : `Updated ${plural(ok, "action")}. They'll sync to your iPhone.`;
+    toast(msg, undo.length && !failed ? { label: "Undo", run: () => undoBulk(undo) } : null);
+    render();
+  }
+  async function undoBulk(undo) {
+    S.dirty = true;
+    for (const [a, want] of undo) { try { const ch = actionChanges(a, want); if (ch && Object.keys(ch).length) Object.assign(a, await S.source.saveAction(a, ch)); } catch (e) { console.error(e); } }
+    S.actions.sort(actionSort); S.dirty = false; toast("Restored"); render();
+  }
+
+  // Chase: one email to a person listing what they owe, overdue first. Uses their email if any action has it.
+  function chaseAll(owner) {
+    const mine = S.actions.filter((a) => a.owner === owner && isOpen(a));
+    const over = mine.filter(isOverdue).sort((a, b) => a.due - b.due);
+    const items = (over.length ? over : mine.slice().sort(actionSort)).slice(0, 20);
+    const email = (mine.find((a) => a.ownerEmail) || {}).ownerEmail || "";
+    const first = owner.split(" ")[0];
+    const line = (a) => { const s = sess(a.session); return `• ${a.text}${a.due ? ` (due ${fmtDate(a.due)})` : ""}${s && !isHolder(s) ? ` · ${s.title}` : ""}`; };
+    const rest = (over.length ? over.length : mine.length) - items.length;
+    const body = `Hi ${first},\n\n${over.length === 1 ? `One item from our meetings is past its due date. Could you give me a quick update, or a new date?` : over.length ? `A few items from our meetings are past their due dates. Could you give me a quick update on these, or a new date for each?` : `Here's what I have open with you from our meetings. Could you give me a quick update when you have a minute?`}\n\n${items.map(line).join("\n")}${rest > 0 ? `\n…and ${rest} more.` : ""}\n\nThanks,\n${(S.profile && S.profile.name) || myName() || ""}`.trim();
+    const subject = over.length === 1 ? "Overdue item: quick update" : over.length ? `Overdue items: ${over.length} to update` : "Open items: quick update";
+    return { href: `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`, n: items.length + Math.max(0, rest), over: over.length };
+  }
+
+  // Merge names: rewrites the owner on every action (archived too) so one person isn't split across two spellings.
+  function nameSuggestions() {
+    const count = new Map();
+    [...S.actions, ...(S.archived || [])].forEach((a) => { if (a.owner) count.set(a.owner, (count.get(a.owner) || 0) + 1); });
+    const names = [...count.keys()], out = [];
+    for (const a of names) {
+      const al = a.toLowerCase();
+      if (al.includes("@") || al.length < 3) continue;
+      const hits = names.filter((b) => b !== a && b.toLowerCase() !== al && b.split(" ").length > a.split(" ").length &&
+        b.toLowerCase().split(" ")[0].startsWith(al.split(" ")[0]) && (a.split(" ").length === 1 || b.toLowerCase().startsWith(al)));
+      if (hits.length === 1) out.push({ from: a, to: hits[0], n: count.get(a) });
+    }
+    names.forEach((a) => names.forEach((b) => { if (a < b && a.toLowerCase() === b.toLowerCase()) out.push({ from: count.get(a) < count.get(b) ? a : b, to: count.get(a) < count.get(b) ? b : a, n: Math.min(count.get(a), count.get(b)) }); }));
+    return out.slice(0, 10);
+  }
+  function mergePanel() {
+    const count = new Map();
+    [...S.actions, ...(S.archived || [])].forEach((a) => { if (a.owner) count.set(a.owner, (count.get(a.owner) || 0) + 1); });
+    const names = [...count.keys()].sort((a, b) => a.localeCompare(b)), sug = nameSuggestions();
+    return `<div class="detail bulk">
+      <div class="head"><small class="ctx">People</small><h2 class="act-t">Merge names</h2>
+        <p class="hint" style="margin:6px 0 0">When one person shows up under two names, merge them. Every action under the first name moves to the second, including done and archived ones, and syncs to your iPhone.</p></div>
+      ${S.bulkBusy ? `<div class="banner gold">${esc(S.bulkBusy)}</div>` : ""}
+      ${sug.length ? `<div class="bk"><h3>Looks like the same person</h3>${sug.map((x) => `<div class="mg-row"><span><b>${esc(x.from)}</b> <i>(${x.n})</i> → <b>${esc(x.to)}</b></span><button class="btn sm" data-merge-from="${esc(x.from)}" data-merge-to="${esc(x.to)}" ${S.bulkBusy ? "disabled" : ""}>Merge</button></div>`).join("")}</div>` : ""}
+      <div class="bk"><h3>Merge any two</h3><div class="kv">
+        <label for="mg-from">Move</label><select id="mg-from" class="sel">${names.map((n) => `<option value="${esc(n)}">${esc(n)} (${count.get(n)})</option>`).join("")}</select>
+        <label for="mg-to">Into</label><input id="mg-to" class="inp" list="people-list" placeholder="The name to keep" autocomplete="off">
+        <span></span><div><button class="btn primary" data-merge-go ${S.bulkBusy ? "disabled" : ""}>Merge</button></div></div>${peopleList()}</div>
+      <div class="hint">Future meetings may still use the short name. Merge again, or fix the owner when you review the meeting.</div>
+      <div class="bk"><button class="btn block" data-merge-exit>Close</button></div>
+    </div>`;
+  }
+  async function mergeNames(from, to) {
+    to = cleanName(to || "");
+    if (!from || !to) return toast("Pick both names first");
+    if (from === to) return toast("Those are the same name");
+    const list = [...S.actions, ...(S.archived || [])].filter((a) => a.owner === from);
+    S.pick = new Set(list.map((a) => a.rec));
+    S.dirty = true;
+    let ok = 0, failed = 0;
+    for (const a of list) {
+      S.bulkBusy = `Moving ${ok + failed + 1} of ${list.length} to ${to}…`; render();
+      try { Object.assign(a, await S.source.saveAction(a, { owner: to })); ok++; }
+      catch (e) { console.error(e); failed++; if (authErr(e)) { toast("Your sign-in expired. Reload and sign in again."); break; } }
+    }
+    S.bulkBusy = null; S.dirty = false; S.pick = null;
+    if (S.owner === from) S.owner = to;
+    toast(failed ? `Moved ${ok}. ${failed} couldn't be saved. Try again.` : `Merged: ${plural(ok, "action")} now under ${to}.`);
+    render();
+  }
 
   // ---------- Overdue review: one at a time, like the app's OverdueReviewView ----------
   function startReview() {
@@ -2008,6 +2161,21 @@
     if (t.closest("[data-review]")) { startReview(); return; }
     const rv = t.closest("[data-rv]");
     if (rv) { if (rv.dataset.rv !== "chase") e.preventDefault(); reviewDo(rv.dataset.rv); return; }
+    if (t.closest("[data-pick-mode]")) { S.pick = S.pick ? null : new Set(); S.merging = false; S.review = null; render(); return; }
+    const pkb = t.closest("[data-pick]");
+    if (pkb) { e.preventDefault(); const r = pkb.dataset.pick; S.pick.has(r) ? S.pick.delete(r) : S.pick.add(r); render(); return; }
+    if (t.closest("[data-bulk-all]")) { e.preventDefault(); actionsFiltered().forEach((a) => S.pick.add(a.rec)); render(); return; }
+    if (t.closest("[data-bulk-none]")) { e.preventDefault(); S.pick = new Set(); render(); return; }
+    if (t.closest("[data-bulk-exit]")) { S.pick = null; render(); return; }
+    const bd = t.closest("[data-bulk-due]");
+    if (bd) { const d = today0(), k = bd.dataset.bulkDue; if (k === "tomorrow") d.setDate(d.getDate() + 1); if (k === "week") d.setDate(d.getDate() + 7); if (k === "month") d.setMonth(d.getMonth() + 1); bulkRun("date", isoDay(d)); return; }
+    const bk = t.closest("[data-bulk]");
+    if (bk) { bulkRun(bk.dataset.bulk); return; }
+    if (t.closest("[data-merge-open]")) { S.merging = !S.merging; S.pick = null; S.review = null; render(); return; }
+    if (t.closest("[data-merge-exit]")) { S.merging = false; render(); return; }
+    const mf = t.closest("[data-merge-from]");
+    if (mf) { mergeNames(mf.dataset.mergeFrom, mf.dataset.mergeTo).then(() => { S.merging = true; render(); }); return; }
+    if (t.closest("[data-merge-go]")) { mergeNames(($("#mg-from") || {}).value, ($("#mg-to") || {}).value).then(() => { S.merging = true; render(); }); return; }
     const pb = t.closest("[data-person]");
     if (pb) { e.preventDefault(); e.stopPropagation(); const k = pb.dataset.person; S.owner = pb.classList.contains("who-link") && S.owner === k ? "" : k; S.limit = PAGE; render(); return; }
     const tg = t.closest("[data-toggle]");

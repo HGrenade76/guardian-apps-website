@@ -291,3 +291,20 @@ select.sel.sm{height:30px;font-size:12px;padding:0 6px}
 .detail .head h2.act-t{font-size:16px;font-weight:650;line-height:1.45;letter-spacing:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .detail .head h2.act-t.long{-webkit-line-clamp:6}
 .kv textarea#f-text{font-weight:500;font-size:14px;line-height:1.5}
+
+/* Bulk edit, chase, merge names (Dec 2026) */
+.pb-tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn.sm.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.gold{background:#FBF3E1;border-color:#EBD9AE;color:var(--gold-tx)}.btn.gold:hover{background:#F6E9C9}
+.pickbox{width:20px;height:20px;border-radius:6px;border:2px solid #B8C0CE;background:#fff;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.pickbox.on{background:var(--gold);border-color:var(--gold)}
+.pickbox.on::after{content:"";width:5px;height:9px;border:solid #121212;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.row[data-pick]{user-select:none}
+.bulk .head .m a{color:var(--gold-tx);font-weight:600;text-decoration:none}
+.bk{border-top:1px solid var(--line);padding-top:14px}
+.bk h3{margin-bottom:10px}
+.row-btns.wrap{flex-wrap:wrap}
+.inp.sm{height:30px;flex:0 1 150px;font-size:13px}
+.banner.gold{background:#FBF3E1;color:var(--gold-tx);font-weight:600}
+.mg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #F0EFEB}
+.mg-row:last-child{border-bottom:0}.mg-row i{color:var(--sub);font-style:normal}
