@@ -628,7 +628,7 @@ Fix: 1) an empty workout shows a clear empty state per person: "Add your first e
 
 ## ☑ Landi joined from her own phone on 20261219.1 (19 Dec) — confirm screen fine, join worked
 
-## ☐ H7 · A session invite to a second phone spins on "Opening the invite…" forever (19 Dec, after 15a)
+## ☑ H7 · Session invite spun forever — 4489975c (the "already in the household" branch never closed its request, since 20261114.1, every invite since 20261204.2; confirm "Train with Hein · …", 15 s limits and watchdog, both phones log the steps). HomeSyncLine import 585bb970. Not yet on phones: build after C1
 ```
 H7 · Two-phone session invite is a dead end. Landi has joined my household from her own phone (20261219.1 on both). When I invite her to start a session together on two phones, her phone opens TwoPlates from Messages and shows a sheet "Opening the invite…" with a spinner that never ends; nothing else happens. First find the root cause (which step never answers: link parse, share accept, record fetch, or a missing handler for the session-invite link type, as opposed to the household invite) and say since which build. Fix: the invite opens to a confirm ("Train with Hein · Upper body · Join") and joins the session on her phone per 18b; any failure stops within 15 s with a plain reason and a Try again / Close, never an endless spinner. Add the steps to Copy check's "Invite and join steps" (sent, opened, accepted, joined, or the failure) on both phones. Tests: unit tests for the session-invite link and the 15 s timeout; a UI test that opens a session-invite link on a second simulated member. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
