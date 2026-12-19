@@ -9,4 +9,7 @@ window.DX_CONFIG = {
   // Development environment token, used only with ?dev to test builds run from Xcode. Create it in the
   // CloudKit Console with the environment switched to Development (Tokens & Keys > API Tokens).
   devApiToken: "",
+  // Web access is Pro-only: the app publishes its plan to iCloud (WebProfile.plan / proUntil).
+  // Set to false to let everyone in (for example while the app update rolls out).
+  requirePro: true,
 };

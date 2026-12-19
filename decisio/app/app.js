@@ -391,7 +391,8 @@
       try {
         const res = await this.db.fetchRecords([{ recordName: "profile" }], { zoneID: { zoneName: "WebAudio" } });
         const f = res.records && res.records[0] && res.records[0].fields;
-        return f ? { name: (f.reporterName && f.reporterName.value) || "", org: (f.organizationName && f.organizationName.value) || "" } : null;
+        return f ? { name: (f.reporterName && f.reporterName.value) || "", org: (f.organizationName && f.organizationName.value) || "",
+          plan: (f.plan && f.plan.value) || "", proUntil: f.proUntil && f.proUntil.value ? new Date(f.proUntil.value) : null } : null;
       } catch (e) { return null; }
     },
     async deleteAudio(s) {
@@ -599,9 +600,24 @@
           "We couldn't find DECISIO meetings in this iCloud account. Open DECISIO on your iPhone with the same Apple ID, check that iCloud sync is on in the app's Settings, then try again.",
           '<button class="btn primary block" id="retry">Check again</button><a class="btn block" href="/decisio.html">Get DECISIO for iPhone</a>' + signOutLink());
       }
+      // Web access is a Pro feature. The app publishes its plan to the user's own iCloud (WebProfile).
+      const prof = await S.source.profile();
+      S.profile = prof;
+      if (CFG.requirePro !== false) {
+        const GRACE = 3 * DAY;
+        if (!prof || !prof.plan) {
+          return gate("Update DECISIO on your iPhone",
+            "DECISIO on the web is part of DECISIO Pro. Update the app on your iPhone and open it once, so it can confirm your plan, then check again here.",
+            '<button class="btn primary block" id="retry">Check again</button><a class="btn block" href="https://apps.apple.com/us/app/decisio-ai/id6759219287">Open in the App Store</a>' + signOutLink());
+        }
+        if (prof.plan !== "pro" || !prof.proUntil || prof.proUntil.getTime() + GRACE < Date.now()) {
+          return gate("DECISIO on the web is part of Pro",
+            "Your meetings are safe in your iCloud. Upgrade to DECISIO Pro in the app on your iPhone, open the app once, then check again here.",
+            '<button class="btn primary block" id="retry">I upgraded, check again</button><a class="btn block" href="/decisio.html">See what Pro includes</a><a class="btn block" href="?demo">See a demo</a>' + signOutLink());
+        }
+      }
       apply(data);
       showApp();
-      S.source.profile().then((p) => { S.profile = p; });
     } catch (e) {
       console.error("DECISIO load error", e);
       const code = errText(e);
@@ -701,7 +717,7 @@
   function route() {
     const [, view, arg] = (location.hash || "#/today").split("/");
     const prev = S.view;
-    S.view = ["today", "actions", "sessions", "decisions", "prep", "reports"].includes(view) ? view : "today";
+    S.view = ["today", "actions", "sessions", "decisions", "prep", "reports", "ask"].includes(view) ? view : "today";
     if (S.view === "actions") S.filter = ["open", "progress", "blocked", "overdue", "week", "done", "confirm", "all", "archived"].includes(arg) ? arg : (S.filterA || "open");
     if (S.view === "decisions") S.filter = ["Active", "Resolved", "Reversed", "Superseded", "all"].includes(arg) ? arg : "Active";
     if (S.view === "reports" && REPORTS[arg]) S.rep.type = arg;
@@ -722,7 +738,7 @@
     const n = S.actions.filter(isOverdue).length;
     const b = $("#badge");
     b.hidden = !n; b.textContent = n;
-    const views = { today: renderToday, actions: renderActions, sessions: renderSessions, decisions: renderDecisions, prep: renderPrep, reports: renderReports };
+    const views = { today: renderToday, actions: renderActions, sessions: renderSessions, decisions: renderDecisions, prep: renderPrep, reports: renderReports, ask: renderAsk };
     const typing = document.activeElement && document.activeElement.id === "q";
     $("#main").innerHTML = (S.demo ? '<div class="demo-bar">You\'re looking at sample data. Sign in to see your own meetings.</div>' : "") + views[S.view]();
     if (S.view === "sessions" && S.selected) { loadTranscript(); loadAudio(); }
@@ -900,8 +916,10 @@
     ].filter(Boolean).join("");
     const slip = sc.slipping.slice(0, 5).map((a) => `<div class="row" data-action="${esc(a.rec)}"><div class="body"><div class="t">${esc(a.text)}</div>
         <div class="m">${a.originalDue ? `<span>orig. ${esc(fmtDate(a.originalDue))}</span>` : ""}${a.reschedules ? `<span>pushed ${a.reschedules}×</span>` : ""}<span class="chip red">due ${esc(fmtDate(a.due || a.originalDue))}</span></div></div></div>`).join("");
-    const wait = sc.groups.slice(0, 6).map((g) => `<a class="row" href="#/actions/all" data-owner-filter="${esc(g.owner)}"><div class="body"><div class="t">${esc(g.owner)}</div>
-        <div class="m"><span>${g.items.length} outstanding</span>${g.overdue ? `<span class="chip red">${g.overdue} overdue</span>` : ""}</div></div></a>`).join("");
+    // Each person gets a drafted follow-up: one email listing what they owe you, overdue first.
+    const wait = sc.groups.slice(0, 6).map((g) => `<div class="row wait-row"><a class="body" href="#/actions/all" data-owner-filter="${esc(g.owner)}"><div class="t">${esc(g.owner)}</div>
+        <div class="m"><span>${g.items.length} outstanding</span>${g.overdue ? `<span class="chip red">${g.overdue} overdue</span>` : ""}</div></a>
+        <div class="end"><a class="btn sm gold" href="${chaseAll(g.owner).href}" title="Opens an email to ${esc(g.owner)} listing what they owe you">${icon(I.send)}Follow up</a></div></div>`).join("");
     return `<div class="card ft">
       <div class="topbar"><h3 style="margin:0">Follow-through · last 90 days</h3><span class="right muted ft-who">Counted as yours: owner matches “${esc(sc.user)}” <button class="btn sm" data-setname>Change</button></span></div>
       <div class="ft-grid">
@@ -1565,6 +1583,105 @@
     toast("CSV downloaded");
   }
 
+  // ---------- Ask (Dec 2026) ----------
+  // Plain-language questions answered from the data already in this page: actions, decisions and meeting
+  // summaries. No AI call and nothing leaves the browser. The app's Ask My Work (AI) stays on the iPhone.
+  const STOP = new Set("a an the and or of to in on for with about what whats what's who whom does do did is are was were has have had i me my mine we our us you your it its this that these those when where which how much many any all from by at as be been last latest recent recently show tell list give please still open there their them they he she his her decide decided decision decisions agreed agree owe owes owed overdue late slipping behind meet met meeting meetings spoke talked actions action".split(" "));
+  S.ask = { q: "", res: null };
+
+  function askPerson(q) {
+    const names = people();
+    let best = null;
+    for (const n of names) {
+      const full = n.toLowerCase(), first = full.split(" ")[0];
+      if (q.includes(full)) { if (!best || full.length > best.len) best = { name: n, len: full.length }; continue; }
+      if (first.length >= 3 && new RegExp(`\\b${first.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(q)) {
+        const same = names.filter((m) => m.toLowerCase().split(" ")[0] === first);
+        if (same.length === 1 && (!best || first.length > best.len)) best = { name: n, len: first.length };
+      }
+    }
+    return best && best.name;
+  }
+
+  function askAnswer(raw) {
+    const q = raw.toLowerCase().trim();
+    if (!q) return null;
+    const who = askPerson(q), me = myName();
+    const words = q.replace(/[^a-z0-9@\s-]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w) && !(who && who.toLowerCase().split(" ").includes(w)));
+    const ownedBy = (n) => (a) => (a.owner || "").toLowerCase() === n.toLowerCase();
+    const r = { head: "", actions: [], decisions: [], meetings: [] };
+    const metWith = (n) => meetings().filter((s) => s.participants.some((p) => p.toLowerCase() === n.toLowerCase() || p.toLowerCase().split(" ")[0] === n.toLowerCase().split(" ")[0] && n.split(" ").length === 1));
+
+    if (/\b(last|when)\b.*\b(met|meet|meeting|spoke|talked)\b/.test(q) && who) {
+      r.meetings = metWith(who).slice(0, 8);
+      r.head = r.meetings.length ? `You last met ${who} on ${fmtDay(r.meetings[0].date)}, in “${r.meetings[0].title}”.` : `No meetings with ${who} as a participant.`;
+      r.actions = S.actions.filter((a) => ownedBy(who)(a) && isOpen(a)).sort(actionSort).slice(0, 10);
+      return r;
+    }
+    if (/\b(decide|decided|decision|decisions|agreed|agree)\b/.test(q)) {
+      let ds = S.decisions;
+      if (who) { const recs = new Set(metWith(who).map((s) => s.rec)); ds = ds.filter((d) => recs.has(d.session)); }
+      if (words.length) ds = ds.filter((d) => words.some((w) => has(w, d.text, d.tags, d.notes, (sess(d.session) || {}).title)));
+      r.decisions = ds.slice(0, 25);
+      r.head = r.decisions.length ? `${plural(r.decisions.length, "decision")}${who ? ` from meetings with ${who}` : ""}${words.length ? ` mentioning ${words.join(", ")}` : ""}.` : "No decisions match that.";
+      return r;
+    }
+    if (/\b(i owe|do i owe|my actions|my open|on my plate|mine)\b/.test(q) && !who) {
+      r.actions = S.actions.filter((a) => isMine(a.owner, me) && isOpen(a)).sort(actionSort);
+      const od = r.actions.filter(isOverdue).length;
+      r.head = me ? `You have ${plural(r.actions.length, "open action")}${od ? `, ${od} overdue` : ""}.` : "Set your name on the Today page so I know which actions are yours.";
+      return r;
+    }
+    if (/\b(overdue|late|slipping|behind|past due)\b/.test(q)) {
+      r.actions = S.actions.filter((a) => isOverdue(a) && (!who || ownedBy(who)(a))).sort((a, b) => a.due - b.due);
+      r.head = r.actions.length ? `${plural(r.actions.length, "action")} overdue${who ? ` for ${who}` : ""}. The oldest is ${daysOver(r.actions[0])} days past due.` : `Nothing overdue${who ? ` for ${who}` : ""}.`;
+      return r;
+    }
+    if (who) {
+      r.actions = S.actions.filter((a) => ownedBy(who)(a) && isOpen(a)).sort(actionSort);
+      const od = r.actions.filter(isOverdue).length, m = metWith(who);
+      r.meetings = m.slice(0, 5);
+      r.head = `${who} has ${plural(r.actions.length, "open action")}${od ? `, ${od} overdue` : ""}.${m.length ? ` Last met ${fmtDate(m[0].date)}.` : ""}`;
+      if (words.length) r.actions = r.actions.filter((a) => words.some((w) => has(w, a.text, a.notes, (sess(a.session) || {}).title)));
+      return r;
+    }
+    if (!words.length) return { head: "Try a name, a topic, or one of the questions below.", actions: [], decisions: [], meetings: [] };
+    const hit = (...p) => words.every((w) => has(w, ...p)) || words.filter((w) => has(w, ...p)).length >= Math.max(1, Math.ceil(words.length * 0.6));
+    r.actions = S.actions.filter((a) => hit(a.text, a.notes, a.owner, (sess(a.session) || {}).title)).sort(actionSort).slice(0, 25);
+    r.decisions = S.decisions.filter((d) => hit(d.text, d.tags, d.notes, (sess(d.session) || {}).title)).slice(0, 15);
+    r.meetings = meetings().filter((s) => hit(s.title, s.summary, s.themes, s.participants, s.implication)).slice(0, 10);
+    const n = r.actions.length + r.decisions.length + r.meetings.length;
+    r.head = n ? `Found ${[r.meetings.length && plural(r.meetings.length, "meeting"), r.decisions.length && plural(r.decisions.length, "decision"), r.actions.length && plural(r.actions.length, "action")].filter(Boolean).join(", ")} about “${words.join(" ")}”.` : `Nothing about “${words.join(" ")}” in your actions, decisions or meeting summaries.`;
+    return r;
+  }
+
+  function askSuggestions() {
+    const sc = score(), top = sc.groups[0], first = S.actions.find(isOverdue);
+    const theme = (meetings().find((s) => s.themes.length) || {}).themes;
+    return [
+      top && `What does ${top.owner} owe me?`,
+      "What's overdue?",
+      "What do I owe?",
+      top && `When did I last meet ${top.owner}?`,
+      theme && `What did we decide about ${theme[0].split(" ").slice(0, 2).join(" ")}?`,
+    ].filter(Boolean).slice(0, 5);
+  }
+
+  function renderAsk() {
+    const r = S.ask.res;
+    return `
+      <div class="topbar band"><div class="band-t"><small class="kicker">Ask</small><h1>Ask your work</h1></div></div>
+      <form id="ask-form" class="ask-box"><input id="ask-in" class="inp" placeholder="e.g. What does Ginny owe me?" value="${esc(S.ask.q)}" autocomplete="off"><button class="btn primary" type="submit">Ask</button></form>
+      <div class="quick">${askSuggestions().map((x) => `<button type="button" class="btn sm" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>
+      ${r ? `<div class="card ask-res"><p class="ask-head">${esc(r.head)}</p>
+        ${r.meetings.length ? `<h3>Meetings</h3><div class="list">${r.meetings.map(sessionRow).join("")}</div>` : ""}
+        ${r.decisions.length ? `<h3>Decisions</h3><div class="list">${r.decisions.map(decisionRow).join("")}</div>` : ""}
+        ${r.actions.length ? `<h3>Actions</h3><div class="list">${r.actions.slice(0, 40).map((a) => actionRow(a)).join("")}</div>${r.actions.length > 40 ? `<p class="muted">+${r.actions.length - 40} more in Actions</p>` : ""}` : ""}
+      </div>` : ""}
+      <p class="hint">Answers come from your actions, decisions and meeting summaries, worked out in this browser. For AI answers across everything, use Ask My Work in the app.</p>`;
+  }
+  function runAsk(q) { S.ask.q = q; S.ask.res = askAnswer(q); render(); }
+
   // ---------- Meetings ----------
   function renderSessions() {
     const q = S.q.toLowerCase();
@@ -2176,6 +2293,8 @@
     const mf = t.closest("[data-merge-from]");
     if (mf) { mergeNames(mf.dataset.mergeFrom, mf.dataset.mergeTo).then(() => { S.merging = true; render(); }); return; }
     if (t.closest("[data-merge-go]")) { mergeNames(($("#mg-from") || {}).value, ($("#mg-to") || {}).value).then(() => { S.merging = true; render(); }); return; }
+    const ak = t.closest("[data-ask]");
+    if (ak) { runAsk(ak.dataset.ask); return; }
     const pb = t.closest("[data-person]");
     if (pb) { e.preventDefault(); e.stopPropagation(); const k = pb.dataset.person; S.owner = pb.classList.contains("who-link") && S.owner === k ? "" : k; S.limit = PAGE; render(); return; }
     const tg = t.closest("[data-toggle]");
@@ -2206,7 +2325,7 @@
     if (t.closest("[data-setname]")) { S.editName = true; render(); const i = $("#name-in"); if (i) i.focus(); return; }
     if (t.closest("[data-name-cancel]")) { S.editName = false; render(); return; }
     const of = t.closest("[data-owner-filter]");
-    if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; return; }
+    if (of) { S.owner = of.dataset.ownerFilter; S.filterA = "all"; S.pick = null; return; }
     if (t.closest("[data-refresh]")) { refresh(); return; }
     const rq = t.closest("[data-requeue]");
     if (rq) { requeue(rq.dataset.requeue); return; }
@@ -2374,6 +2493,7 @@
     }
   });
   document.addEventListener("submit", (e) => {
+    if (e.target.id === "ask-form") { e.preventDefault(); runAsk(($("#ask-in") || {}).value || ""); return; }
     if (e.target.id === "new-action") {
       e.preventDefault();
       const text = $("#n-text").value.trim(), owner = $("#f-owner").value.trim(), v = $("#f-due").value;

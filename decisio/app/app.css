@@ -308,3 +308,13 @@ select.sel.sm{height:30px;font-size:12px;padding:0 6px}
 .banner.gold{background:#FBF3E1;color:var(--gold-tx);font-weight:600}
 .mg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #F0EFEB}
 .mg-row:last-child{border-bottom:0}.mg-row i{color:var(--sub);font-style:normal}
+.wait-row{cursor:default;align-items:center}
+.wait-row > a.body{text-decoration:none;color:inherit}
+.wait-row .end{flex-direction:row}
+/* Ask */
+.ask-box{display:flex;gap:10px}
+.ask-box .inp{height:46px;font-size:15px}
+.ask-box .btn{height:46px}
+.ask-res{display:flex;flex-direction:column;gap:8px}
+.ask-res h3{margin-top:10px}
+.ask-head{margin:0;font-size:16px;font-weight:600;line-height:1.45}
