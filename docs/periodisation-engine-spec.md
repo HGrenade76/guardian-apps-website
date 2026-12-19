@@ -118,6 +118,8 @@ Deload = 50–60% of the week's sets at the same loads, RIR ≥ 4, or a full wee
 
 *Rounding (19 Dec 2026, mirrors the twoplates-ios copy):* adults: main lifts halve rounded down, accessories and isolation halve rounded up, never below 2 sets (3 → 2, 4 → 2, 5 → 3); saved programs' Lighter week follows the same rule. A move already at 2 sets stays at 2, so a week with several of them lands up to about 71 % (accepted 19 Dec; RIR ≥ 4 carries the deload). Moves above 2 sets land at 50–67 %. Teens unchanged: halve rounded down, minimum 1. Stored weeks keep what they had.
 
+*Deload effort (19 Dec 2026, mirrors the twoplates-ios copy):* every set in a deload week, the taper week before a target date and a saved program's Lighter week has RIR 4 or more: both ends of a range rise to at least 4, a higher range is kept (1–3 → 4, 2–4 → 4, 3–5 → 4–5, 5–6 stays). Applied last, so pinned rows and a sport day's power move are covered. Ranges only get easier, so a teen's effort never rises. A sport day's power move keeps its sets on a deload (low fatigue, speed is kept; accepted 19 Dec). This is what lets a deload carry up to about 71 % of the week before's sets.
+
 Scheduled: every 4th week (teens, novices), every 5th–6th week (intermediate, advanced).
 
 Triggered early when **two** of the following occur in one week:

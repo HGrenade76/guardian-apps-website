@@ -589,7 +589,7 @@ Unit tests on a copy of the store. One item only. Work in this chat, no helper a
 
 ## ☑ W6b · A superset half cut to 1 set — 9a64d8f5 (cap drop; required moves keep 2 sets; same moves every week; one-bar UI test with a teen partner passes); spec mirrored 19 Dec. Open: deload 1-set accessories → W6c; teen intro week 1 set kept (decided 19 Dec)
 
-## ☐ W6d · Deload RIR ≥ 4 as §6 says (after W6c)
+## ☑ W6d · Deload RIR ≥ 4 as §6 says — 93eda6c6 (deload, taper, Lighter week; applied last; power move keeps its sets, accepted 19 Dec); §6 mirrored
 ```
 W6d · Deload weeks give RIR 3–4, but §6 says RIR ≥ 4 for every deload set, and that is what lets a deload week carry up to 71 % of the sets. Make every deload set RIR 4 or more, adults and teens (teens only get easier, never harder), program weeks and saved programs' Lighter week. Newly generated weeks only. Tests: every deload set across the generator grid has RIR ≥ 4; non-deload weeks unchanged. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
