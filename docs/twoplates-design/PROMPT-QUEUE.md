@@ -631,6 +631,11 @@ Fix: 1) an empty workout shows a clear empty state per person: "Add your first e
 W1c · Xcode shows two warnings in SetupAgainCards: (1) "Main actor-isolated static property 'wearKey' can not be referenced from a nonisolated context" — becomes an error under Swift 6; fix the isolation properly (move the key to a nonisolated constant or isolate the caller), no @preconcurrency or nonisolated(unsafe) shortcuts; (2) "Left side of nil coalescing operator '??' has non-optional type 'FirstRunCards.Where'" — remove the dead '??' and check the default it meant to give still holds. Then build the app and list every remaining warning in the project with file and line (report only). Run only Set-up again tests. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☐ W7b · Name an add-as-you-go session by what was trained (after W1c)
+```
+W7b · A Quick start "add as you go" session finished as "Workout" (Dec 18). Name it at finish from what was done, the way built sessions already are: by day type when it matches one ("Push day", "Pull day", "Leg day", "Upper", "Full body"), otherwise by its top muscle groups ("Chest and arms"). Never "Workout" or "Strength". Same for a together session, per person. Tests in Core for the naming; one UI check. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ 15 · Solid panels (SPEC-UPDATE-37, option B), after H3 and 11b — split 19 Dec into 15a (component, Home, Train, Quick start preview), 15b (Progress, My stats, Programs, Meals, Buddies, Me, session overview), 15c (set screen §4 and Meals › Plan §5); review captures after each
 ```
 One item: apply SPEC-UPDATE-37 "Solid panels". git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups 40-compare.png and 41-b-set-and-meals.png into docs/design.

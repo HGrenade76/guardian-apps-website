@@ -40,3 +40,8 @@ Rules for the cleanup tool: backup copy first, nothing waiting to upload, confir
 - Trimmed: Oct 13 Lower 1 3708 → 5 min and Oct 17 Upper 1 1187 → 10 min (sets back-filled in 0–4 min); Oct 18 Lower 1945 → 1875 min.
 - Still impossible lengths, because their done sets themselves are spread over hours: Oct 6 20:51 Extra · catch-up (557 min), Oct 18 20:47 Lower (1875), Oct 25 11:29 Chest and arms (293). Fix by hand with item 16's "Trim time", no more one-time code.
 - 3 Dec merged and marked together. Oct 19 Conditioning removed. Upload was pending at the time of the check (6 store records, 13 share records).
+
+## Copy check on 20261219.1 (19 Dec 10:53)
+- Server matches the phone: 22/22 sessions, 577/577 sets, 131 exercises, 205 shopping, 22 planned weeks. Nothing waiting.
+- New since the restore: Dec 17 16:23 Push (planned · together, Hein only, 57 min); Dec 18 19:11 "Workout" (adHoc, 1 min, 3 sets at the suggestion), likely the add-as-you-go test.
+- Questions for Hein: did Lenaigh log sets on Dec 17 (only Hein's session exists)? Is Dec 18 "Workout" a test to delete?
