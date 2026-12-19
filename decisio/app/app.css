@@ -207,8 +207,8 @@ select.sel{height:38px;border:1px solid #D5DAE3;border-radius:10px;background:#f
 select.sel.sm{height:30px;font-size:12px;padding:0 6px}
 #prep-goal{width:100%;border:1px solid #D5DAE3;border-radius:9px;padding:8px 10px;background:#fff;resize:vertical;line-height:1.45}
 .agenda-prev{border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.ap-head{background:#1E3A5F;color:#fff;padding:18px;display:flex;flex-direction:column;gap:6px}
-.ap-head small{color:#93C5FD;font-size:10px;font-weight:700;letter-spacing:1.5px}.ap-head b{font-size:18px}.ap-head span{color:#CBD5E1;font-size:13px}
+.ap-head{background:#1C1C1A;border-bottom:3px solid var(--gold);color:#fff;padding:18px;display:flex;flex-direction:column;gap:6px}
+.ap-head small{color:var(--gold);font-size:10px;font-weight:700;letter-spacing:1.5px}.ap-head b{font-size:18px}.ap-head span{color:#B7B6B0;font-size:13px}
 .ap-goal{padding:14px 18px;border-bottom:1px solid var(--line)}.ap-goal small{display:block;color:var(--sub);font-size:10px;font-weight:700;letter-spacing:.8px;margin-bottom:4px}
 .ap-sec{padding:12px 18px;border-bottom:1px solid #F3F4F6}
 .ap-p{border-left:3px solid var(--c);color:var(--c);font-size:10px;font-weight:800;letter-spacing:1px;padding-left:8px;margin-bottom:6px}
@@ -318,3 +318,13 @@ select.sel.sm{height:30px;font-size:12px;padding:0 6px}
 .ask-res{display:flex;flex-direction:column;gap:8px}
 .ask-res h3{margin-top:10px}
 .ask-head{margin:0;font-size:16px;font-weight:600;line-height:1.45}
+
+/* Meeting prep filters (Dec 2026) */
+.prep-f{display:flex;flex-direction:column;gap:8px;background:var(--bg);border-radius:12px;padding:12px 14px}
+.prep-f h3{margin:0}
+.pf-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pf-row .pb-l{min-width:58px}
+.pf-only{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-weight:600;font-size:13px;cursor:pointer}
+.pf-only input{width:16px;height:16px;margin:0;align-self:center}
+.pf-only .hint{margin:0;font-weight:400}
+input[type=checkbox],input[type=radio]{accent-color:var(--gold)}

@@ -2042,8 +2042,8 @@
   // Nothing is saved to iCloud, the same as the app; the agenda goes out by email, copy or calendar file.
   const PREP_TYPES = ["Follow-up", "Decision", "Review", "Escalation"];
   const PURPOSES = ["Decide", "Update", "Review", "Close"];
-  const PURPOSE_COLOR = { Decide: "#7C3AED", Update: "#2563EB", Review: "#D97706", Close: "#059669" };
-  const newPrep = () => ({ people: [], sessions: [], type: "Follow-up", over: {}, custom: [], goal: "", goalEdited: false, q: "" });
+  const PURPOSE_COLOR = { Decide: "#8A6516", Update: "#5F5E59", Review: "#A86400", Close: "#18925F" };
+  const newPrep = () => ({ people: [], sessions: [], type: "Follow-up", over: {}, custom: [], goal: "", goalEdited: false, q: "", status: "open", only: true, show: { action: true, risk: true, question: true } });
   S.prep = newPrep();
 
   function ownerMatcher(person) {
@@ -2054,23 +2054,44 @@
       return o === n || o.includes(n) || n.includes(o) || (first.length > 1 && o.includes(first)) || (last.length > 1 && o.includes(last));
     };
   }
+  // Agenda filters: action status, "only the people I'm meeting", and which kinds of item to show.
+  const PREP_STATUS = { open: "Open", overdue: "Overdue", done: "Done (30 days)", all: "All" };
+  function prepStatusOk(a) {
+    const st = S.prep.status || "open";
+    if (st === "open") return isOpen(a);
+    if (st === "overdue") return isOverdue(a);
+    if (st === "done") return a.status === "Done" && a.completed && a.completed > new Date(Date.now() - 30 * DAY);
+    return a.status !== "Cancelled";
+  }
   function prepItems() {
     const P = S.prep, out = [], seenA = new Set(), seenT = new Set();
-    const add = (key, text, type, purpose, srcRec) => {
+    const show = P.show || { action: true, risk: true, question: true };
+    const matchers = P.people.map(ownerMatcher);
+    const isTheirs = (owner) => matchers.some((m) => m(owner));
+    // Only their items: other owners' actions drop out, and risks/questions come only from meetings they were in.
+    const focus = P.only && P.people.length;
+    const attended = (rec) => { const s = sess(rec); return !!s && s.participants.some((x) => isTheirs(x)); };
+    const add = (key, text, type, purpose, srcRec, a) => {
       const o = P.over[key] || {};
-      out.push({ key, text, type, purpose: o.purpose || purpose, sel: o.sel !== false, src: srcRec && sess(srcRec) });
+      out.push({ key, text, type, purpose: o.purpose || purpose, sel: o.sel !== false, src: srcRec && sess(srcRec), a });
     };
-    for (const person of P.people) {
-      const m = ownerMatcher(person);
-      S.actions.filter((a) => a.status !== "Done" && a.status !== "Cancelled" && m(a.owner))
-        .sort((a, b) => (a.due ? a.due.getTime() : Infinity) - (b.due ? b.due.getTime() : Infinity))
-        .forEach((a) => { if (!seenA.has(a.rec)) { seenA.add(a.rec); add("a:" + a.rec, a.text, "action", "Update", a.session); } });
+    const purposeFor = (a) => a.status === "Done" ? "Close" : "Update";
+    if (show.action) {
+      for (const person of P.people) {
+        const m = ownerMatcher(person);
+        S.actions.filter((a) => prepStatusOk(a) && m(a.owner))
+          .sort((a, b) => (a.due ? a.due.getTime() : Infinity) - (b.due ? b.due.getTime() : Infinity))
+          .forEach((a) => { if (!seenA.has(a.rec)) { seenA.add(a.rec); add("a:" + a.rec, a.text, "action", purposeFor(a), a.session, a); } });
+      }
+      for (const rec of P.sessions) {
+        S.actions.filter((a) => a.session === rec && prepStatusOk(a) && (!focus || isTheirs(a.owner)))
+          .forEach((a) => { if (!seenA.has(a.rec)) { seenA.add(a.rec); add("a:" + a.rec, a.text, "action", purposeFor(a), rec, a); } });
+      }
     }
     for (const rec of P.sessions) {
-      S.actions.filter((a) => a.session === rec && (a.status === "Open" || a.status === "In Progress"))
-        .forEach((a) => { if (!seenA.has(a.rec)) { seenA.add(a.rec); add("a:" + a.rec, a.text, "action", "Update", rec); } });
-      S.risks.filter((r) => r.session === rec).forEach((r) => { const k = r.text.toLowerCase(); if (!seenT.has(k)) { seenT.add(k); add("r:" + k, r.text, "risk", "Review", rec); } });
-      ((sess(rec) || {}).openQuestions || []).forEach((q) => { const k = q.toLowerCase(); if (!seenT.has(k)) { seenT.add(k); add("q:" + k, q, "question", "Decide", rec); } });
+      if (focus && !attended(rec)) continue;
+      if (show.risk) S.risks.filter((r) => r.session === rec).forEach((r) => { const k = r.text.toLowerCase(); if (!seenT.has(k)) { seenT.add(k); add("r:" + k, r.text, "risk", "Review", rec); } });
+      if (show.question) ((sess(rec) || {}).openQuestions || []).forEach((q) => { const k = q.toLowerCase(); if (!seenT.has(k)) { seenT.add(k); add("q:" + k, q, "question", "Decide", rec); } });
     }
     P.custom.forEach((c, i) => out.push({ key: "c:" + i, text: c.text, type: "custom", purpose: c.purpose, sel: c.sel, custom: i }));
     return out;
@@ -2153,20 +2174,20 @@
         <td style="${F}font-size:14px;color:#1F2937;line-height:1.5;">${esc(x.text)}${x.src ? ` <span style="color:#9CA3AF;font-size:12px;">&middot; ${esc(x.src.title)}</span>` : ""}</td>
         </tr></table></td></tr>`).join("");
     }
-    return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#F0F4F8;padding:24px 0;"><tr><td align="center">
+    return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#F7F7F5;padding:24px 0;"><tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:12px;overflow:hidden;">
-        <tr><td style="background:#1E3A5F;padding:28px 32px;"><table cellpadding="0" cellspacing="0" width="100%"><tr>
+        <tr><td style="background:#1C1C1A;padding:28px 32px;border-bottom:3px solid #D4A84A;"><table cellpadding="0" cellspacing="0" width="100%"><tr>
           <td><div style="${F}font-size:22px;font-weight:700;color:#FFFFFF;padding-bottom:4px;">Meeting Agenda</div>
-            <div style="${F}font-size:13px;color:#C7D2E0;letter-spacing:.5px;">${esc(P.type.toUpperCase())}</div></td>
-          <td align="right" style="vertical-align:top;${F}font-size:13px;color:#C7D2E0;">${esc(dateStr)}</td></tr></table></td></tr>
+            <div style="${F}font-size:13px;color:#B7B6B0;letter-spacing:.5px;">${esc(P.type.toUpperCase())}</div></td>
+          <td align="right" style="vertical-align:top;${F}font-size:13px;color:#B7B6B0;">${esc(dateStr)}</td></tr></table></td></tr>
         <tr><td style="padding:18px 32px;border-bottom:1px solid #F3F4F6;${F}">
           <div style="padding:3px 0;"><span style="color:#6B7280;font-size:12px;font-weight:600;letter-spacing:.5px;">PARTICIPANTS</span><span style="color:#374151;font-size:14px;padding-left:8px;">${esc(P.people.join(", ")) || "&mdash;"}</span></div>
           ${focus ? `<div style="padding:3px 0;"><span style="color:#6B7280;font-size:12px;font-weight:600;letter-spacing:.5px;">FOCUS</span><span style="color:#374151;font-size:14px;padding-left:8px;">${esc(focus)}</span></div>` : ""}</td></tr>
         ${goal ? `<tr><td style="padding:20px 32px 6px 32px;${F}font-size:11px;font-weight:700;letter-spacing:1px;color:#6B7280;">OBJECTIVE</td></tr>
           <tr><td style="padding:2px 32px 16px 32px;${F}font-size:14px;color:#374151;line-height:1.6;border-bottom:1px solid #F3F4F6;">${esc(goal)}</td></tr>` : ""}
         ${sections}
-        <tr><td style="padding:22px 32px;border-top:1px solid #F3F4F6;background:#F0F4F8;text-align:center;${F}font-size:11px;">
-          <a href="https://apps.apple.com/us/app/decisio-ai/id6759219287" style="color:#94A3B8;text-decoration:none;">DECISIO.ai &middot; Meeting Intelligence</a></td></tr>
+        <tr><td style="padding:22px 32px;border-top:1px solid #F3F4F6;background:#F7F7F5;text-align:center;${F}font-size:11px;">
+          <a href="https://apps.apple.com/us/app/decisio-ai/id6759219287" style="color:#8A6516;text-decoration:none;">DECISIO.ai &middot; Meeting Intelligence</a></td></tr>
       </table></td></tr></table>`;
   }
   function prepSessionPicker() {
@@ -2184,13 +2205,13 @@
   function renderPrep() {
     const P = S.prep, items = prepItems(), goal = prepGoal(items), sel = items.filter((x) => x.sel);
     const suggest = [...new Set(P.sessions.flatMap((r) => (sess(r) || {}).participants || []))].filter((x) => !P.people.includes(x)).sort();
-    const typeLabel = { action: "Open actions", risk: "Risks", question: "Open questions", custom: "Your topics" };
+    const typeLabel = { action: { open: "Open actions", overdue: "Overdue actions", done: "Done in the last 30 days", all: "Actions" }[P.status || "open"], risk: "Risks", question: "Open questions", custom: "Your topics" };
     const group = (type) => {
       const its = items.filter((x) => x.type === type);
       if (!its.length) return "";
       return `<h3>${typeLabel[type]}</h3><div class="agenda">${its.map((x) => `<div class="ai ${x.sel ? "" : "off"}">
         <input type="checkbox" data-prep-item="${esc(x.key)}" ${x.sel ? "checked" : ""} aria-label="Include">
-        <div class="body"><div>${esc(x.text)}</div>${x.src ? `<small>${esc(x.src.title)}</small>` : ""}</div>
+        <div class="body"><div>${esc(x.text)}</div><small>${x.a ? `${x.a.owner ? esc(x.a.owner) + " · " : ""}${x.a.status === "Done" ? `Done ${esc(fmtDate(x.a.completed))}` : x.a.due ? `<span class="${isOverdue(x.a) ? "rp-red" : ""}">${esc(relDue(x.a.due))}</span>` : "No due date"}${x.src ? " · " : ""}` : ""}${x.src ? esc(x.src.title) : ""}</small></div>
         <select class="sel sm" data-prep-purpose="${esc(x.key)}" ${x.sel ? "" : "disabled"}>${PURPOSES.map((pu) => `<option ${pu === x.purpose ? "selected" : ""}>${pu}</option>`).join("")}</select>
         ${x.custom != null ? `<button type="button" class="btn sm" data-prep-remove="${x.custom}" aria-label="Remove">×</button>` : ""}</div>`).join("")}</div>`;
     };
@@ -2206,12 +2227,22 @@
             <label class="search">${icon(I.search)}<input id="prep-q" type="search" placeholder="Search past meetings" value="${esc(P.q)}"></label>
             <div id="prep-sessions" class="picks">${prepSessionPicker()}</div></div>
           <div><h3>Meeting type</h3><div class="tabs">${PREP_TYPES.map((t) => `<a href="#" data-prep-type="${t}" class="${P.type === t ? "on" : ""}">${t}</a>`).join("")}</div></div>
+          ${P.people.length || P.sessions.length ? prepFilters() : ""}
           <div>${items.length ? ["action", "risk", "question", "custom"].map(group).join("") : `<h3>Agenda</h3><div class="hint">Add a person or pick a meeting and their open actions, risks and open questions show up here.</div>`}
             <form id="prep-custom" class="row-btns" style="margin-top:10px"><input id="prep-custom-in" placeholder="Add your own topic" class="inp"><button class="btn" type="submit">Add</button></form></div>
           <div><h3>Objective</h3><textarea id="prep-goal" rows="2" placeholder="What should this meeting achieve?">${esc(goal)}</textarea></div>
         </div></div>
         <div class="card"><div class="detail">${sel.length ? prepPreview(sel, goal) : '<div class="empty">Your agenda preview shows up here.</div>'}</div></div>
       </div>`;
+  }
+  function prepFilters() {
+    const P = S.prep, show = P.show || {};
+    const chip = (attr, val, on, label) => `<a href="#" ${attr}="${esc(val)}" class="${on ? "on" : ""}">${esc(label)}</a>`;
+    return `<div class="prep-f"><h3>Show</h3>
+      <div class="pf-row"><span class="pb-l">Actions</span><div class="tabs sm">${Object.entries(PREP_STATUS).map(([k, v]) => chip("data-prep-status", k, (P.status || "open") === k, v)).join("")}</div></div>
+      <div class="pf-row"><span class="pb-l">Include</span><div class="tabs sm">${[["action", "Actions"], ["risk", "Risks"], ["question", "Open questions"]].map(([k, v]) => chip("data-prep-show", k, show[k] !== false, v)).join("")}</div></div>
+      ${P.people.length ? `<label class="tick pf-only"><input type="checkbox" id="prep-only" ${P.only ? "checked" : ""}> Only ${esc(P.people.length === 1 ? P.people[0] + "'s" : "these people's")} items <span class="hint">Hides other owners' actions, and risks and questions from meetings they weren't in.</span></label>` : ""}
+    </div>`;
   }
   function prepPreview(sel, goal) {
     const P = S.prep;
@@ -2352,6 +2383,10 @@
     if (pp) { addPrepPerson(pp.dataset.prepPerson); render(); return; }
     const pu = t.closest("[data-prep-unperson]");
     if (pu) { S.prep.people.splice(Number(pu.dataset.prepUnperson), 1); render(); return; }
+    const pst = t.closest("[data-prep-status]");
+    if (pst) { e.preventDefault(); S.prep.status = pst.dataset.prepStatus; render(); return; }
+    const psh = t.closest("[data-prep-show]");
+    if (psh) { e.preventDefault(); const k = psh.dataset.prepShow; S.prep.show = Object.assign({ action: true, risk: true, question: true }, S.prep.show); S.prep.show[k] = S.prep.show[k] === false; render(); return; }
     const pt = t.closest("[data-prep-type]");
     if (pt) { e.preventDefault(); S.prep.type = pt.dataset.prepType; render(); return; }
     const prm = t.closest("[data-prep-remove]");
@@ -2471,6 +2506,7 @@
     if (e.target.id === "owner") { S.owner = e.target.value; S.limit = PAGE; render(); }
     const rk = { "rep-person": "person", "rep-period": "period", "rep-scope": "scope" }[e.target.id];
     if (rk) { S.rep[rk] = e.target.value; render(); }
+    if (e.target.id === "prep-only") { S.prep.only = e.target.checked; render(); }
     const ps = e.target.dataset && e.target.dataset.prepSession;
     if (ps) { const L = S.prep.sessions; e.target.checked ? (L.includes(ps) || L.push(ps)) : L.splice(L.indexOf(ps), 1); render(); }
     const pi = e.target.dataset && e.target.dataset.prepItem;
