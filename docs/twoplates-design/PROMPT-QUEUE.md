@@ -624,6 +624,8 @@ W7 · Quick start "add as you go" is a dead end. On my phone (two stations, Hein
 Fix: 1) an empty workout shows a clear empty state per person: "Add your first exercise" as the main button, plus "Pick from your program" if there is one; 2) "Add exercise" is always in the ⋯ menu (top of the list, not under More) for every session type; 3) "Move or skip day" is hidden for Quick start and built sessions (they aren't a program day); 4) the cut-off line is replaced by the empty state. Two stations: each person adds their own; one bar: one shared list. Tests: a UI test that starts Quick start with add as you go, alone and two stations, adds an exercise for each person, logs a set and finishes. Captures Light and Dark to Tools/agent-shots/quick-start/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
+## ☑ B3 · Build 20261219.1 from 1fdf8854 (on W8b 201bcc0e, Review scheme) — 24 UI classes pass first time (1 h 46 min); codesign OK, app group OK, no deploy; release check FAIL as expected, same strings as 20261218.2. Report left out Core/app unit totals and backup/push: asked 19 Dec. Next: Hein uploads, then Landi joins
+
 ## ☐ 15 · Solid panels (SPEC-UPDATE-37, option B), after H3 and 11b
 ```
 One item: apply SPEC-UPDATE-37 "Solid panels". git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups 40-compare.png and 41-b-set-and-meals.png into docs/design.
