@@ -602,7 +602,12 @@ W6c · Deload rounding. Deload weeks halve sets rounding down, so an adult's 3-s
 W6b · When W6's 10-set cap leaves any move with fewer than 2 sets, drop that move. If it was half of a superset, the other half becomes a straight set with its rest. Never show a 1-set accessory. Update SupersetUITests to a day where both halves keep their sets, and add a Core test for the drop. Program days and Quick start alike. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ W8 · Pick a goal programs: balanced weeks (after W6b)
+## ☐ W8b · Goal-day slot fixes (after W8)
+```
+W8b · Two slot fixes from W8. 1) An upright row (any kit) never fills a pull or rear-delt slot on any day, program, goal or Quick start; on teen gym weeks "Pull and rear delts" picked a Dumbbell Upright Row. Use a face pull, reverse fly or rear-delt row from the person's list. 2) Hinge slot for a teen at home: prefer a back extension or single-leg Romanian deadlift when the kit allows; the Hip Hinge Drill only when nothing else fits. Tests: no upright row in any pull or rear-delt slot across the grid; teen home hinge picks a loaded hinge when the kit has one. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☑ W8 · Pick a goal programs: balanced weeks — 824c7176 (132 weeks pass, 24 exempt; short-and-sharp exempt as timers, accepted 19 Dec; frog pump not a hinge, farmer carry core on goal days); spec mirrored
 ```
 W8 · Pick a goal programs: balanced weeks. Your week check (Tools/logs/w6-goal-weeks.txt) shows every program misses a pattern. Rules, for each person's next block only (a program already running keeps its days):
 1) General programs (back-to-it, full-body-45, lean-and-strong, move-together, bodyweight-strength, service-ready): the week covers all 8 patterns. Add the missing ones to the day that already trains that area (lean-and-strong "Upper · press" gets a vertical pull or it moves to "Upper · pull"; bodyweight-strength "Pull" gets a rear-delt move).
@@ -687,6 +692,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Dark-mode versions of the exercise pictures (no pale squares).
 
 ## Questions for the review panel
+- Teens: should upright rows (any kit) leave the teen list altogether? They never fill a pull slot after W8b; the panel decides whether teens keep them as a shoulder move.
 - Teens: the goals Get fitter and Train for a sport (§4 teen row; sets and reps from the teen table; power moves only bodyweight jump or bound, carry or swing). Held off for teens until signed off.
 - Teens: box jumps as a power move (pending).
 - Teens and Apple Health (13 Dec): the 15 Nov rule (own phone; time, effort and heart rate only) is still pending. New and stricter, for the panel to note: a teen's meals write no nutrition to Health even on their own phone; a teen's watch doesn't start its own Health workout (it would add energy and distance).

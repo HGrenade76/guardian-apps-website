@@ -327,3 +327,12 @@ A covered day is only marked done: a program lift progresses only from its own d
 - Cap drop (19 Dec, W6b): when the 10-set cap would leave a move under 2 sets, the move goes; if it was half of a superset, the other half becomes a straight set with its own rest. A required move keeps at least 2 sets. Decided on the day's usual sets, so every week of a block keeps the same exercises. Quick start never cuts sets for the cap.
 - Deload rounding (19 Dec, W6c): see §6.
 - Teens: a 2-set accessory in a teen's first (intro) week stays at 1 set. It's technique practice, and raising teen volume needs the review panel, so this is the one allowed 1-set move.
+
+## Pick a goal weeks are balanced (19 Dec 2026, Hein; mirrors the twoplates-ios copy §3)
+- Applies to each person's next block on a Pick a goal program; a running, paused, resumed or repeated program keeps its days. Day names, order, main lifts and lengths stay; a day lists the patterns it must hold and missing ones are added on the day that trains that area, from the person's teen-safe and kit-allowed list. Over length: the lowest accessory goes first. 10-set cap, 2-set floor and deload rules apply.
+- General goals (back-to-it, full-body-45, lean-and-strong, move-together, bodyweight-strength, service-ready): the week covers all 8 patterns.
+- Focus goals (bigger-arms, strong-shoulders, glutes-and-hinge, core-that-holds, first-pull-up): keep their focus, plus a squat and a hinge each week, and a row or vertical pull and a rear-delt move in any week that presses. A low accessory slot makes room; Strong shoulders keeps its 5 delt rows, Bigger arms its 6 arm rows. Glutes and hinge never presses, so it gets no upper-body work.
+- Exempt: move-freely (mobility) and short-and-sharp (interval timers, no exercises).
+- On goal days a frog pump is glute work, not a hinge; a farmer carry is core work, not a power move, outside sport days.
+- A goal rolling into its next block keeps main lifts that were still progressing.
+- An upright row never fills a pull or rear-delt slot, on any day (W8b, 19 Dec).
