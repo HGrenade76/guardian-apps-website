@@ -116,6 +116,8 @@ Rationale: NSCA 2009 youth position statement; AAP 2020 clinical report (Stricke
 
 Deload = 50–60% of the week's sets at the same loads, RIR ≥ 4, or a full week of technique work for teens.
 
+*Rounding (19 Dec 2026, mirrors the twoplates-ios copy):* adults: main lifts halve rounded down, accessories and isolation halve rounded up, never below 2 sets (3 → 2, 4 → 2, 5 → 3); saved programs' Lighter week follows the same rule. A move already at 2 sets stays at 2, so a week with several of them lands up to about 71 % (accepted 19 Dec; RIR ≥ 4 carries the deload). Moves above 2 sets land at 50–67 %. Teens unchanged: halve rounded down, minimum 1. Stored weeks keep what they had.
+
 Scheduled: every 4th week (teens, novices), every 5th–6th week (intermediate, advanced).
 
 Triggered early when **two** of the following occur in one week:
@@ -321,5 +323,5 @@ A covered day is only marked done: a program lift progresses only from its own d
 - Order: main lifts, other compounds, isolation, then core and a finisher; a sport day's power move stays first. A superset counts as one block, placed by its later half.
 - At most 10 hard sets per muscle group per session. Teens: teen table, teen-safe moves, at least 2 reps in reserve.
 - Cap drop (19 Dec, W6b): when the 10-set cap would leave a move under 2 sets, the move goes; if it was half of a superset, the other half becomes a straight set with its own rest. A required move keeps at least 2 sets. Decided on the day's usual sets, so every week of a block keeps the same exercises. Quick start never cuts sets for the cap.
-- Deload rounding (19 Dec, Hein, W6c): main lifts halve rounding down (at least 2 sets); accessories and isolation halve rounding up, so 3 → 2, 4 → 2. RIR ≥ 4 and loads as §6. Adults only.
+- Deload rounding (19 Dec, W6c): see §6.
 - Teens: a 2-set accessory in a teen's first (intro) week stays at 1 set. It's technique practice, and raising teen volume needs the review panel, so this is the one allowed 1-set move.

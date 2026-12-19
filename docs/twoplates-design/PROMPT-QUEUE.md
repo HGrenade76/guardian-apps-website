@@ -589,7 +589,12 @@ Unit tests on a copy of the store. One item only. Work in this chat, no helper a
 
 ## ☑ W6b · A superset half cut to 1 set — 9a64d8f5 (cap drop; required moves keep 2 sets; same moves every week; one-bar UI test with a teen partner passes); spec mirrored 19 Dec. Open: deload 1-set accessories → W6c; teen intro week 1 set kept (decided 19 Dec)
 
-## ☐ W6c · Deload: accessories round up (after W6b)
+## ☐ W6d · Deload RIR ≥ 4 as §6 says (after W6c)
+```
+W6d · Deload weeks give RIR 3–4, but §6 says RIR ≥ 4 for every deload set, and that is what lets a deload week carry up to 71 % of the sets. Make every deload set RIR 4 or more, adults and teens (teens only get easier, never harder), program weeks and saved programs' Lighter week. Newly generated weeks only. Tests: every deload set across the generator grid has RIR ≥ 4; non-deload weeks unchanged. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☑ W6c · Deload: accessories round up — 75d62739 (adults min 2; teens unchanged; up to 71 % accepted 19 Dec); §6 mirrored
 ```
 W6c · Deload rounding. Deload weeks halve sets rounding down, so an adult's 3-set accessory becomes 1. Change for adults only: main lifts keep halving rounded down (at least 2 sets); accessories and isolation round up (3 → 2, 4 → 2). Loads and RIR ≥ 4 as §6. Teens unchanged: a 2-set accessory in their intro week stays 1 (technique practice; raising teen volume needs the panel). Apply to newly generated weeks; stored weeks stay. Update §6 in docs/periodisation-engine-spec.md. Tests: no adult deload day has a 1-set move; deload volume stays 50–67 % of the week before; teen weeks unchanged. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
