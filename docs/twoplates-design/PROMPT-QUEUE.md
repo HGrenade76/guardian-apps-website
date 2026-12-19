@@ -624,9 +624,9 @@ W7 · Quick start "add as you go" is a dead end. On my phone (two stations, Hein
 Fix: 1) an empty workout shows a clear empty state per person: "Add your first exercise" as the main button, plus "Pick from your program" if there is one; 2) "Add exercise" is always in the ⋯ menu (top of the list, not under More) for every session type; 3) "Move or skip day" is hidden for Quick start and built sessions (they aren't a program day); 4) the cut-off line is replaced by the empty state. Two stations: each person adds their own; one bar: one shared list. Tests: a UI test that starts Quick start with add as you go, alone and two stations, adds an exercise for each person, logs a set and finishes. Captures Light and Dark to Tools/agent-shots/quick-start/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☑ B3 · Build 20261219.1 from 1fdf8854 (on W8b 201bcc0e, Review scheme) — 24 UI classes pass first time (1 h 46 min); codesign OK, app group OK, no deploy; release check FAIL as expected, same strings as 20261218.2. Report left out Core/app unit totals and backup/push: asked 19 Dec. Next: Hein uploads, then Landi joins
+## ☑ B3 · Build 20261219.1 from 1fdf8854 (on W8b 201bcc0e, Review scheme) — 24 UI classes pass first time (1 h 46 min); codesign OK, app group OK, no deploy; release check FAIL as expected, same strings as 20261218.2. Core 1625/0 (1 skipped), app unit 2271/0 (64 self-skipped, StoreKitPurchaseTests excluded); backup twoplates-20261219.bundle; pushed redesign-2026 80555a90 → 346573e9, no secrets. Next: Hein uploads, then Landi joins
 
-## ☐ 15 · Solid panels (SPEC-UPDATE-37, option B), after H3 and 11b
+## ☐ 15 · Solid panels (SPEC-UPDATE-37, option B), after H3 and 11b — split 19 Dec into 15a (component, Home, Train, Quick start preview), 15b (Progress, My stats, Programs, Meals, Buddies, Me, session overview), 15c (set screen §4 and Meals › Plan §5); review captures after each
 ```
 One item: apply SPEC-UPDATE-37 "Solid panels". git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups 40-compare.png and 41-b-set-and-meals.png into docs/design.
 1. Build one Panel component (white / Dark elevated surface, 16 pt radius, 16 pt margin, 14×16 padding, 12 pt gap, 0 1 2 shadow at 6 % ink, no blur) with a heading row (15 pt semibold sentence case + accent action). Panels never nest; stat tiles inside a panel become numbers with hairline dividers.
@@ -675,6 +675,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- App unit: list the 64 self-skipping tests once with their skip reason, so a new skip stands out (was 63 on 14 Dec).
 - Item 16: Hein trims by hand Oct 6 20:51 Extra · catch-up (557 min), Oct 18 20:47 Lower (1875), Oct 25 11:29 Chest and arms (293).
 - Before item 16 (timer trim): editing a set later re-stamps its done time (SessionLogView:371). Keep the first done time; an edit changes load and reps only.
 - UI run setup: grant Reminders access (simctl privacy grant) after erasing the simulator, so the 2 Reminders classes don't fail.
