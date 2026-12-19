@@ -626,6 +626,11 @@ Fix: 1) an empty workout shows a clear empty state per person: "Add your first e
 
 ## ☑ B3 · Build 20261219.1 from 1fdf8854 (on W8b 201bcc0e, Review scheme) — 24 UI classes pass first time (1 h 46 min); codesign OK, app group OK, no deploy; release check FAIL as expected, same strings as 20261218.2. Core 1625/0 (1 skipped), app unit 2271/0 (64 self-skipped, StoreKitPurchaseTests excluded); backup twoplates-20261219.bundle; pushed redesign-2026 80555a90 → 346573e9, no secrets. Next: Hein uploads, then Landi joins
 
+## ☐ W1c · Two warnings in SetupAgainCards (Hein's Xcode, 19 Dec; after 15a)
+```
+W1c · Xcode shows two warnings in SetupAgainCards: (1) "Main actor-isolated static property 'wearKey' can not be referenced from a nonisolated context" — becomes an error under Swift 6; fix the isolation properly (move the key to a nonisolated constant or isolate the caller), no @preconcurrency or nonisolated(unsafe) shortcuts; (2) "Left side of nil coalescing operator '??' has non-optional type 'FirstRunCards.Where'" — remove the dead '??' and check the default it meant to give still holds. Then build the app and list every remaining warning in the project with file and line (report only). Run only Set-up again tests. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
+```
+
 ## ☐ 15 · Solid panels (SPEC-UPDATE-37, option B), after H3 and 11b — split 19 Dec into 15a (component, Home, Train, Quick start preview), 15b (Progress, My stats, Programs, Meals, Buddies, Me, session overview), 15c (set screen §4 and Meals › Plan §5); review captures after each
 ```
 One item: apply SPEC-UPDATE-37 "Solid panels". git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups 40-compare.png and 41-b-set-and-meals.png into docs/design.
