@@ -320,3 +320,6 @@ A covered day is only marked done: a program lift progresses only from its own d
 - Short days: the patterns stay, other accessories go first, then main lifts drop to 3 sets (2 at 30 min or less). The day is sized on its usual sets, so every week of a block has the same exercises.
 - Order: main lifts, other compounds, isolation, then core and a finisher; a sport day's power move stays first. A superset counts as one block, placed by its later half.
 - At most 10 hard sets per muscle group per session. Teens: teen table, teen-safe moves, at least 2 reps in reserve.
+- Cap drop (19 Dec, W6b): when the 10-set cap would leave a move under 2 sets, the move goes; if it was half of a superset, the other half becomes a straight set with its own rest. A required move keeps at least 2 sets. Decided on the day's usual sets, so every week of a block keeps the same exercises. Quick start never cuts sets for the cap.
+- Deload rounding (19 Dec, Hein, W6c): main lifts halve rounding down (at least 2 sets); accessories and isolation halve rounding up, so 3 → 2, 4 → 2. RIR ≥ 4 and loads as §6. Adults only.
+- Teens: a 2-set accessory in a teen's first (intro) week stays at 1 set. It's technique practice, and raising teen volume needs the review panel, so this is the one allowed 1-set move.

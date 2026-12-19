@@ -587,7 +587,12 @@ Unit tests on a copy of the store. One item only. Work in this chat, no helper a
 
 ## ☑ B2 · Build 20261218.1 from 2e400b48 (Review scheme; schema note 41484b4e) — Time tile test a102a102; 75+ capped at 90 min (406054e7); Core 1604/0, app unit 2243 + 5 stale (pass alone), UI 416 + 1 (SupersetUITests: W6's cap cuts Leg day's A1 to 1 set); codesign OK, no deploy; release check FAILs on the Review archive as expected (App Store needs the Release scheme); pushed redesign-2026 at 80555a90. Not uploaded: wait for W7's build. Pick a goal week check: all 52 miss a pattern (Tools/logs/w6-goal-weeks.txt) → W8
 
-## ☐ W6b · A superset half cut to 1 set (after W7)
+## ☑ W6b · A superset half cut to 1 set — 9a64d8f5 (cap drop; required moves keep 2 sets; same moves every week; one-bar UI test with a teen partner passes); spec mirrored 19 Dec. Open: deload 1-set accessories → W6c; teen intro week 1 set kept (decided 19 Dec)
+
+## ☐ W6c · Deload: accessories round up (after W6b)
+```
+W6c · Deload rounding. Deload weeks halve sets rounding down, so an adult's 3-set accessory becomes 1. Change for adults only: main lifts keep halving rounded down (at least 2 sets); accessories and isolation round up (3 → 2, 4 → 2). Loads and RIR ≥ 4 as §6. Teens unchanged: a 2-set accessory in their intro week stays 1 (technique practice; raising teen volume needs the panel). Apply to newly generated weeks; stored weeks stay. Update §6 in docs/periodisation-engine-spec.md. Tests: no adult deload day has a 1-set move; deload volume stays 50–67 % of the week before; teen weeks unchanged. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
 ```
 W6b · When W6's 10-set cap leaves any move with fewer than 2 sets, drop that move. If it was half of a superset, the other half becomes a straight set with its rest. Never show a 1-set accessory. Update SupersetUITests to a day where both halves keep their sets, and add a Core test for the drop. Program days and Quick start alike. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
