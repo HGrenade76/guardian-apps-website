@@ -335,4 +335,5 @@ A covered day is only marked done: a program lift progresses only from its own d
 - Exempt: move-freely (mobility) and short-and-sharp (interval timers, no exercises).
 - On goal days a frog pump is glute work, not a hinge; a farmer carry is core work, not a power move, outside sport days.
 - A goal rolling into its next block keeps main lifts that were still progressing.
-- An upright row never fills a pull or rear-delt slot, on any day (W8b, 19 Dec).
+- An upright row or high pull never fills a pull slot or the shoulder slot of a day that pulls, on any day (programs, goals, Quick start); the pick is redone with a face pull, reverse fly or rear-delt row. This also changes running programs where they held one. Shrugs are not upright rows (W8b, 19 Dec).
+- Hinge slot, new programs and balanced goals only: a back extension or single-leg Romanian deadlift first when the kit has one, then another hinge, the Hip Hinge Drill only when nothing else fits. A glute slot keeps its glute move (W8b, 19 Dec).

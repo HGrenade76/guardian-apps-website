@@ -602,7 +602,7 @@ W6c · Deload rounding. Deload weeks halve sets rounding down, so an adult's 3-s
 W6b · When W6's 10-set cap leaves any move with fewer than 2 sets, drop that move. If it was half of a superset, the other half becomes a straight set with its rest. Never show a 1-set accessory. Update SupersetUITests to a day where both halves keep their sets, and add a Core test for the drop. Program days and Quick start alike. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ W8b · Goal-day slot fixes (after W8)
+## ☑ W8b · Goal-day slot fixes — 201bcc0e (upright rows out of pull slots everywhere; teen home hinge 219/240 loaded, 0 drill; hinge rule new programs only, accepted 19 Dec); spec mirrored
 ```
 W8b · Two slot fixes from W8. 1) An upright row (any kit) never fills a pull or rear-delt slot on any day, program, goal or Quick start; on teen gym weeks "Pull and rear delts" picked a Dumbbell Upright Row. Use a face pull, reverse fly or rear-delt row from the person's list. 2) Hinge slot for a teen at home: prefer a back extension or single-leg Romanian deadlift when the kit allows; the Hip Hinge Drill only when nothing else fits. Tests: no upright row in any pull or rear-delt slot across the grid; teen home hinge picks a loaded hinge when the kit has one. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
