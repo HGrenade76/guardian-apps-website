@@ -685,6 +685,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- A session marked "together" when only one person trained (Dec 17 Push, Hein alone, 19 Dec): at finish, if the partner has no done set, drop the together mark and keep no empty partner session.
 - App unit: list the 64 self-skipping tests once with their skip reason, so a new skip stands out (was 63 on 14 Dec).
 - Item 16: Hein trims by hand Oct 6 20:51 Extra · catch-up (557 min), Oct 18 20:47 Lower (1875), Oct 25 11:29 Chest and arms (293).
 - Before item 16 (timer trim): editing a set later re-stamps its done time (SessionLogView:371). Keep the first done time; an edit changes load and reps only.
