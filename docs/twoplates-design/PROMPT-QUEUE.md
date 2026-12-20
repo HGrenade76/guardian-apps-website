@@ -650,7 +650,12 @@ H7b · Until the sending phone has read gap-apps.com's association file (at most
 W1c · Xcode shows two warnings in SetupAgainCards: (1) "Main actor-isolated static property 'wearKey' can not be referenced from a nonisolated context" — becomes an error under Swift 6; fix the isolation properly (move the key to a nonisolated constant or isolate the caller), no @preconcurrency or nonisolated(unsafe) shortcuts; (2) "Left side of nil coalescing operator '??' has non-optional type 'FirstRunCards.Where'" — remove the dead '??' and check the default it meant to give still holds. Then build the app and list every remaining warning in the project with file and line (report only). Run only Set-up again tests. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ W7b · Name an add-as-you-go session by what was trained (after W1c)
+## ☐ W7c · Finishing with nothing logged (after W7b)
+```
+W7c · Finishing with nothing logged. Two cases from my phone: Dec 17 Push is marked "together" though only I trained, and an empty finish still saves a session called "Workout". At finish, per person: (1) a person with no done set gets "Nothing logged. Discard this session?" (Discard / Keep it); Discard saves nothing for them, no Health or Strava write, no streak or week count; (2) if only one person in a together session has done sets, the session is saved as solo (no together mark) and the partner's empty session is not kept; (3) Finish for both with nobody logging anything asks once for both. Teens the same. Never delete anything already saved; this is only at finish. Tests in Core for the rules and a UI test for solo, together with one empty partner, and both empty. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☑ W7b · Name an add-as-you-go session by what was trained — f7db6fa2 (FinishedName in Core; only placeholder titles renamed; 80 % day-type rule; per person). Past sessions keep titles: Hein deletes the Dec 18 test
 ```
 W7b · A Quick start "add as you go" session finished as "Workout" (Dec 18). Name it at finish from what was done, the way built sessions already are: by day type when it matches one ("Push day", "Pull day", "Leg day", "Upper", "Full body"), otherwise by its top muscle groups ("Chest and arms"). Never "Workout" or "Strength". Same for a together session, per person. Tests in Core for the naming; one UI check. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
@@ -705,7 +710,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
-- A session marked "together" when only one person trained (Dec 17 Push, Hein alone, 19 Dec): at finish, if the partner has no done set, drop the together mark and keep no empty partner session.
+- Tools/fixA-run.sh test: build before testing, so a run can never use an old build (found 20 Dec).
 - App unit: list the 64 self-skipping tests once with their skip reason, so a new skip stands out (was 63 on 14 Dec).
 - Item 16: Hein trims by hand Oct 6 20:51 Extra · catch-up (557 min), Oct 18 20:47 Lower (1875), Oct 25 11:29 Chest and arms (293).
 - Before item 16 (timer trim): editing a set later re-stamps its done time (SessionLogView:371). Keep the first done time; an edit changes load and reps only.
