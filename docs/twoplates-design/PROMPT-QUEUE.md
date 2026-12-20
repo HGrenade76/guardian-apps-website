@@ -650,7 +650,7 @@ H7b · Until the sending phone has read gap-apps.com's association file (at most
 W1c · Xcode shows two warnings in SetupAgainCards: (1) "Main actor-isolated static property 'wearKey' can not be referenced from a nonisolated context" — becomes an error under Swift 6; fix the isolation properly (move the key to a nonisolated constant or isolate the caller), no @preconcurrency or nonisolated(unsafe) shortcuts; (2) "Left side of nil coalescing operator '??' has non-optional type 'FirstRunCards.Where'" — remove the dead '??' and check the default it meant to give still holds. Then build the app and list every remaining warning in the project with file and line (report only). Run only Set-up again tests. One item only. Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ W7d · "Back to workout" on the nothing-logged question (after W7c)
+## ☑ W7d · "Back to workout" on the nothing-logged question — 433edabb
 ```
 W7d · W7c's "Nothing logged" question replaced "Keep going" with "Keep it", so carrying on means swiping the sheet down, which nobody finds and VoiceOver users can't guess. Add a plain "Back to workout" button under Discard and Keep it (and on the both-people version), returning to the set screen with nothing saved or changed. Same wording for teens. UI test: Finish → Back to workout → log a set → Finish saves normally. Captures to Tools/agent-shots/empty-finish/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
