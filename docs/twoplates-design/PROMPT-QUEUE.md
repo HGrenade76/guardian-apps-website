@@ -679,6 +679,7 @@ Tests per §6, captures Light and Dark into Tools/agent-shots/progress/. Larger 
 ```
 
 ## ☐ 14 · Dead-code scan (after 11b, before the next archive)
+- Added 20 Dec (Hein): the release check also fails if the Release app contains "Hein", "Lenaigh", "Landi" or "62b2cb27" anywhere (strings in the binary, assets, plists). The one-time repairs tied to 62b2cb27 go with this item. App Store screenshots use made-up names.
 ```
 One item: find and remove dead code, report first.
 1. Scan the app and TwoPlatesCore with Periphery (brew install periphery; periphery scan with the app and test targets, retain public in Core only if the app uses it) plus a check for unused assets, strings, files not in any target, and unused launch settings and feature switches.
