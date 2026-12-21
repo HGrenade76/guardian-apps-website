@@ -678,7 +678,7 @@ Step 1 reported 21 Dec (264794cc). Decided 21 Dec:
 Split: 19a session choice (no schema), then 19b program share (followData, deploy).
 19a done 21 Dec, 44e3e171 (choice in Start session and Quick start for one partner; Each our own default; take-turns toggle; feature switch gone; teen swap shown; no schema). 19a-fix done 21 Dec, adca445e (one list in the shared record; logged sets never removed; teen-safe swap at the same position instead of dropping). Then 19a-swap, then 19b.
 
-## ☐ 19a-swap · Swaps keep the same muscle (after 19a-fix)
+## ☑ 19a-swap · Swaps keep the same muscle — 6aca73cd (one swap function; same movement and main muscle or leave the row out; plainest first for teen/novice; Floor Press and other easier high-risk-marked moves opened to novices)
 ```
 19a-swap · Two swaps from the 19a-fix captures are wrong for a coach: a teen's Barbell Drag Curl became Barbell Wrist Curl (forearms, not biceps), and a novice's Floor Press became Barbell Bench Press, though a floor press is the easier, safer press. Rules for every level or teen swap (Same workout, Quick start, programs): keep the same primary muscle and movement pattern; prefer the plainest allowed variant (dumbbell or machine over barbell for a teen or novice); never a different muscle. Check the level gate on Floor Press and list any other move a novice can't do that is easier than one they can (report the list, fix the obvious ones). Teens: only moves already teen-safe; no teen rule change. Tests: across the library, every swap keeps primary muscle and pattern; drag curl → a curl; novice keeps Floor Press. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
@@ -771,6 +771,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Dark-mode versions of the exercise pictures (no pale squares).
 
 ## Questions for the review panel
+- Teens: add a Dumbbell Romanian Deadlift to the teen list? Today a teen's deadlift swaps to the Hip Hinge Drill because the library has only three teen hamstring hinges (19a-swap, 21 Dec).
 - Teens: the teen-safe swap for a front squat picked Barbell Hack Squat (19a capture). Should teen swaps for squats prefer a goblet squat when the kit has it?
 - Teens: should upright rows (any kit) leave the teen list altogether? They never fill a pull slot after W8b; the panel decides whether teens keep them as a shoulder move.
 - Teens: the goals Get fitter and Train for a sport (§4 teen row; sets and reps from the teen table; power moves only bodyweight jump or bound, carry or swing). Held off for teens until signed off.
