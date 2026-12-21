@@ -671,6 +671,11 @@ H8 · Two phones, the partner's lineup doesn't arrive. On 20261219.2 I started a
 ```
 
 ## ☐ 19 · Train the same program with a buddy (Hein, 20 Dec; after H8)
+Step 1 reported 21 Dec (264794cc). Decided 21 Dec:
+1. Choice 2: CustomProgramRecord.followData: Data? (optional, JSON: from whom, their program id, what to bring back). STORE SCHEMA CHANGE: deploy Development → Production in iCloud.com.guardianapps.twoplates before the upload that carries it (never the Vault-Ai container). Reason: following a program is real data, not nudge settings; pre-launch is the cheapest time to add it.
+2. Guided program: share the whole current block (every week, deload included) as fixed weeks, numbers from the buddy's own history, teen table and teen-safe swaps for a teen; send again when the block changes ("Hein's program moved to block 2").
+3. "Same workout" replaces "One bar", with "Take turns on one bar" as a toggle inside it; out from behind the feature switch; one partner at launch. The teen swap shows on the teen's row.
+Split: 19a session choice (no schema), then 19b program share (followData, deploy).
 Decided 20 Dec (coach): same exercises and days, each person's own numbers. Two levels:
 - Session: at the start of any together session, "Same workout" or "Each our own". Same workout = one exercise list for both, on one phone or two; each person's own sets × reps, loads and RIR from their own level and history. A teen partner gets the teen table, and a move not allowed for teens is swapped to its teen-safe swap, shown on their row ("Tom: Goblet Squat instead").
 - Program: Programs › In use › ⋯ › "Do this program with…" → pick a buddy → they get the same program (days, weekdays, exercises), with their own progression, deloads and PRs. Their own program is paused and comes back if they leave ("Back to my program"). Only the person who started it changes the program; a change reaches both and is named on the buddy's side ("Hein changed Thursday"). A missed day is each person's own; Train shows when you're on the same day ("You and Lenaigh: Upper today").
