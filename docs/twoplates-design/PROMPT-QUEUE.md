@@ -676,6 +676,7 @@ Step 1 reported 21 Dec (264794cc). Decided 21 Dec:
 2. Guided program: share the whole current block (every week, deload included) as fixed weeks, numbers from the buddy's own history, teen table and teen-safe swaps for a teen; send again when the block changes ("Hein's program moved to block 2").
 3. "Same workout" replaces "One bar", with "Take turns on one bar" as a toggle inside it; out from behind the feature switch; one partner at launch. The teen swap shows on the teen's row.
 Split: 19a session choice (no schema), then 19b program share (followData, deploy).
+19a done 21 Dec, 44e3e171 (choice in Start session and Quick start for one partner; Each our own default; take-turns toggle; feature switch gone; teen swap shown; no schema). 19a-fix next: a swap after join follows to the other phone under Same workout. Then 19b.
 Decided 20 Dec (coach): same exercises and days, each person's own numbers. Two levels:
 - Session: at the start of any together session, "Same workout" or "Each our own". Same workout = one exercise list for both, on one phone or two; each person's own sets × reps, loads and RIR from their own level and history. A teen partner gets the teen table, and a move not allowed for teens is swapped to its teen-safe swap, shown on their row ("Tom: Goblet Squat instead").
 - Program: Programs › In use › ⋯ › "Do this program with…" → pick a buddy → they get the same program (days, weekdays, exercises), with their own progression, deloads and PRs. Their own program is paused and comes back if they leave ("Back to my program"). Only the person who started it changes the program; a change reaches both and is named on the buddy's side ("Hein changed Thursday"). A missed day is each person's own; Train shows when you're on the same day ("You and Lenaigh: Upper today").
@@ -765,6 +766,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Dark-mode versions of the exercise pictures (no pale squares).
 
 ## Questions for the review panel
+- Teens: the teen-safe swap for a front squat picked Barbell Hack Squat (19a capture). Should teen swaps for squats prefer a goblet squat when the kit has it?
 - Teens: should upright rows (any kit) leave the teen list altogether? They never fill a pull slot after W8b; the panel decides whether teens keep them as a shoulder move.
 - Teens: the goals Get fitter and Train for a sport (§4 teen row; sets and reps from the teen table; power moves only bodyweight jump or bound, carry or swing). Held off for teens until signed off.
 - Teens: box jumps as a power move (pending).
