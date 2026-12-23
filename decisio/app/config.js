@@ -11,5 +11,6 @@ window.DX_CONFIG = {
   devApiToken: "",
   // Web access is Pro-only: the app publishes its plan to iCloud (WebProfile.plan / proUntil).
   // Set to false to let everyone in (for example while the app update rolls out).
-  requirePro: true,
+  // OFF until 4.9.0 is on the App Store: 4.8.4 doesn't publish a plan, so everyone on it is locked out.
+  requirePro: false,
 };

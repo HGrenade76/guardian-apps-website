@@ -1671,7 +1671,7 @@
     const r = S.ask.res;
     return `
       <div class="topbar band"><div class="band-t"><small class="kicker">Ask</small><h1>Ask your work</h1></div></div>
-      <form id="ask-form" class="ask-box"><input id="ask-in" class="inp" placeholder="e.g. What does Ginny owe me?" value="${esc(S.ask.q)}" autocomplete="off"><button class="btn primary" type="submit">Ask</button></form>
+      <form id="ask-form" class="ask-box"><input id="ask-in" class="inp" placeholder="e.g. What does Maria owe me?" value="${esc(S.ask.q)}" autocomplete="off"><button class="btn primary" type="submit">Ask</button></form>
       <div class="quick">${askSuggestions().map((x) => `<button type="button" class="btn sm" data-ask="${esc(x)}">${esc(x)}</button>`).join("")}</div>
       ${r ? `<div class="card ask-res"><p class="ask-head">${esc(r.head)}</p>
         ${r.meetings.length ? `<h3>Meetings</h3><div class="list">${r.meetings.map(sessionRow).join("")}</div>` : ""}
@@ -2042,7 +2042,7 @@
   // Nothing is saved to iCloud, the same as the app; the agenda goes out by email, copy or calendar file.
   const PREP_TYPES = ["Follow-up", "Decision", "Review", "Escalation"];
   const PURPOSES = ["Decide", "Update", "Review", "Close"];
-  const PURPOSE_COLOR = { Decide: "#8A6516", Update: "#5F5E59", Review: "#A86400", Close: "#18925F" };
+  const PURPOSE_COLOR = { Decide: "#8A6516", Update: "#8A6516", Review: "#8A6516", Close: "#8A6516" };
   const newPrep = () => ({ people: [], sessions: [], type: "Follow-up", over: {}, custom: [], goal: "", goalEdited: false, q: "", status: "open", only: true, show: { action: true, risk: true, question: true } });
   S.prep = newPrep();
 
@@ -2167,26 +2167,26 @@
       const its = items.filter((x) => x.sel && x.purpose === pu);
       if (!its.length) continue;
       const c = PURPOSE_COLOR[pu];
-      sections += `<tr><td style="padding:20px 32px 8px 32px;"><div style="display:inline-block;background:${c}18;border-left:3px solid ${c};padding:4px 12px;">
+      sections += `<tr><td style="padding:20px 32px 8px 32px;"><div style="display:inline-block;background:#F6F1E4;border-left:3px solid ${c};padding:4px 12px;">
         <span style="${F}font-size:11px;font-weight:700;letter-spacing:1px;color:${c};text-transform:uppercase;">${pu}</span></div></td></tr>`;
       sections += its.map((x) => `<tr><td style="padding:4px 32px 4px 40px;"><table cellpadding="0" cellspacing="0" width="100%"><tr>
         <td width="20" style="vertical-align:top;padding-top:2px;${F}font-size:13px;color:${c};font-weight:600;">${icon[x.type] || "&middot;"}</td>
-        <td style="${F}font-size:14px;color:#1F2937;line-height:1.5;">${esc(x.text)}${x.src ? ` <span style="color:#9CA3AF;font-size:12px;">&middot; ${esc(x.src.title)}</span>` : ""}</td>
+        <td style="${F}font-size:14px;color:#1C1C1A;line-height:1.5;">${esc(x.text)}${x.src ? ` <span style="color:#8C8A84;font-size:12px;">&middot; ${esc(x.src.title)}</span>` : ""}</td>
         </tr></table></td></tr>`).join("");
     }
     return `<table width="100%" cellpadding="0" cellspacing="0" style="background:#F7F7F5;padding:24px 0;"><tr><td align="center">
       <table width="600" cellpadding="0" cellspacing="0" style="background:#FFFFFF;border-radius:12px;overflow:hidden;">
-        <tr><td style="background:#1C1C1A;padding:28px 32px;border-bottom:3px solid #D4A84A;"><table cellpadding="0" cellspacing="0" width="100%"><tr>
+        <tr><td bgcolor="#1C1C1A" style="background:#1C1C1A;padding:28px 32px;border-bottom:3px solid #D4A84A;"><table cellpadding="0" cellspacing="0" width="100%"><tr>
           <td><div style="${F}font-size:22px;font-weight:700;color:#FFFFFF;padding-bottom:4px;">Meeting Agenda</div>
             <div style="${F}font-size:13px;color:#B7B6B0;letter-spacing:.5px;">${esc(P.type.toUpperCase())}</div></td>
           <td align="right" style="vertical-align:top;${F}font-size:13px;color:#B7B6B0;">${esc(dateStr)}</td></tr></table></td></tr>
-        <tr><td style="padding:18px 32px;border-bottom:1px solid #F3F4F6;${F}">
-          <div style="padding:3px 0;"><span style="color:#6B7280;font-size:12px;font-weight:600;letter-spacing:.5px;">PARTICIPANTS</span><span style="color:#374151;font-size:14px;padding-left:8px;">${esc(P.people.join(", ")) || "&mdash;"}</span></div>
-          ${focus ? `<div style="padding:3px 0;"><span style="color:#6B7280;font-size:12px;font-weight:600;letter-spacing:.5px;">FOCUS</span><span style="color:#374151;font-size:14px;padding-left:8px;">${esc(focus)}</span></div>` : ""}</td></tr>
-        ${goal ? `<tr><td style="padding:20px 32px 6px 32px;${F}font-size:11px;font-weight:700;letter-spacing:1px;color:#6B7280;">OBJECTIVE</td></tr>
-          <tr><td style="padding:2px 32px 16px 32px;${F}font-size:14px;color:#374151;line-height:1.6;border-bottom:1px solid #F3F4F6;">${esc(goal)}</td></tr>` : ""}
+        <tr><td style="padding:18px 32px;border-bottom:1px solid #EFEFEC;${F}">
+          <div style="padding:3px 0;"><span style="color:#63625D;font-size:12px;font-weight:600;letter-spacing:.5px;">PARTICIPANTS</span><span style="color:#1C1C1A;font-size:14px;padding-left:8px;">${esc(P.people.join(", ")) || "&mdash;"}</span></div>
+          ${focus ? `<div style="padding:3px 0;"><span style="color:#63625D;font-size:12px;font-weight:600;letter-spacing:.5px;">FOCUS</span><span style="color:#1C1C1A;font-size:14px;padding-left:8px;">${esc(focus)}</span></div>` : ""}</td></tr>
+        ${goal ? `<tr><td style="padding:20px 32px 6px 32px;${F}font-size:11px;font-weight:700;letter-spacing:1px;color:#63625D;">OBJECTIVE</td></tr>
+          <tr><td style="padding:2px 32px 16px 32px;${F}font-size:14px;color:#1C1C1A;line-height:1.6;border-bottom:1px solid #EFEFEC;">${esc(goal)}</td></tr>` : ""}
         ${sections}
-        <tr><td style="padding:22px 32px;border-top:1px solid #F3F4F6;background:#F7F7F5;text-align:center;${F}font-size:11px;">
+        <tr><td style="padding:22px 32px;border-top:1px solid #EFEFEC;background:#F7F7F5;text-align:center;${F}font-size:11px;">
           <a href="https://apps.apple.com/us/app/decisio-ai/id6759219287" style="color:#8A6516;text-decoration:none;">DECISIO.ai &middot; Meeting Intelligence</a></td></tr>
       </table></td></tr></table>`;
   }
