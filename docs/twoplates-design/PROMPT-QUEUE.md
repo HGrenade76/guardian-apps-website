@@ -640,7 +640,7 @@ C1 · Not everyone you train with lives with you. Settings already says buddies;
 
 ## ☑ B4 · Build 20261219.2 from 32988ce7 (Review scheme) — 15a, H7, C1; Home tile tap regression from 15a fixed c36eb937; invite links https://gap-apps.com/twoplates/join (AASA and Apple CDN cover it, entitlement applinks:gap-apps.com); codesign OK, no deploy; pushed redesign-2026 346573e9 → f5690631. Next: both phones, session invite test
 
-## ☐ B5 · Build for both phones (after 15c; followData deployed to Production first)
+## ☐ B5 · Build for both phones (after 15c; followData deployed to Production by Hein 23 Dec)
 ```
 B5 · Build for both phones (Review scheme). First run scripts/schema-check.sh. If it does not say OK to upload because followData is not yet in Production, STOP and tell me; I deploy it in the CloudKit Console. If it is OK, update docs/cloudkit-schema-deployed.txt (remove the store-pending line, put this commit on the store line). Then the full round on Fix A, each test step building first: Core, app unit, all UI classes. Fix only what this round breaks; anything else goes in the report. Tell me what SetScreenRound2's skipped test is and why it skips. Then archive with a new build number, codesign strict, app groups, appex only in Extensions, the share container live check, and the release check (FAIL expected on Review: list the strings and confirm none is new apart from ones you name). Back up, push redesign-2026 with scripts/push-backup.sh --push. Report the commit the archive came from, the build number and every count. Don't install on my iPhone. Work in this chat, no helper agents. STOP and report.
 ```
