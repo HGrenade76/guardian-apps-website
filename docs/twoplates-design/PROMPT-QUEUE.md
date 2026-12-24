@@ -640,14 +640,14 @@ C1 · Not everyone you train with lives with you. Settings already says buddies;
 
 ## ☑ B4 · Build 20261219.2 from 32988ce7 (Review scheme) — 15a, H7, C1; Home tile tap regression from 15a fixed c36eb937; invite links https://gap-apps.com/twoplates/join (AASA and Apple CDN cover it, entitlement applinks:gap-apps.com); codesign OK, no deploy; pushed redesign-2026 346573e9 → f5690631. Next: both phones, session invite test
 
-## ☐ S1 · The set page never moves under your finger (found in B5)
+## ☑ S1 · The set page never moves under your finger — 81139ac4 (Undo and rest in the floating layer above Log set; Go band takes the rest bar's place; Undo gets a fresh 5 s after a hand-over; SetPageStaysPutUITests 8/8; captures panels/40–51 L/D). Accepted 24 Dec: Undo may cover Remove set for up to 5 s after a hand-over. XL rest bar → S2
 ```
 S1 · About 5 s after a set is logged, the Undo line goes and the set page drops about 66 pt, so a field can move under my finger mid-tap. Nothing on the set page may move when the Undo line or the rest bar comes or goes: show the Undo line in the floating layer above Log set, like the rest bar, or keep its space, whichever matches §4 better (say which). Check one person, Same workout, two stations and one bar. UI test: the reps field's frame is identical before, during and after the Undo line and the rest bar, in each mode. Captures Light and Dark to Tools/agent-shots/panels/ (continue the numbering). One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
 ## ☐ S2 · Two stations: the set to do now opens on screen (found in B5)
 ```
-S2 · In two-station mode the set to do now opens below the fold, and the warm-up row sits under "Up next". On opening, and after each logged set or station switch, the set to do now is on screen above the bottom bar without scrolling, and nothing sits under Up next or the rest bar, at default and the largest text size. UI test for both, plus captures Light, Dark and XL to Tools/agent-shots/panels/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+S2 · In two-station mode the set to do now opens below the fold, and the warm-up row sits under "Up next". On opening, and after each logged set or station switch, the set to do now is on screen above the bottom bar without scrolling, and nothing sits under Up next or the rest bar, at default and the largest text size. Largest text sizes (accessibility sizes, any mode): the rest bar becomes one compact line (ring, time, Skip; +30 s as a small icon button with its VoiceOver label), at most about 88 pt, and the exercise panel stops pinning and scrolls with the page, so the open set's reps and weight show while resting. UI test for both, plus captures Light, Dark and XL to Tools/agent-shots/panels/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
 ## ☐ L1 · A library change never rewrites a block in progress (found in B5)
