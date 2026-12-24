@@ -337,3 +337,12 @@ A covered day is only marked done: a program lift progresses only from its own d
 - A goal rolling into its next block keeps main lifts that were still progressing.
 - An upright row or high pull never fills a pull slot or the shoulder slot of a day that pulls, on any day (programs, goals, Quick start); the pick is redone with a face pull, reverse fly or rear-delt row. This also changes running programs where they held one. Shrugs are not upright rows (W8b, 19 Dec).
 - Hinge slot, new programs and balanced goals only: a back extension or single-leg Romanian deadlift first when the kit has one, then another hinge, the Hip Hinge Drill only when nothing else fits. A glute slot keeps its glute move (W8b, 19 Dec).
+
+## A block keeps its exercises (24 Dec 2026, Hein; mirrors the twoplates-ios copy, L1 e8d48f7e)
+
+- A week not yet built takes its exercises from the latest stored non-deload week of the same block: same moves, same order. Library and risk-list changes apply from the person's next block.
+- Only the exercise is held. Sets and effort stay that week's own (deloads, the New lifter first-week trim and the 10-hard-set cap still apply).
+- These win over the hold: the person's own swap; a one-off change to a day; a move that has left the library or that the person excluded; a kit change; a rebuild the person asks for (the rest of the block then keeps what that rebuild picked).
+- A move that becomes unsafe for the person is swapped at once by the swap rules (same movement and main muscle, plainest variant first for a teen or novice), in held and already-built weeks. The row's note reads "Changed for safety".
+- A buddy's copy of a shared program follows the starter's block, so it inherits the hold; the buddy's own reads still get the safety swaps.
+- Teens: rules unchanged.
