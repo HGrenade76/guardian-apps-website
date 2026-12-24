@@ -640,7 +640,22 @@ C1 · Not everyone you train with lives with you. Settings already says buddies;
 
 ## ☑ B4 · Build 20261219.2 from 32988ce7 (Review scheme) — 15a, H7, C1; Home tile tap regression from 15a fixed c36eb937; invite links https://gap-apps.com/twoplates/join (AASA and Apple CDN cover it, entitlement applinks:gap-apps.com); codesign OK, no deploy; pushed redesign-2026 346573e9 → f5690631. Next: both phones, session invite test
 
-## ☐ B5 · Build for both phones (after 15c; followData deployed to Production by Hein 23 Dec)
+## ☐ S1 · The set page never moves under your finger (found in B5)
+```
+S1 · About 5 s after a set is logged, the Undo line goes and the set page drops about 66 pt, so a field can move under my finger mid-tap. Nothing on the set page may move when the Undo line or the rest bar comes or goes: show the Undo line in the floating layer above Log set, like the rest bar, or keep its space, whichever matches §4 better (say which). Check one person, Same workout, two stations and one bar. UI test: the reps field's frame is identical before, during and after the Undo line and the rest bar, in each mode. Captures Light and Dark to Tools/agent-shots/panels/ (continue the numbering). One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ S2 · Two stations: the set to do now opens on screen (found in B5)
+```
+S2 · In two-station mode the set to do now opens below the fold, and the warm-up row sits under "Up next". On opening, and after each logged set or station switch, the set to do now is on screen above the bottom bar without scrolling, and nothing sits under Up next or the rest bar, at default and the largest text size. UI test for both, plus captures Light, Dark and XL to Tools/agent-shots/panels/. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ L1 · A library change never rewrites a block in progress (found in B5)
+```
+L1 · 19a-swap took Floor Press, Sumo Deadlift and the hip thrusts off the high-risk list, so a New lifter's next unbuilt week can change in the middle of a block. A block keeps the exercises it started with: library and risk-list changes apply from the person's next block, not to unbuilt weeks of the current one, except a move that becomes unsafe for that person (it is swapped at once by the 19a-swap rules, and named "Changed for safety"). Teens: unchanged rules. Core tests: a New lifter's current block is identical before and after the library change; the next block may use the newly allowed moves; an unsafe move is still swapped at once. Spec: add the rule to docs/periodisation-engine-spec.md. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☑ B5 · Build 20261223.1 from 5993287b (Review scheme) — schema OK (followData deployed by Hein 23 Dec; store line 4ebb7c9b, 034448cc); fixes 1ef233d3 (Core fingerprints), 520e8186 (photo-header font), 89a4ca04 (only the set page on screen redraws for Undo; UI waits); release check 14 strings, none new ((K3) gone); 5 self-skipping classes as 17 Dec; SetScreenRound2 together-chips test never seeds a session (fix or remove in item 14); Core ~13.5 min, app unit ~9 min, UI 6 h 50 + 3 h reruns; pushed redesign-2026 f5690631 → 0c7840d2 (26 commits, no secrets). Found: S1, S2, L1. Next: Hein uploads, both phones, test with Landi
 ```
 B5 · Build for both phones (Review scheme). First run scripts/schema-check.sh. If it does not say OK to upload because followData is not yet in Production, STOP and tell me; I deploy it in the CloudKit Console. If it is OK, update docs/cloudkit-schema-deployed.txt (remove the store-pending line, put this commit on the store line). Then the full round on Fix A, each test step building first: Core, app unit, all UI classes. Fix only what this round breaks; anything else goes in the report. Tell me what SetScreenRound2's skipped test is and why it skips. Then archive with a new build number, codesign strict, app groups, appex only in Extensions, the share container live check, and the release check (FAIL expected on Review: list the strings and confirm none is new apart from ones you name). Back up, push redesign-2026 with scripts/push-backup.sh --push. Report the commit the archive came from, the build number and every count. Don't install on my iPhone. Work in this chat, no helper agents. STOP and report.
 ```
