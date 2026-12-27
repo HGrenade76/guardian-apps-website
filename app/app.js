@@ -16,7 +16,7 @@
     province: "", territory: false, claim: "employer" };
   // CRA per-km allowance: first 5,000 business km of the year, then the lower rate; +4¢ in the territories.
   // UK: HMRC approved mileage, cars and vans, per tax year from 6 April (55p from 6 April 2026).
-  const CRA = { 2024: [0.70, 0.64], 2025: [0.72, 0.66], 2026: [0.73, 0.67] };
+  const CRA = { 2024: [0.70, 0.64], 2025: [0.72, 0.66], 2026: [0.73, 0.67], 2027: [0.77, 0.71] };
   const HMRC = { 2024: [0.45, 0.25], 2025: [0.45, 0.25], 2026: [0.55, 0.25] };
   const pickRate = (t, y) => t[y] || t[Math.max(...Object.keys(t).map(Number).filter((k) => k <= y).concat([2024]))];
   const craYear = (y) => pickRate(CRA, y);
