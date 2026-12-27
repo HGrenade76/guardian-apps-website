@@ -178,14 +178,14 @@
   const HISTORY = {
     categoryRaw: "category", purpose: "purpose", client: "client", business: "business",
     tollAmount: "tolls", parkingAmount: "parking", mealAmount: "meal", mealWith: "meal with", mealOvernight: "meal overnight",
-    startAddress: "from", endAddress: "to",
+    startAddress: "from", endAddress: "to", startDate: "start", endDate: "end", distanceMeters: "distance",
   };
 
   function encodeFields(obj) {
     const fields = {};
     for (const [k, v] of Object.entries(obj)) {
       if (k === "classifiedAt") continue;
-      fields["CD_" + k] = typeof v === "boolean" ? { value: v ? 1 : 0, type: "INT64" }
+      fields["CD_" + k] = v instanceof Date ? { value: v.getTime(), type: "TIMESTAMP" } : typeof v === "boolean" ? { value: v ? 1 : 0, type: "INT64" }
         : typeof v === "number" ? { value: v, type: "DOUBLE" } : { value: v, type: "STRING" };
     }
     return fields;
@@ -323,9 +323,10 @@
           CD_entityName: S2("TripEdit"), CD_date: { value: now, type: "TIMESTAMP" }, CD_field: S2(h.field), CD_oldValue: S2(h.old), CD_newValue: S2(h.new), CD_trip: S2(t.id) } });
       }
       // Past drives from another app or a spreadsheet: manual drives, like ones added by hand in the app.
-      const B = (v) => ({ value: v ? 1 : 0, type: "INT64" });
+      const B = (v) => ({ value: v ? 1 : 0, type: "INT64" }), ids = [];
       for (const x of ops.newTrips || []) {
         const id = uuid(), classified = x.category !== "unclassified";
+        ids.push(id);
         const f = { CD_entityName: S2("Trip"), CD_id: S2(uuid()), CD_startDate: ts(x.date), CD_endDate: ts(x.end), CD_startAddress: S2(x.from), CD_endAddress: S2(x.to),
           CD_startLat: D2(0), CD_startLon: D2(0), CD_endLat: D2(0), CD_endLon: D2(0), CD_distanceMeters: D2(Math.round(x.meters)),
           CD_categoryRaw: S2(x.category), CD_purpose: S2(x.purpose), CD_client: S2(x.client),
@@ -334,9 +335,10 @@
           CD_safetyScore: { value: -1, type: "INT64" }, CD_topSpeed: D2(0), CD_speedChecked: B(true), CD_mealAmount: D2(0), CD_mealWith: S2(""), CD_mealOvernight: B(false) };
         if (classified) f.CD_classifiedAt = { value: now, type: "TIMESTAMP" };
         if (x.vehicleId) f.CD_vehicle = S2(x.vehicleId);
+        if (x.businessId) f.CD_business = S2(x.businessId);
         recs.push({ recordName: id, recordType: "CD_Trip", fields: f });
         recs.push({ recordName: uuid(), recordType: "CD_TripEdit", fields: { CD_entityName: S2("TripEdit"), CD_date: { value: now, type: "TIMESTAMP" },
-          CD_field: S2("created"), CD_oldValue: S2(""), CD_newValue: S2(`imported from ${x.source} (web)`), CD_trip: S2(id) } });
+          CD_field: S2("created"), CD_oldValue: S2(""), CD_newValue: S2(x.byHand ? "manual entry (web)" : `imported from ${x.source} (web)`), CD_trip: S2(id) } });
       }
       for (const c of ops.fuel) {
         const f = { CD_entityName: S2("FuelEntry"), CD_id: S2(uuid()), CD_createdAt: ts(new Date()), CD_date: ts(c.date), CD_totalCost: D2(c.cost),
@@ -360,7 +362,7 @@
         ok += (res.records || []).filter(main).length;
         failed += (res.errors || []).filter((e) => main(chunk.find((r) => r.recordName === e.recordName) || {})).length;
       }
-      return { data: this.build(), ok, failed };
+      return { data: this.build(), ok, failed, ids };
     },
 
     merge(records) {
@@ -460,7 +462,7 @@
     async route(t) { return t._route || []; },
     async save(t, changes) {
       const tt = this.d.trips.find((x) => x.id === t.id);
-      const map = { categoryRaw: "category", tollAmount: "tolls", parkingAmount: "parking", mealAmount: "meal", business: "businessId" };
+      const map = { categoryRaw: "category", tollAmount: "tolls", parkingAmount: "parking", mealAmount: "meal", business: "businessId", startDate: "start", endDate: "end", distanceMeters: "meters" };
       for (const [k, v] of Object.entries(changes.fields)) {
         if (k === "classifiedAt") { tt.classifiedAt = new Date(); continue; }
         if (k === "tollSourceRaw") { tt.tollSource = v; continue; }
@@ -468,6 +470,7 @@
         if (k === "endAddress") { tt.to = v; continue; }
         tt[map[k] || k] = v;
       }
+      this.d.trips.sort((a, b) => b.start - a.start);
       this.d.editCounts[t.id] = (this.d.editCounts[t.id] || 0) + changes.history.length;
       await new Promise((r) => setTimeout(r, 250));
       return this.d;
@@ -508,14 +511,16 @@
         Object.assign(tt, { tolls: fields.tollAmount, tollSource: "imported", tollsLikely: true, tollDetail: fields.tollDetail });
         this.d.editCounts[t.id] = (this.d.editCounts[t.id] || 0) + 1;
       }
-      for (const x of ops.newTrips || []) this.d.trips.push({ id: "I" + Math.random().toString(36).slice(2), rec: {}, start: x.date, end: x.end, from: x.from, to: x.to,
+      const ids = (ops.newTrips || []).map(() => "I" + Math.random().toString(36).slice(2));
+      (ops.newTrips || []).forEach((x, i) => this.d.trips.push({ id: ids[i], rec: {}, start: x.date, end: x.end, from: x.from, to: x.to,
         startLat: 0, startLon: 0, endLat: 0, endLon: 0, meters: x.meters, category: x.category, purpose: x.purpose, client: x.client, tolls: x.tolls, tollSource: x.tolls ? "manual" : "none",
-        tollsLikely: false, parking: x.parking, meal: 0, mealWith: "", mealOvernight: false, vehicleId: x.vehicleId, businessId: "", classifiedAt: x.category === "unclassified" ? null : new Date(),
-        autoRule: "", lockedFree: false, isManual: true, viaCarPlay: false, hasReceipt: false, _route: [] });
+        tollsLikely: false, parking: x.parking, meal: 0, mealWith: "", mealOvernight: false, vehicleId: x.vehicleId, businessId: x.businessId || "", classifiedAt: x.category === "unclassified" ? null : new Date(),
+        autoRule: "", lockedFree: false, isManual: true, viaCarPlay: false, hasReceipt: false, _route: [] }));
+      this.d.trips.sort((a, b) => b.start - a.start);
       for (const c of ops.fuel) this.d.fuel.push({ id: "N" + Math.random().toString(36).slice(2), date: c.date, cost: c.cost, gallons: c.gallons, station: c.station, vehicleId: c.vehicleId });
       for (const c of ops.expenses) this.d.expenses.push({ id: "N" + Math.random().toString(36).slice(2), date: c.date, kind: c.kind, amount: c.amount, note: c.note, vehicleId: c.vehicleId });
       await new Promise((r) => setTimeout(r, 400));
-      return { data: this.d, ok: ops.trips.length + ops.fuel.length + ops.expenses.length + (ops.newTrips || []).length, failed: 0 };
+      return { data: this.d, ok: ops.trips.length + ops.fuel.length + ops.expenses.length + ids.length, failed: 0, ids };
     },
   };
 
@@ -797,6 +802,7 @@
     const emptyText = S.search ? "No drives match your search." : S.filter === "all" ? "No drives this month." : "Nothing here this month.";
     return `<div class="topbar"><h1>Drives</h1>${monthPicker()}
       <div class="right"><label class="search">${icon(I.search)}<input data-act="search" aria-label="Search drives" placeholder="Address, purpose or client" value="${esc(S.search)}"></label>
+      <button class="btn" data-act="drive-new">Add drive</button>
       <button class="btn primary" data-act="quick-log">${icon(I.dl)}Download log</button></div></div>
     <div class="kpis">
       ${kpi("Total distance", `${num(s.total)} ${RG.unit}`, `${s.count} drive${s.count === 1 ? "" : "s"}`)}
@@ -867,6 +873,15 @@
       <form class="form" data-act="save" autocomplete="off">
         <label class="in">From<input name="from" value="${esc(d.from)}" maxlength="300"></label>
         <label class="in">To<input name="to" value="${esc(d.to)}" maxlength="300"></label>
+        <details class="when" ${d.whenOpen ? "open" : ""}><summary>Date, time and distance</summary>
+          <label class="in">Date<input type="date" name="day" value="${esc(d.day)}" required></label>
+          <div class="pair">
+            <label class="in">Started<input type="time" name="startT" value="${esc(d.startT)}" required></label>
+            <label class="in">Ended<input type="time" name="endT" value="${esc(d.endT)}"></label>
+          </div>
+          <label class="in">Distance (${RG.unit})<input name="dist" inputmode="decimal" value="${esc(d.dist)}" required></label>
+          <div class="hint">${t.isManual ? "" : "Recorded by GPS. "}Changes are kept in this drive's history.</div>
+        </details>
         <div class="seg" role="group" aria-label="Drive type">${seg}</div>
         ${biz ? `
         <label class="in">Business purpose<input name="purpose" value="${esc(d.purpose)}" placeholder="What was the drive for?" maxlength="200"></label>
@@ -958,12 +973,28 @@
     } catch (e) { console.error(e); return false; }
   }
 
+  const distText = (m) => String(Math.round((m / unitMeters()) * 10) / 10);
+  const unitMeters = () => (RG.unit === "km" ? 1000 : 1609.344);
+  const typedDist = (v) => { const x = parseFloat(String(v || "").replace(/[^0-9.,]/g, "").replace(/,(?=\d{3}(\D|$))/g, "").replace(",", ".")); return isFinite(x) ? x : 0; };
+  const at = (day, t, plus) => { const [y, m, d] = day.split("-").map(Number), [h, mi] = t.split(":").map(Number); return new Date(y, m - 1, d + (plus || 0), h, mi); };
+  const stamp = (d) => (d ? d.toLocaleString(RG.loc, { dateStyle: "short", timeStyle: "short" }) : "");
+
+  // Start and end from a day and two clock times. An end before the start is after midnight.
+  function span(day, startT, endT) {
+    const start = at(day, startT);
+    if (!endT) return { start, end: start };
+    let end = at(day, endT);
+    if (end < start) end = at(day, endT, 1);
+    return { start, end };
+  }
+
   function pick(id) {
     const t = S.trips.find((x) => x.id === id);
     if (!t) return;
     S.selected = id;
     S.draft = { from: t.from, to: t.to, category: t.category === "unclassified" ? "" : t.category, purpose: t.purpose, client: t.client, businessId: t.businessId,
-      tolls: t.tolls, parking: t.parking, meal: t.meal, mealWith: t.mealWith, mealOvernight: t.mealOvernight };
+      tolls: t.tolls, parking: t.parking, meal: t.meal, mealWith: t.mealWith, mealOvernight: t.mealOvernight,
+      day: iso(t.start), startT: hm(t.start), endT: hm(t.end), dist: distText(t.meters), whenOpen: false };
     S.draftDirty = false;
     render();
   }
@@ -975,6 +1006,10 @@
     const amt = (n) => { const v = parseFloat(String(n || "").replace(/[$,\s]/g, "")); return isFinite(v) && v >= 0 ? Math.round(v * 100) / 100 : 0; };
     if (f.from) d.from = f.from.value.trim();
     if (f.to) d.to = f.to.value.trim();
+    if (f.day) {
+      d.day = f.day.value; d.startT = f.startT.value; d.endT = f.endT.value; d.dist = f.dist.value.trim();
+      d.whenOpen = f.querySelector("details.when").open;
+    }
     if (f.purpose) d.purpose = f.purpose.value.trim();
     if (f.client) d.client = f.client.value.trim();
     if (f.business) d.businessId = f.business.value;
@@ -1000,6 +1035,26 @@
     };
     put("startAddress", t.from, d.from);
     put("endAddress", t.to, d.to);
+    // Only what was changed: a recorded drive keeps its exact seconds and metres otherwise.
+    const wasStart = hm(t.start), wasEnd = hm(t.end);
+    if (d.day !== iso(t.start) || d.startT !== wasStart || d.endT !== wasEnd) {
+      if (!d.day || !d.startT) return toast("Enter the date and start time.");
+      const same = d.endT === wasEnd && wasEnd === wasStart;   // added by hand, no end time of its own
+      const x = span(d.day, d.startT, same ? "" : d.endT);
+      if (x.start > new Date()) return toast("That date is in the future.");
+      if (x.end - x.start > 16 * 3600000) return toast("Check the end time. It's before the start.");
+      if (d.day !== iso(t.start) || d.startT !== wasStart) { fields.startDate = x.start; history.push({ field: "start", old: stamp(t.start), new: stamp(x.start) }); }
+      const start = fields.startDate || t.start, end = x.end < start ? start : x.end;
+      if (!t.end || hm(end) !== wasEnd || iso(end) !== iso(t.end)) { fields.endDate = end; history.push({ field: "end", old: stamp(t.end), new: stamp(end) }); }
+    }
+    if (d.dist !== distText(t.meters)) {
+      const v = typedDist(d.dist);
+      if (!(v > 0) || v > 3000) return toast(`Enter the distance in ${RG.word}.`);
+      if (Math.abs(v - t.meters / unitMeters()) >= 0.05) {
+        fields.distanceMeters = v * unitMeters();
+        history.push({ field: "distance", old: `${distText(t.meters)} ${RG.unit}`, new: `${v} ${RG.unit}` });
+      }
+    }
     put("categoryRaw", t.category, d.category);
     if (d.category === "business") {
       put("purpose", t.purpose, d.purpose);
@@ -1025,6 +1080,7 @@
       toast("Saved. It'll be on your iPhone shortly.");
       // Move on to the next drive that still needs a look, the way the app does.
       const now = S.trips.find((x) => x.id === t.id);
+      if (now && fields.startDate) S.month = { y: now.start.getFullYear(), m: now.start.getMonth() };
       const next = filtered().find((x) => x.id !== t.id && needsReview(x));
       if (next && now && !needsReview(now) && (S.filter === "review" || S.filter === "purpose")) pick(next.id); else pick(t.id);
     } catch (e) {
@@ -1166,6 +1222,78 @@
     </form>`;
     const first = modalHost().querySelector("input[name=amount]");
     if (first && !c) first.focus();
+  }
+
+  function openDrive() {
+    const vs = Object.values(S.vehicles).sort((a, b) => a.createdAt - b.createdAt);
+    const def = (vs.find((v) => v.isDefault) || vs[0] || {}).id || "";
+    const bs = Object.values(S.businesses).sort((a, b) => a.createdAt - b.createdAt);
+    const today = new Date();
+    const d = S.month.y === today.getFullYear() && S.month.m === today.getMonth() ? today : new Date(S.month.y, S.month.m, 1, 12);
+    S.modal = { kind: "drive", id: null };
+    modalHost().innerHTML = `<div class="scrim" data-act="modal-close"></div>
+    <form class="card sheet" id="drive-form" autocomplete="off" role="dialog" aria-label="Add drive">
+      <div class="hd"><h2>Add drive</h2><button type="button" class="btn close" style="display:inline-flex" data-act="modal-close" aria-label="Close">✕</button></div>
+      <div class="form">
+        <label class="in">Date<input type="date" name="day" value="${iso(d)}" max="${iso(today)}" required></label>
+        <div class="pair">
+          <label class="in">Started<input type="time" name="startT" value="" required></label>
+          <label class="in">Ended<input type="time" name="endT" value=""></label>
+        </div>
+        <label class="in">From<input name="from" maxlength="300" placeholder="Address or place"></label>
+        <label class="in">To<input name="to" maxlength="300" placeholder="Address or place"></label>
+        <div class="pair">
+          <label class="in">Distance (${RG.unit})<input name="dist" inputmode="decimal" placeholder="0.0" required></label>
+          <label class="in">Type<select name="category">${ASSIGNABLE.map((k) => `<option value="${k}">${CATS[k].label}</option>`).join("")}</select></label>
+        </div>
+        <div class="form" data-biz style="margin:0">
+          <label class="in">Business purpose<input name="purpose" maxlength="200" placeholder="What was the drive for?"></label>
+          <label class="in">Client or company<input name="client" maxlength="200" placeholder="Optional"></label>
+          ${bs.length > 1 ? `<label class="in">Business<select name="business">${bs.map((b) => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join("")}</select></label>` : ""}
+          <div class="pair">
+            <label class="in">Tolls<input name="tolls" inputmode="decimal" placeholder="${money(0)}"></label>
+            <label class="in">Parking<input name="parking" inputmode="decimal" placeholder="${money(0)}"></label>
+          </div>
+        </div>
+        ${vs.length > 1 ? `<label class="in">Vehicle<select name="vehicle">${vs.map((v) => `<option value="${esc(v.id)}" ${v.id === def ? "selected" : ""}>${esc(vehicleLabel(v.id))}</option>`).join("")}</select></label>` : ""}
+        <p class="hint">Marked as added by hand in your reports.</p>
+        <div class="actions"><button type="button" class="btn" data-act="modal-close">Cancel</button><button type="submit" class="btn primary" id="drive-save">Save</button></div>
+      </div>
+    </form>`;
+    const f = $("#drive-form");
+    f.category.addEventListener("change", () => { f.querySelector("[data-biz]").hidden = f.category.value !== "business"; });
+    f.startT.focus();
+  }
+
+  async function saveDrive(f) {
+    if (S.modal && S.modal.saving) return;
+    const v = typedDist(f.dist.value);
+    if (!f.day.value || !f.startT.value) return toast("Enter the date and start time.");
+    if (!(v > 0) || v > 3000) return toast(`Enter the distance in ${RG.word}.`);
+    const { start, end } = span(f.day.value, f.startT.value, f.endT.value);
+    if (start > new Date()) return toast("That date is in the future.");
+    if (end - start > 16 * 3600000) return toast("Check the end time. It's before the start.");
+    const biz = f.category.value === "business", amt = (el) => Math.round(typedDist(el.value) * 100) / 100;
+    const vs = Object.values(S.vehicles).sort((a, b) => a.createdAt - b.createdAt);
+    const x = { byHand: true, date: start, end, meters: v * unitMeters(), from: f.from.value.trim(), to: f.to.value.trim(), category: f.category.value,
+      purpose: biz ? f.purpose.value.trim() : "", client: biz ? f.client.value.trim() : "", tolls: biz ? amt(f.tolls) : 0, parking: biz ? amt(f.parking) : 0,
+      vehicleId: f.vehicle ? f.vehicle.value : (vs[0] || {}).id || "", businessId: biz && f.business ? f.business.value : "" };
+    const btn = $("#drive-save");
+    S.modal.saving = true; btn.disabled = true; btn.textContent = "Saving…";
+    try {
+      const res = await S.source.importBatch({ trips: [], fuel: [], expenses: [], newTrips: [x] });
+      if (!res.ok) throw new Error("not saved");
+      apply(res.data);
+      S.month = { y: start.getFullYear(), m: start.getMonth() };
+      S.filter = "all"; S.search = "";
+      closeModal(); pick(res.ids[0]);
+      toast("Drive added. It'll be on your iPhone shortly.");
+    } catch (e) {
+      console.error(e);
+      if (S.modal) S.modal.saving = false;
+      btn.disabled = false; btn.textContent = "Save";
+      toast("Couldn't save. Check your connection and try again.");
+    }
   }
 
   async function saveCost(f) {
@@ -1672,6 +1800,7 @@
     else if (a === "share") openShare();
     else if (a === "receipt-view") { e.preventDefault(); viewReceipt(el.dataset.id, el.dataset.f); }
     else if (a === "cost-new") openCost(el.dataset.k, null);
+    else if (a === "drive-new") openDrive();
     else if (a === "imp-tolls") { S.imp = impFresh("tolls"); }
     else if (a === "toll-open") { const t = S.trips.find((x) => x.id === el.dataset.id); if (t) { S.month = { y: t.start.getFullYear(), m: t.start.getMonth() }; S.filter = "all"; pick(t.id); location.hash = "#/drives/all"; } }
     else if (a === "toll-save") saveToll(el.dataset.id);
@@ -1683,6 +1812,7 @@
   document.addEventListener("submit", (e) => {
     if (e.target.matches("form.form")) { e.preventDefault(); save(); }
     else if (e.target.matches("form[data-act=share-create]")) { e.preventDefault(); createShare(e.target); }
+    else if (e.target.matches("#drive-form")) { e.preventDefault(); saveDrive(e.target); }
     else if (e.target.matches("#veh-form")) { e.preventDefault(); saveVehicle(e.target); }
     else if (e.target.matches("form.sheet")) { e.preventDefault(); saveCost(e.target); }
   });
