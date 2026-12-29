@@ -1710,6 +1710,7 @@
       ${s.status !== "Complete" ? `<div class="banner" style="align-items:center;justify-content:space-between"><span>${s.status === "Failed" ? "Processing failed on your iPhone." : s.status === "Pending AI" ? "Waiting for your iPhone to finish the analysis." : "This meeting is still processing on your iPhone or iPad."} ${canRequeue(s) ? "Reprocess sends it back to your iPhone, which picks it up next time DECISIO opens." : "Refresh to check for the results."}</span><span class="row-btns">${canRequeue(s) ? `<button class="btn sm primary" data-requeue="${esc(s.rec)}">Reprocess</button>` : ""}${refreshBtn("sm")}</span></div>` : ""}
       ${bl("Summary", s.summary)}
       ${s.implication ? `<div><h3>Leadership implication</h3><div class="note">${esc(s.implication)}</div></div>` : ""}
+      ${s.hasAudio ? '<div id="audio-box"><h3>Recording</h3><div class="hint">Loading…</div></div>' : ""}
       <div><div class="topbar"><h3 style="margin:0">Decisions</h3><div class="right"><button class="btn sm" data-new-decision="${esc(s.rec)}">Add decision</button></div></div>
         ${decs.length ? `<div class="list">${decs.map(decisionRow).join("")}</div>` : '<div class="hint">No decisions recorded.</div>'}</div>
       <div><div class="topbar"><h3 style="margin:0">Actions</h3><div class="right"><button class="btn sm" data-new-action="${esc(s.rec)}">Add action</button></div></div>
@@ -1726,7 +1727,6 @@
             <label class="search" style="min-width:180px">${icon(I.search)}<input id="txq" type="search" placeholder="Find in transcript" value="${esc(S.txQ)}"></label></div></div>
         <div id="tx" class="transcript" style="margin-top:10px"><div class="spin"></div></div>
       </div>
-      ${s.hasAudio ? '<div id="audio-box"></div>' : ""}
       <div class="danger">${S.confirmDelete === s.rec
         ? `<p><b>Delete this meeting?</b> ${acts.length || decs.length ? `Its ${[acts.length && `${acts.length} action${acts.length > 1 ? "s" : ""}`, decs.length && `${decs.length} decision${decs.length > 1 ? "s" : ""}`].filter(Boolean).join(" and ")} will be deleted too. ` : ""}This removes it from all your devices and can't be undone.</p>
            <div class="row-btns"><button class="btn danger-btn" data-delete-yes="${esc(s.rec)}">Delete meeting</button><button class="btn" data-delete-no>Cancel</button></div>`
@@ -1829,7 +1829,7 @@
     const url = S.audio[s.rec];
     b.innerHTML = url
       ? `<h3>Recording</h3><audio controls preload="metadata" src="${esc(url)}" style="width:100%"></audio><div class="hint">A smaller copy for the web. The full-quality recording stays on your iPhone and in iCloud Drive.</div>`
-      : `<div class="banner">To play this recording here, update DECISIO on your iPhone and open the app. It then puts a small copy of each recording in your iCloud for the web.</div>${S.debug ? `<p class="fine">Debug: looked for WebAudio/${esc((s.id || "").toUpperCase())} in ${new URLSearchParams(location.search).has("dev") ? "development" : "production"}${S.audioErr ? " · " + esc(S.audioErr) : " · not found"}</p>` : ""}`;
+      : `<h3>Recording</h3><div class="hint">Not on the web yet. Open the latest DECISIO on your iPhone and keep it open on Wi-Fi for a few minutes, then reload this page.</div>${S.debug ? `<p class="fine">Debug: looked for WebAudio/${esc((s.id || "").toUpperCase())} in ${new URLSearchParams(location.search).has("dev") ? "development" : "production"}${S.audioErr ? " · " + esc(S.audioErr) : " · not found"}</p>` : ""}`;
   }
   async function loadTranscript() {
     const s = sess(S.selected); const box = $("#tx");
