@@ -346,3 +346,11 @@ A covered day is only marked done: a program lift progresses only from its own d
 - A move that becomes unsafe for the person is swapped at once by the swap rules (same movement and main muscle, plainest variant first for a teen or novice), in held and already-built weeks. The row's note reads "Changed for safety".
 - A buddy's copy of a shared program follows the starter's block, so it inherits the hold; the buddy's own reads still get the safety swaps.
 - Teens: rules unchanged.
+
+## The minutes are a promise (30 Dec 2026, Hein; mirrors the twoplates-ios copy, T1b 02d0e684)
+
+- A generated day's estimate never exceeds the minutes the person chose (noise allowance +2; the 5-minute grace is gone). The shown time rounds up to the next 5 and never below the estimate (47 shows "about 50").
+- When minutes and required patterns don't both fit, give way in this order and stop once the day fits: (a) trim accessories; (b) pair non-competing moves as supersets (never two moves on the same muscle, never at New, rest the longer of the two; teen rests unchanged); (c) required rows down to the 2-set floor; (d) move a pattern to another day of the same week, so the week covers every required pattern; (e) only if still over, ask once per program: "Your 30-minute days need about 35 to cover everything" with Keep 30 / Make them 35.
+- Rows added after fitting (power first, muscle focus) go through the same fit and take time from accessories.
+- Deloads and first weeks reuse the fitted normal week with lighter sets. Teens: teen table, floors and rests unchanged.
+- Starts from each person's next block; the block running now keeps its days and asks nothing.
