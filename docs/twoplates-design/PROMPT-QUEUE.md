@@ -808,11 +808,14 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 
 ## Later (not queued yet)
 - Long days that finish well short (75/90 min under the volume caps): offer the spare time as an optional finisher (cardio or mobility), never extra lifting volume.
-- Two phones: if the partner logs their first set after Hein has finished, Hein's session stays solo while theirs shows together. Flip Hein's to together when the partner's first done set for the same session arrives (W7c limit, 20 Dec).
+- Two phones together flip, queued 30 Dec as P2:
+```
+P2 · Two phones: if the partner logs their first set after I've finished, my session stays solo while theirs shows together (W7c limit, 20 Dec). When the partner's first done set for the same session arrives on my phone, even after I finished, mark both sessions together (finished sessions stay finished; only the together mark and "with Landi" change; streaks and the week follow). The other way round too. Copy check logs "together mark set later: <session>". Also, housekeeping in Core tests: HabitSharingFU4Tests.testOnePostADay fails on Pacific time because its fixed moment falls on local midnight; give it a fixed time zone and check the other date tests that failed in UTC+14 and at 22:13 local; fix the code if it is wrong, the test if only the test is. Tests: Core for the late flip both ways; the Core suite passes in America/Los_Angeles, Pacific/Kiritimati and UTC. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
 - Tools/fixA-run.sh test: build before testing, so a run can never use an old build (found 20 Dec).
 - App unit: list the 64 self-skipping tests once with their skip reason, so a new skip stands out (was 63 on 14 Dec).
 - Item 16: Hein trims by hand Oct 6 20:51 Extra · catch-up (557 min), Oct 18 20:47 Lower (1875), Oct 25 11:29 Chest and arms (293).
-- Before item 16 (timer trim): editing a set later re-stamps its done time (SessionLogView:371). Keep the first done time; an edit changes load and reps only.
+- ☑ Set re-stamp — dc757fae, 30 Dec. The edit paths never re-stamped; the real hole was the watch's done time copied over the phone's. Now one Core rule for every path: first time kept, Not done clears it, done again stamps now.
 - UI run setup: grant Reminders access (simctl privacy grant) after erasing the simulator, so the 2 Reminders classes don't fail.
 - The agent didn't say whether it installed the Debug build seen on Hein's phone on 3 Dec; ask once.
 - Stats seed: make its loads rise realistically (a few % a week) so captures don't show +390 %.

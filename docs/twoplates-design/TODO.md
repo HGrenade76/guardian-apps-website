@@ -31,7 +31,7 @@ Hein:
    - [ ] Tests 2 and 3 results still to come; the C2 decision if WhatsApp fails.
    - [ ] Quick build (Core, app unit, affected UI classes), then retest on both phones.
 4. [x] **T1b** — 02d0e684, 0 days over. [x] **T1c** — c920e641, a ±5 band. Lower volume at 30/45 min accepted. Was: use the time back on days more than 5 min under, check that weekly volume isn't lost, and see the ask on screen. Was: the minutes chosen are a ceiling. +2 at most. Give way in this order: accessories, supersets, 2-set floor, move the pattern to another day of the week, then ask. From each person's next block.
-5. [ ] **Set re-stamp:** editing a set keeps its first done time (SessionLogView:371). Must come before 16.
+5. [x] **Set re-stamp** — dc757fae. editing a set keeps its first done time (SessionLogView:371). Must come before 16.
 6. [ ] **Two phones:** a late first set from the partner flips Hein's session to together.
    - Includes the time-zone test fix and the UTC+14 / 22:13 date handling.
 
