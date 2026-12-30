@@ -347,10 +347,11 @@ A covered day is only marked done: a program lift progresses only from its own d
 - A buddy's copy of a shared program follows the starter's block, so it inherits the hold; the buddy's own reads still get the safety swaps.
 - Teens: rules unchanged.
 
-## The minutes are a promise (30 Dec 2026, Hein; mirrors the twoplates-ios copy, T1b 02d0e684)
+## The minutes are a guide (30 Dec 2026, Hein; mirrors the twoplates-ios copy, T1b 02d0e684 and T1c c920e641)
 
-- A generated day's estimate never exceeds the minutes the person chose (noise allowance +2; the 5-minute grace is gone). The shown time rounds up to the next 5 and never below the estimate (47 shows "about 50").
-- When minutes and required patterns don't both fit, give way in this order and stop once the day fits: (a) trim accessories; (b) pair non-competing moves as supersets (never two moves on the same muscle, never at New, rest the longer of the two; teen rests unchanged); (c) required rows down to the 2-set floor; (d) move a pattern to another day of the same week, so the week covers every required pattern; (e) only if still over, ask once per program: "Your 30-minute days need about 35 to cover everything" with Keep 30 / Make them 35.
-- Rows added after fitting (power first, muscle focus) go through the same fit and take time from accessories.
-- Deloads and first weeks reuse the fitted normal week with lighter sets. Teens: teen table, floors and rests unchanged.
-- Starts from each person's next block; the block running now keeps its days and asks nothing.
+- The minutes a person picks (30, 45, 60, 75, 90) are a guide: aim for a band of the minutes ±5 (45 → 40 to 50). A planned day in the band shows as the person's minutes; outside it, the nearest 5.
+- Over: a day may run up to +5 before anything gives way. Above that, give way in this order: (a) trim accessories; (b) pair non-competing moves as supersets (never two moves on the same muscle, never at New, rest the longer of the two; teen rests unchanged); (c) required rows down to the 2-set floor; (d) move a pattern to another day of the same week, so the week covers every required pattern. A day still more than 10 over covers what fits, and the person is asked once per program: "Your 30-minute days need about N", with Keep / Make them N, or "Add a day" for an adult 30-minute week that would need 45+ and has room (not for teens, goal programs or buddy-shared weeks).
+- Under: a day more than 5 under gets time back in reverse order until it is inside the band, within the 10-hard-set muscle cap, the level's weekly sets and the teen table. Long days (75, 90) may still finish short because those caps stop them; extra volume is never added just to fill time.
+- Short weeks carry less volume: at 30 and 45 minutes adults train fewer weekly sets than before T1b, because those days used to run 8–11 minutes over (accepted 30 Dec).
+- Rows added after fitting (power first, muscle focus) go through the same fit. Deloads and first weeks reuse the fitted normal week with lighter sets. Teens: teen table, floors and rests unchanged.
+- Starts from each person's next block; the block running now keeps its days.
