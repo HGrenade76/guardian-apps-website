@@ -355,3 +355,12 @@ A covered day is only marked done: a program lift progresses only from its own d
 - Short weeks carry less volume: at 30 and 45 minutes adults train fewer weekly sets than before T1b, because those days used to run 8–11 minutes over (accepted 30 Dec).
 - Rows added after fitting (power first, muscle focus) go through the same fit. Deloads and first weeks reuse the fitted normal week with lighter sets. Teens: teen table, floors and rests unchanged.
 - Starts from each person's next block; the block running now keeps its days.
+
+## Stopping and deleting a program (30 Dec 2026, Hein; mirrors the twoplates-ios copy, P3 9b54ebb1)
+
+- Programs a person built can be deleted (⋯ or long press › Delete…, with a confirm). Deleting the program in use first stops it.
+- The program in use can be stopped (⋯ › Stop this program). Afterwards nothing is planned: this week's and later planned weeks for it are removed, and Home and Train offer Pick a goal, Build a program, Quick start and Pick a day. A stopped program waits at the week it stopped; Resume brings it back there.
+- Guided programs (goals and the TwoPlates plan) can be stopped or finished early, never deleted.
+- A buddy's copy has no Delete or Stop, only Back to my program. When the starter stops or deletes it, the copy says so and switches off at the buddy's next session, never mid-session.
+- Logged sessions, sets, PRs and streaks are never removed by a stop or a delete.
+- Teens: a program a guardian started with the teen can only be stopped by the guardian. This tightens the teen rules. Review panel sign-off: pending.
