@@ -822,6 +822,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- ☑ 30 Dec: missing `import SwiftData` in InviteShareStep.swift broke Hein's Xcode build (stricter member-import check than the agent's command-line build); fixed, with a sweep for other missing imports. Hein confirmed the build works.
 - Launch: in B7's UI run the main thread was busy 30 s at launch once (StartOptionsUITests). If it repeats in a run, or Hein sees a slow first launch on the phone, profile the launch (iOS kills an app that hangs at launch).
 - Long days that finish well short (75/90 min under the volume caps): offer the spare time as an optional finisher (cardio or mobility), never extra lifting volume.
 - ☑ P2 · Two phones together flip — 83a0d05c, 30 Dec (a finished session waits up to 3 h for the partner's first set; Core suite 1,703 passes in LA, Kiritimati, UTC and Chicago; real fixes: grocery/meal weekday names and export file names used the wrong time zone). Accepted risk: the late mark can't happen if Hein's phone was offline for the partner's whole session. Was:
