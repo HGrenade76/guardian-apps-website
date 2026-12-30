@@ -753,7 +753,7 @@ One item: apply SPEC-UPDATE-37 "Solid panels". git pull in ../Tools/design-drop 
 Larger item: commit after the component, then after each group of screens, back up each time. Work in this chat, no helper agents. Run only these areas' tests. Don't install on my iPhone. STOP and report with the captures.
 ```
 
-## ☐ A1 · Spec coverage check, report only (before 16)
+## ☑ A1 · Spec coverage check — f04388aa (docs/SPEC-COVERAGE.md: 82 built, 9 partly, 12 not built all in Spec 38, 5 superseded). Outside 38: Pick a goal equipment pictures (32 §1), weather until WeatherKit (24 §3) → TODO Phase 3 items 8–9; running form, per-brand rows and FIT/GPX not for launch (30 Dec)
 ```
 A1 · Report only, no code changes. For each of docs/design SPEC-UPDATE-21 to 38, list every numbered rule or section as Built, Partly built (say what's missing) or Not built, with the file or commit that shows it. Mark anything later specs replaced as Superseded (name the spec). Flag anything Not built that's in the App Store screenshots' path (Home, Train, set screen, Progress, My stats, Meals). Write docs/SPEC-COVERAGE.md and commit. Work in this chat, no helper agents. Don't install on my iPhone. STOP and report.
 ```

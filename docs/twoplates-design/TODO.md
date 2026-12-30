@@ -4,7 +4,7 @@ One list, in the order that works best. Detailed prompts live in `PROMPT-QUEUE.m
 
 ## Phase 1 · This week: test on the phones, and two reports that need no build
 Agent (no build needed; it can run while Hein tests):
-1. [ ] **A1 · Spec coverage check** (report only). Which parts of specs 21–38 are built, partly built or not built. Tells us what to add to Phase 3.
+1. [x] **A1 · Spec coverage check** — f04388aa, docs/SPEC-COVERAGE.md: 82 built, 9 partly built, 12 not built (all Spec 38 = item 16), 5 superseded. Home, the set screen and Meals have nothing open.
 2. [ ] **T1 · Session time report** (report only). Why fresh days run 46/61/68 min against 45/60.
 
 Hein:
@@ -23,9 +23,13 @@ Hein:
   - [ ] Rename the "Household" display names.
 - [ ] **Send the review panel the teen questions now** (section 7), because their sign-off takes time.
 - [ ] Check that support@guardian-apps.com reaches you.
+- [ ] Turn on WeatherKit for the app ID (for the run weather line).
 
 ## Phase 2 · Fix what the phones and reports find
-3. [ ] **Fixes from the two-phone test:** H7b if the session invite fails; the C2 decision if WhatsApp fails.
+3. [ ] **Fixes from the two-phone test:**
+   - [x] H7b — 3d76fb09. The link now carries the session, a 5 s look-up covers old links, and a Join card shows on Home and Train.
+   - [ ] Tests 2 and 3 results still to come; the C2 decision if WhatsApp fails.
+   - [ ] Quick build (Core, app unit, affected UI classes), then retest on both phones.
 4. [ ] **T1 fix:** days fit the minutes chosen, with one time estimate (from the T1 report).
 5. [ ] **Set re-stamp:** editing a set keeps its first done time (SessionLogView:371). Must come before 16.
 6. [ ] **Two phones:** a late first set from the partner flips Hein's session to together.
@@ -38,11 +42,19 @@ Hein:
    - A session's page: muscle map, panels per exercise.
    - Timer left running: trim.
    - Copy: "5 lb to go"; the streak counts the current week.
-8. [ ] **Anything A1 found not built** on Home, Train, the set screen, Progress, My stats or Meals.
-9. [ ] **Small look items:**
-   - Show / Hide logged sets per exercise.
-   - Dark-mode exercise pictures.
-   - Stats seed rises realistically (needed for screenshots).
+8. [ ] **From A1, outside Spec 38:**
+   - **Pick a goal** (32 §1): an equipment picture on each program row.
+   - **Weather on runs** (24 §3) fails until WeatherKit works:
+     - Hein turns on WeatherKit for com.guardianapps.twoplates (developer site › Identifiers › Capabilities and App Services).
+     - The agent hides the weather line whenever weather isn't available, so a broken state is never shown.
+   - Decided 30 Dec, not for launch:
+     - Running power, oscillation and ground contact (running form left out, 5 Dec).
+     - Separate rows for Polar, WHOOP, Oura and Withings (one Apple Health line, W5).
+     - FIT/GPX import (after launch).
+9. [ ] **Small look items**, one round each:
+   - 9a: dark-mode exercise pictures, plus the Pick a goal equipment pictures (both are pictures).
+   - 9b: Show / Hide logged sets per exercise.
+   - 9c: stats seed rises realistically (needed for screenshots), plus the weather line hidden when unavailable.
 10. [ ] **B7 · Build**, then a week of real use at the gym on both phones.
    - Hein trims the three October sessions with the new Trim.
    - Hein reviews the panel captures (L1, L3, L6) on the phone.
