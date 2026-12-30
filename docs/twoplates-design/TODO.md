@@ -5,7 +5,7 @@ One list, in the order that works best. Detailed prompts live in `PROMPT-QUEUE.m
 ## Phase 1 · This week: test on the phones, and two reports that need no build
 Agent (no build needed; it can run while Hein tests):
 1. [x] **A1 · Spec coverage check** — f04388aa, docs/SPEC-COVERAGE.md: 82 built, 9 partly built, 12 not built (all Spec 38 = item 16), 5 superseded. Home, the set screen and Meals have nothing open.
-2. [ ] **T1 · Session time report** (report only). Why fresh days run 46/61/68 min against 45/60.
+2. [x] **T1 · Session time report**, 30 Dec. Fitting and display use the same estimate. The generator adds a 5 min grace, keeps days over to hold patterns, and adds rows after fitting. → T1b decided.
 
 Hein:
 - [ ] Upload 20261229.1 (from ee100228). Untick "Manage Version and Build Number".
@@ -30,7 +30,7 @@ Hein:
    - [x] H7b — 3d76fb09. The link now carries the session, a 5 s look-up covers old links, and a Join card shows on Home and Train.
    - [ ] Tests 2 and 3 results still to come; the C2 decision if WhatsApp fails.
    - [ ] Quick build (Core, app unit, affected UI classes), then retest on both phones.
-4. [ ] **T1 fix:** days fit the minutes chosen, with one time estimate (from the T1 report).
+4. [ ] **T1b:** the minutes chosen are a ceiling. +2 at most. Give way in this order: accessories, supersets, 2-set floor, move the pattern to another day of the week, then ask. From each person's next block.
 5. [ ] **Set re-stamp:** editing a set keeps its first done time (SessionLogView:371). Must come before 16.
 6. [ ] **Two phones:** a late first set from the partner flips Hein's session to together.
    - Includes the time-zone test fix and the UTC+14 / 22:13 date handling.
