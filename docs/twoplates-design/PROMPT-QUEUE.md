@@ -833,7 +833,17 @@ Larger item: commit after the component, then after each group of screens, back 
 A1 · Report only, no code changes. For each of docs/design SPEC-UPDATE-21 to 38, list every numbered rule or section as Built, Partly built (say what's missing) or Not built, with the file or commit that shows it. Mark anything later specs replaced as Superseded (name the spec). Flag anything Not built that's in the App Store screenshots' path (Home, Train, set screen, Progress, My stats, Meals). Write docs/SPEC-COVERAGE.md and commit. Work in this chat, no helper agents. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ 16 · Progress, visible and easy (SPEC-UPDATE-38), after 15
+## ☐ 16b · A moved part-day shows in Train (after 16)
+```
+16b · After item 16, a part-finished day that was saved and moved shows nowhere: only the old Progress week list showed it, and LeaveDayUITests/testMoveWithLoggedSetsSavesThenMoves fails. Rule: the rest of a moved day shows in Train on the day it was moved to, as its own row ("Rest of Push · 3 exercises left", with the done part's date), and opens with only the exercises not yet done. It counts once in the week's target, never twice. If it's still not done when the week ends, it drops off quietly (no missed-day mark). Teens: unchanged. Make the leave-day test pass without weakening it; add a UI test for the row and that it opens with only the remaining exercises; captures Light and Dark to Tools/agent-shots/progress/ (continue the numbering). One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☐ 16c · Muscle map allowed by name, Finish question tested, Health follows a trim (after 16b)
+```
+16c · Three item-16 follow-ups. 1) The muscle map: allowed, it's an anatomy chart, not a person. Don't dodge the no-drawn-figures check by naming; add one explicit, commented exception for the muscle map view in the check, and the check fails if the figure gains a face, hair, hands or feet detail, or a skin tone. Keep it neutral (no gender cues). 2) The Finish question: add a debug-only TP_ clock hook (debug builds only, the release check must still find no TP_ in the archive) so a UI test can put the last set 20+ min back; test the question, Finish at your last set, and Keep as is. 3) Trim and Apple Health: when a session TwoPlates saved to Health is trimmed, replace that Health workout with one ending at the new time (the app may delete only its own samples); a workout another app saved is left alone and the page says "Apple Health keeps its own time". Unit test the replace path. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
+```
+
+## ☑ 16 · Progress, visible and easy (Spec 38) — fdcacf3e (§1 Progress tab, §2 All sessions) and 8ca1c53a (§3 session page, §4 Finish question and "Trim?", §5 copy); 12 Spec 38 rows marked Built; captures Tools/agent-shots/progress/ S1–S10, D-S1, D-S3. Decided 31 Dec: moved part-day goes in Train → 16b; the muscle map is allowed as an anatomy chart via an explicit exception, Finish question UI test and Health trim → 16c; secondary muscles stored for 87% (422 of 494 lifts), main only where missing, nothing guessed; zones use 208 − 0.7 × age until a personal max HR field (after launch); teens get no "vs last time" and no zones until the panel answers. Old prompt:
 ```
 One item: apply SPEC-UPDATE-38. git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups/42-progress-rethink.png into docs/design. Uses the Panel component from item 15. Use docs/SPEC-COVERAGE.md's 12 Spec 38 rows (A1) as the checklist and mark each Built at the end. Holds and carries show in seconds on every new panel (Q1c); Trim relies on the first done time (dc757fae).
 1. Progress tab per §1: week panel, At a glance grid of equal tiles (each tile its own panel, 122 pt, top-aligned) with Edit (choose and reorder, stored on the device), no tile without data, teen filter on every tile. Tap a tile opens its chart in My stats. Recent shows two sessions and All sessions ›.
@@ -872,6 +882,8 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- Helping muscles for the 72 lifting exercises that lack them (data only, no schema).
+- A person's own max heart rate (new CloudKit field), used by the zones instead of 208 − 0.7 × age.
 - Carries by distance as well as time (needs a distance/time choice on the set; the cardio distance field could serve).
 - ☑ 30 Dec: missing `import SwiftData` in InviteShareStep.swift broke Hein's Xcode build (stricter member-import check than the agent's command-line build); fixed, with a sweep for other missing imports. Hein confirmed the build works.
 - Launch: in B7's UI run the main thread was busy 30 s at launch once (StartOptionsUITests). If it repeats in a run, or Hein sees a slow first launch on the phone, profile the launch (iOS kills an app that hangs at launch).

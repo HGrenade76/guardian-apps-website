@@ -38,7 +38,7 @@ One list, in order. Detailed prompts live in `PROMPT-QUEUE.md`. One agent item p
 - [ ] Turn on WeatherKit for the app ID.
 
 ## Next: the look (what the App Store screenshots show)
-5. [ ] **16 · Progress, visible and easy** (Spec 38), in sections:
+5. [x] **16 · Progress, visible and easy** (Spec 38, fdcacf3e + 8ca1c53a; follow-ups 16b moved part-day in Train, 16c muscle-map exception, Finish test, Health trim), in sections:
    - Progress tab: aligned tiles, less busy, Edit.
    - All sessions: grouped same-day sessions.
    - A session's page: muscle map, panels per exercise.
