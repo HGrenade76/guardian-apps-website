@@ -378,3 +378,11 @@ A covered day is only marked done: a program lift progresses only from its own d
 - "Send a link instead" appears after about 30 s and is offered automatically after 2 minutes with no answer.
 - A session planned for the buddy on the starter's phone is never offered as the buddy's own "Carry on" while it waits for them; they see the Join card.
 - Teens: only someone their guardian approved can ask them; the ask also shows on the guardian's phone.
+
+## Arms lineups (31 Dec 2026, Hein; mirrors the twoplates-ios copy, Q1 70d736ed)
+
+- An Arms day (Quick start or a program's Arms day): triceps moves never fewer than biceps moves; forearms at most 1 up to 60 minutes, 2 from 75+; one overhead triceps move from 45 minutes when the kit has one.
+- Counts: 30 min 1 biceps, 1 triceps (+1 forearm if it fits); 45 min 2/2/1; 60 min 2/3/1; 75+ 3/3/2 (eight moves, the one exception to the seven-exercise cap). New lifters and teens: 2/3/1 at most.
+- Order: triceps first, then biceps and triceps take turns; a forearm move sits between two triceps moves or at the end; never two moves of one family back to back.
+- Body-only kit: a triceps-led press (diamond push-ups, bench dips) counts as a triceps move.
+- Arms days may come in under their minutes (60 ≈ 45, 75+ ≈ 60); the honest estimate is shown and nothing is padded. The person can always add or remove sets and exercises during the session.
