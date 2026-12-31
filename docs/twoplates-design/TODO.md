@@ -16,7 +16,7 @@ One list, in order. Detailed prompts live in `PROMPT-QUEUE.md`. One agent item p
 ## Now: agent (one at a time)
 1. [x] **V2 · Taking turns on two phones** (8e4da1c3). Each phone shows its owner's set; "Your turn" comes with a banner, a vibration, a sound and a notification; the top line shows the other person.
 2. [x] **V2b · Ask a buddy in the app, not by text** (41c5df65). Text only the first time; after that the buddy gets a Join card and a notification, with "Send a link instead" as fallback.
-2b. [ ] **V1 · Set screen look:**
+2b. [x] **V1 · Set screen look** (10f8d0a6):
    - The grey box around the picture.
    - The set to do now cut off under "Up next".
    - The empty "Muscles worked" label.
