@@ -399,3 +399,9 @@ A covered day is only marked done: a program lift progresses only from its own d
 - A logged hold or carry reads in seconds everywhere ("24 kg · 40 s", "BW · 45 s"), on the phone, Watch, Live Activity, history, charts, PRs, reviews and the buddy feed; never "× 40". Teens: seconds only, never a load, on the Live Activity.
 - Records: a hold's record is the longest hold at the same load (or bodyweight); a carry's is the longest carry at the same load. A longer set at a lighter load is not a record; the first set at a new load has nothing to beat; one record per exercise per session. Holds and carries chart their longest set in seconds, with no estimated 1RM.
 - Session clock: it turns amber past the planned estimate, and that point moves by the estimated time of every set or exercise added or removed, so changing the session never makes it look late. A session with no planned day uses its exercises as they stand, never earlier than the usual session length.
+
+## A superset's halves have the same sets (31 Dec 2026, Hein; mirrors the twoplates-ios copy, Q2b 3f0e0d66)
+
+- In a pair the app makes, both halves have the same number of sets: the pair takes the main half's sets (the main lift's half, else A1), and the partner matches up or down only within the level's most sets for that exercise (adult main lift 5, adult accessory 4, teen 3), 10 sets per muscle in the session and the level's weekly sets; otherwise the pair splits back into two straight rows. No pairs for New teens.
+- A pair a person makes by hand ("Superset with next") keeps each exercise's own sets (decided 31 Dec).
+- The Arms rule is applied only to Arms days, after the week is built, so it never changes other days' sets.
