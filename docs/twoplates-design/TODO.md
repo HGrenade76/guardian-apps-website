@@ -20,7 +20,7 @@ One list, in order. Detailed prompts live in `PROMPT-QUEUE.md`. One agent item p
    - The grey box around the picture.
    - The set to do now cut off under "Up next".
    - The empty "Muscles worked" label.
-3. [ ] **V3 · Join sheet:** short, and shows her exercises and the mode.
+3. [x] **V3 · Join sheet** (f15e6f03): short, and shows her exercises and the mode.
 4. [ ] **B8 · Quick build**, then retest on both phones.
 
 ## Now: Hein
