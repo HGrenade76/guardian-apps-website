@@ -386,3 +386,10 @@ A covered day is only marked done: a program lift progresses only from its own d
 - Order: triceps first, then biceps and triceps take turns; a forearm move sits between two triceps moves or at the end; never two moves of one family back to back.
 - Body-only kit: a triceps-led press (diamond push-ups, bench dips) counts as a triceps move.
 - Arms days may come in under their minutes (60 ≈ 45, 75+ ≈ 60); the honest estimate is shown and nothing is padded. The person can always add or remove sets and exercises during the session.
+
+## Holds and carries in seconds; block hold for Arms (31 Dec 2026, Hein; mirrors the twoplates-ios copy, Q1b ba71a11a)
+
+- Holds (planks, Dead Hang, Plate Pinch, Towel hang, wall sit, isometric squat holds) and carries (farmer and suitcase carries, Trap Bar Carry) are planned and logged in seconds, for example "3 × 20–40 s", with a timer on the set. Carries are timed only at launch; distance is for later.
+- Teens: adult hold seconds with teen sets (at most 3) and 2+ reps in reserve; a hold in seconds is not counted against the teen 6–15 rep band.
+- The Arms rule applies from each person's next block (a per-program mark, no stored field change); a running block keeps its Arms days, apart from safety swaps.
+- During a session nothing is blocked: a person can add or remove sets and exercises whatever the planned minutes.
