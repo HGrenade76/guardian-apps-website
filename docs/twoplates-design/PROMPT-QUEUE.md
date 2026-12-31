@@ -835,7 +835,7 @@ A1 · Report only, no code changes. For each of docs/design SPEC-UPDATE-21 to 38
 
 ## ☐ 16 · Progress, visible and easy (SPEC-UPDATE-38), after 15
 ```
-One item: apply SPEC-UPDATE-38. git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups/42-progress-rethink.png into docs/design. Uses the Panel component from item 15.
+One item: apply SPEC-UPDATE-38. git pull in ../Tools/design-drop first (read-only) and copy the spec and mockups/42-progress-rethink.png into docs/design. Uses the Panel component from item 15. Use docs/SPEC-COVERAGE.md's 12 Spec 38 rows (A1) as the checklist and mark each Built at the end. Holds and carries show in seconds on every new panel (Q1c); Trim relies on the first done time (dc757fae).
 1. Progress tab per §1: week panel, At a glance grid of equal tiles (each tile its own panel, 122 pt, top-aligned) with Edit (choose and reorder, stored on the device), no tile without data, teen filter on every tile. Tap a tile opens its chart in My stats. Recent shows two sessions and All sessions ›.
 2. All sessions per §2: month panels with totals, search, filter chips, day names, one headline number per row, PR chip, same-day sessions of one plan day grouped. Train › Log opens the same list.
 3. A session's page per §3: muscle map (primary from item 1; secondary only where stored, report coverage), time / avg bpm / hard sets, Main benefit, Felt, one panel per exercise with load × reps and PR, zones from Health, ⋯ with Edit, Trim time, Delete. Runs keep their route map and gain zones.
