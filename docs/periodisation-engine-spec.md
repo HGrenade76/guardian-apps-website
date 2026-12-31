@@ -371,3 +371,10 @@ A covered day is only marked done: a program lift progresses only from its own d
 - Not your turn: "<Name> is lifting · you're next" with your next set; rest timer stays; no Log set.
 - Your turn: the screen switches with a "Your turn" banner, a haptic and the system sound (quiet in silent mode); in the background or locked, a time-sensitive notification "Your turn · <exercise> <load> × <reps>" and the Live Activity updates. Teens: no load on the lock screen or Live Activity ("Your turn · Kickback × 12").
 - The top line names the other person and their progress, never yourself. One phone: unchanged.
+
+## Asking a buddy in the app (31 Dec 2026, Hein; mirrors the twoplates-ios copy, V2b 41c5df65)
+
+- A text invite is only for becoming a buddy. Starting a session or a program with a buddy who joined on their own phone sends no text: their Home and Train show a Join card and a notification "<Name> started <session> with you · Join"; the starter sees "Asked <Name> · waiting", then "<Name> joined".
+- "Send a link instead" appears after about 30 s and is offered automatically after 2 minutes with no answer.
+- A session planned for the buddy on the starter's phone is never offered as the buddy's own "Carry on" while it waits for them; they see the Join card.
+- Teens: only someone their guardian approved can ask them; the ask also shows on the guardian's phone.
