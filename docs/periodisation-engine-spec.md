@@ -364,3 +364,10 @@ A covered day is only marked done: a program lift progresses only from its own d
 - A buddy's copy has no Delete or Stop, only Back to my program. When the starter stops or deletes it, the copy says so and switches off at the buddy's next session, never mid-session.
 - Logged sessions, sets, PRs and streaks are never removed by a stop or a delete.
 - Teens: a program a guardian started with the teen can only be stopped by the guardian. This tightens the teen rules. Review panel sign-off: pending.
+
+## Taking turns on two phones (31 Dec 2026, Hein; mirrors the twoplates-ios copy, V2 8e4da1c3)
+
+- On two phones each phone is its owner's: it shows and logs only its own person's sets, with their own loads; it refuses to log the other person's set. Whoever started goes first.
+- Not your turn: "<Name> is lifting · you're next" with your next set; rest timer stays; no Log set.
+- Your turn: the screen switches with a "Your turn" banner, a haptic and the system sound (quiet in silent mode); in the background or locked, a time-sensitive notification "Your turn · <exercise> <load> × <reps>" and the Live Activity updates. Teens: no load on the lock screen or Live Activity ("Your turn · Kickback × 12").
+- The top line names the other person and their progress, never yourself. One phone: unchanged.
