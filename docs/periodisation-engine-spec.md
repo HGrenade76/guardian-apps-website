@@ -405,3 +405,9 @@ A covered day is only marked done: a program lift progresses only from its own d
 - In a pair the app makes, both halves have the same number of sets: the pair takes the main half's sets (the main lift's half, else A1), and the partner matches up or down only within the level's most sets for that exercise (adult main lift 5, adult accessory 4, teen 3), 10 sets per muscle in the session and the level's weekly sets; otherwise the pair splits back into two straight rows. No pairs for New teens.
 - A pair a person makes by hand ("Superset with next") keeps each exercise's own sets (decided 31 Dec).
 - The Arms rule is applied only to Arms days, after the week is built, so it never changes other days' sets.
+
+## Loads someone can load (1 Jan 2027, Hein; mirrors the twoplates-ios copy, 16d 027a9493)
+
+- Loads are stored in kg and planned and shown in steps a person can actually load in their unit. Pounds: barbell 5 lb steps (2.5 lb when the household's plates include 1.25 lb plates), dumbbells 5 lb steps at every weight, kettlebells real sizes. Kilograms: unchanged, apart from kettlebells snapping to real sizes.
+- Working sets are numbered from 1; warm-ups show "W".
+- Farmer carries show the load per hand ("2 × 70 lb · 45 s"); suitcase carries say "each hand".
