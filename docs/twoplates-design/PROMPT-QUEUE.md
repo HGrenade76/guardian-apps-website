@@ -840,10 +840,7 @@ A1 · Report only, no code changes. For each of docs/design SPEC-UPDATE-21 to 38
 
 ## ☑ V2c · "Your turn" buzz — 0251fb31 (app open: two heavy taps plus sound, taps stay on silent; away or locked: Time Sensitive notification "Your turn · Barbell Curl, set 2", teen body without load; Join asks once for notifications on a shared bar; Time Sensitive in the archive and profile; Review switch "Send a test Your turn"). Decided 1 Jan: no push server before launch. Away and locked rely on iCloud's silent push; measure it with the test switch on the next build. If it proves unreliable, a minimal push from the existing Cloudflare Worker (no names, no loads, no teen details) goes on the after-launch list
 
-## ☐ P4 · Programs page says a plan is in use when none is (Hein, 1 Jan; after V2c)
-```
-P4 · On 20261231.1 the Programs page says "One plan is in use. The rest wait." and "Switching pauses the current program; you can come back to it any time." while no program is in use (none shows on the page). First check whether something is counted as in use that the page doesn't show (a stopped or paused program from P3, a moved rest-of-day, an old program with no weeks left) and say what. Then make the words follow the state: none in use → "No plan in use. Pick one to start." and no switching line; one in use → it shows at the top as "In use" with its week ("Week 3 of 8") and the switching line stays; paused ones show under "Paused". Teens: unchanged. UI test for each state, captures Light and Dark to Tools/agent-shots/panels/ (continue the numbering). One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
-```
+## ☑ P4 · Programs page words follow the state — 97041a86 (the two lines were fixed strings; none in use → "No plan in use. Pick one to start." and no switching line; In use shows its week; Paused panel). Kept 1 Jan: own programs read "WEEK 3 · ONGOING · 3× A WEEK"; paused rows drop the word PAUSED under the Paused heading; grey lines wrap on every program row
 
 ## ☐ M1 · A muscle map in the style of the exercise pictures — report only (Hein, 1 Jan; after P4)
 ```
