@@ -838,10 +838,7 @@ A1 · Report only, no code changes. For each of docs/design SPEC-UPDATE-21 to 38
 16b · After item 16, a part-finished day that was saved and moved shows nowhere: only the old Progress week list showed it, and LeaveDayUITests/testMoveWithLoggedSetsSavesThenMoves fails. Rule: the rest of a moved day shows in Train on the day it was moved to, as its own row ("Rest of Push · 3 exercises left", with the done part's date), and opens with only the exercises not yet done. It counts once in the week's target, never twice. If it's still not done when the week ends, it drops off quietly (no missed-day mark). Teens: unchanged. Make the leave-day test pass without weakening it; add a UI test for the row and that it opens with only the remaining exercises; captures Light and Dark to Tools/agent-shots/progress/ (continue the numbering). One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
 ```
 
-## ☐ V2c · "Your turn" doesn't buzz on the other phone (Hein, 1 Jan, build 20261231.1; after J1)
-```
-V2c · On build 20261231.1 with two phones, "Your turn" gave no buzz or sound on the buddy's phone. First report how the signal travels from one phone to the other (what is sent, over what, and what the receiving phone does) and what happens in each state: app open on the set screen, app open elsewhere, app in the background, phone locked, silent switch on, a Focus on, notifications not allowed. Then fix so that: app open → a firm haptic plus the sound (haptic only when silent); background or locked → a Time Sensitive notification "Your turn · Barbell Curl, set 2" with sound; if notifications aren't allowed, the buddy is asked once at Join ("Let TwoPlates tell you when it's your turn"). Check the Time Sensitive capability is on the app and in the archive. Add "Send a test Your turn" to the Review switches (Review scheme only, not in Release) so I can test it on two phones. Tests for each state you can simulate; say which only a real phone can prove. One item only. Work in this chat, no helper agents. Run only this area's tests, commit, back up. Don't install on my iPhone. STOP and report.
-```
+## ☑ V2c · "Your turn" buzz — 0251fb31 (app open: two heavy taps plus sound, taps stay on silent; away or locked: Time Sensitive notification "Your turn · Barbell Curl, set 2", teen body without load; Join asks once for notifications on a shared bar; Time Sensitive in the archive and profile; Review switch "Send a test Your turn"). Decided 1 Jan: no push server before launch. Away and locked rely on iCloud's silent push; measure it with the test switch on the next build. If it proves unreliable, a minimal push from the existing Cloudflare Worker (no names, no loads, no teen details) goes on the after-launch list
 
 ## ☐ P4 · Programs page says a plan is in use when none is (Hein, 1 Jan; after V2c)
 ```
@@ -912,6 +909,7 @@ Work in this chat, no helper agents. Commit, back up. Don't install on my iPhone
 - Item 11 step 1: Hein taps Me › Settings › iCloud sync › Earlier profile › Merge earlier profile on the next build and sends the Repair block.
 
 ## Later (not queued yet)
+- Guaranteed "Your turn" when the buddy's phone is locked: a minimal APNs push from the existing Cloudflare Worker (key as a Worker secret, payload without names, loads or teen details). Only if the test switch shows iCloud's silent push is unreliable.
 - Carries: per-hand wording on the Watch, the two-phone line and the Dynamic Island (16d did the phone screens).
 - Helping muscles for the 72 lifting exercises that lack them (data only, no schema).
 - A person's own max heart rate (new CloudKit field), used by the zones instead of 208 − 0.7 × age.
